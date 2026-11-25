@@ -1,4 +1,8 @@
-FROM eclipse-temurin:21-jdk AS build
+# Pinned to the fixed 21 release: Java4Shell (CVE-2026-114938, disclosed 2026-11-17) is an
+# out-of-bounds write in the HotSpot Base64 decoder, fixed in 21.0.13.1+2. A floating 21 tag
+# would resolve to whatever the registry serves at build time; this pin makes the runtime
+# auditable and forces a deliberate bump for the next CPU.
+FROM eclipse-temurin:21.0.13.1_2-jdk AS build
 WORKDIR /app
 
 # Fetch Maven here instead of through ./mvnw. The wrapper's download produced a file that
@@ -31,7 +35,7 @@ COPY path-gateway/src/ path-gateway/src/
 # The gateway does not depend on the adapter, so the image build skips the Spring AI module.
 RUN mvn -B -q -DskipTests -pl path-gateway package
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:21.0.13.1_2-jre
 WORKDIR /app
 
 # curl is here for the container health check below: Dokploy (and Docker) can act on it,

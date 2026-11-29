@@ -75,6 +75,31 @@ OpenAI chat-completions body. The gateway adds three optional routing fields:
 Everything the provider understands is forwarded untouched; `model` is rewritten to
 the route's upstream id. Gateway-only fields are stripped before forwarding.
 
+**System prompts**
+
+Callers send their own prompt as a `system` or `developer` message in `messages`.
+A gateway-wide default can also be set with `GET/PUT /admin/system-prompt`. When it is
+enabled, Path inserts it as the first `system` message, ahead of the caller's messages:
+caller prompts are kept, not replaced. Anthropic receives the combined text in its
+top-level `system` field; Gemini receives it in `systemInstruction`. The injected text is
+part of the request hash, cache key, moderation input and usage estimate, so editing the
+prompt cannot replay an old cached answer under a new prompt.
+
+```bash
+curl -s http://localhost:8080/v1/chat/completions \
+  -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+  -d '{"model":"gpt-4o-mini","messages":[
+        {"role":"system","content":"Answer in one sentence."},
+        {"role":"user","content":"What is a gateway?"}]}'
+
+curl -s -X PUT http://localhost:8080/admin/system-prompt \
+  -H "X-Admin-Token: $ADMIN" -H 'Content-Type: application/json' \
+  -d '{"enabled":true,"text":"Always answer in British English."}'
+```
+
+`text` accepts up to 16,000 characters. Enabling with blank text returns 400; disabling
+keeps the stored text. The console edits this same endpoint.
+
 **Non-streaming**
 
 ```bash

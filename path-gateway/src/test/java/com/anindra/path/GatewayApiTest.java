@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -39,11 +40,15 @@ class GatewayApiTest {
     @Autowired
     private com.anindra.path.admin.TenancyService tenancy;
 
+    @Autowired
+    private com.anindra.path.admin.SystemPromptService systemPrompts;
+
     private String key;
 
     @BeforeEach
     void setUp() {
         clientKeys.deleteAll();
+        systemPrompts.save("", false);
         key = apiKeys.create("unit-test", null, 1000).plaintext();
     }
 
@@ -221,6 +226,34 @@ class GatewayApiTest {
                 .andExpect(jsonPath("$.subject").value("bootstrap"))
                 .andExpect(jsonPath("$.scopes[?(@ == 'write')]").exists())
                 .andExpect(jsonPath("$.can_write").value(true));
+    }
+
+    @Test
+    void systemPromptIsEditableThroughTheAdminApi() throws Exception {
+        mvc.perform(get("/admin/system-prompt").header("X-Admin-Token", "test-admin"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(false))
+                .andExpect(jsonPath("$.text").value(""));
+
+        mvc.perform(put("/admin/system-prompt")
+                        .header("X-Admin-Token", "test-admin")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"enabled\":true,\"text\":\"Be brief.\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(true))
+                .andExpect(jsonPath("$.text").value("Be brief."));
+
+        mvc.perform(get("/admin/system-prompt").header("X-Admin-Token", "test-admin"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.text").value("Be brief."));
+
+        mvc.perform(put("/admin/system-prompt")
+                        .header("X-Admin-Token", "test-admin")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"enabled\":false}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(false))
+                .andExpect(jsonPath("$.text").value("Be brief."));
     }
 
     @Test

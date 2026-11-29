@@ -3,7 +3,7 @@
 ## Unit and integration tests
 
 ```bash
-./mvnw verify        # 72 tests
+./mvnw verify
 ```
 
 | Class | Covers |
@@ -16,6 +16,7 @@
 | `IdempotencyServiceTest` | replay, conflicts, concurrent claims, key scoping |
 | `ResponseCacheEligibilityTest` / `ResponseCacheServiceTest` | cache rules, scoping, expiry |
 | `CreditGuardTest` | budget windows, max_tokens clamping, allowlist |
+| `SystemPromptServiceTest` | admin default prompt, precedence with caller prompts, caching, validation |
 | `DrainStateTest` | in-flight accounting, refusal while draining |
 | `RoutingTest` | aliases, weighted assignment, fallback order |
 | `TokenEstimateTest` | real tokenization with a heuristic fallback |
@@ -24,14 +25,15 @@
 
 ## End-to-end suite
 
-99 checks against a mock upstream — no real keys needed. It exercises both wire formats,
-streaming, fallback, credits, rate limits, idempotency, caching, aliases, embeddings, the
-admin surface and metering.
+The suite runs against a mock upstream — no real keys needed. It exercises both wire
+formats, streaming, fallback, credits, rate limits, idempotency, caching, aliases,
+embeddings, system prompts, the admin surface and metering.
 
 ```bash
 python3 tools/mock-upstream.py 9099 &
 GATEWAY_ADMIN_TOKEN=test-admin GATEWAY_SEED_DEFAULTS=true \
-  java -jar path-gateway/target/path-0.2.2.jar &
+  GATEWAY_SEMANTIC_MODEL=embed-test \
+  java -jar path-gateway/target/path-0.2.12.jar &
 python3 tools/smoke_test.py
 ```
 

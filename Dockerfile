@@ -2,16 +2,16 @@
 # out-of-bounds write in the HotSpot Base64 decoder, fixed in 21.0.13.1+2. A floating 21 tag
 # would resolve to whatever the registry serves at build time; this pin makes the runtime
 # auditable and forces a deliberate bump for the next CPU.
-FROM eclipse-temurin:21.0.13.1_2-jdk AS build
+FROM eclipse-temurin:21.0.13.1_2-jdk-alpine-3.23 AS build
 WORKDIR /app
 
 # Fetch Maven here instead of through ./mvnw. The wrapper's download produced a file that
 # failed its own SHA-256 check inside this image, so every image build broke. Doing it
 # explicitly keeps .mvn/wrapper/maven-wrapper.properties as the single source of truth and
 # fails loudly if the artifact ever stops matching the pin.
-RUN apt-get update \
- && apt-get install -y --no-install-recommends curl unzip ca-certificates \
- && rm -rf /var/lib/apt/lists/*
+# Alpine 3.23 is pinned because the 21.0.13.1+2 Debian tags publish only amd64; the
+# release workflow builds amd64 and arm64 from this same Dockerfile.
+RUN apk add --no-cache curl unzip ca-certificates
 
 COPY .mvn/wrapper/maven-wrapper.properties /tmp/maven-wrapper.properties
 RUN set -eux; \
@@ -35,21 +35,19 @@ COPY path-gateway/src/ path-gateway/src/
 # The gateway does not depend on the adapter, so the image build skips the Spring AI module.
 RUN mvn -B -q -DskipTests -pl path-gateway package
 
-FROM eclipse-temurin:21.0.13.1_2-jre
+FROM eclipse-temurin:21.0.13.1_2-jre-alpine-3.23
 WORKDIR /app
 
 # curl is here for the container health check below: Dokploy (and Docker) can act on it,
 # and it is one small, patched package rather than the whole JDK toolchain.
-RUN apt-get update \
- && apt-get install -y --no-install-recommends curl \
- && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache curl
 
 COPY --from=build /app/path-gateway/target/path-*.jar app.jar
 
 # Run as an unprivileged user (Trivy DS-0002) and keep ./data writable for the H2 file
 # and the generated master key.
-RUN groupadd --system --gid 1001 path \
-    && useradd --system --uid 1001 --gid path --home-dir /app --shell /usr/sbin/nologin path \
+RUN addgroup -S -g 1001 path \
+    && adduser -S -D -u 1001 -G path -h /app -s /sbin/nologin path \
     && chown -R path:path /app
 USER path
 

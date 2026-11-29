@@ -47,7 +47,11 @@
   `seed`, `logit_bias`, penalties, `logprobs`, `n > 1` or a non-text `response_format`;
   those return 422 `unsupported_parameter`.
 - **System-only conversations are rejected.** Anthropic needs a non-empty message list;
-  the gateway returns 400 instead of forwarding an empty array.
+  the gateway returns 400 instead of forwarding an empty array. The admin default prompt
+  is added before this check, so it does not turn a system-only request into a valid one.
+- **The default system prompt is global, not per key.** It is prepended to every chat
+  request; callers keep their own system messages. Each process caches the row for 5
+  seconds, so a console edit reaches other replicas within that window.
 - **Semantic tier sits above the exact cache and is off by default.** With
   `semantic_cache_enabled` on a route and `GATEWAY_SEMANTIC_MODEL` set, a request that
   misses the exact lookup is embedded and matched against stored entries by cosine

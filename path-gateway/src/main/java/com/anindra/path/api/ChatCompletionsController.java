@@ -55,6 +55,7 @@ public class ChatCompletionsController {
     private final com.anindra.path.gateway.DrainState drain;
     private final GatewayProperties props;
     private final com.anindra.path.admin.PromptLogService promptLogs;
+    private final com.anindra.path.admin.SystemPromptService systemPrompts;
     private final Tracer tracer;
 
     @Operation(summary = "Create a chat completion", description = "Streaming when stream=true")
@@ -98,6 +99,9 @@ public class ChatCompletionsController {
 
     private ResponseEntity<?> handle(ObjectNode body, ClientKey key, HttpServletRequest request,
                                      HttpServletResponse response) throws IOException {
+        // Inject before sanitising and hashing: the stored, metered and replayed prompt is
+        // then exactly what the provider receives.
+        body = systemPrompts.apply(body);
         if (sanitizer.redactBeforeSend()) {
             // Redact first: the prompt the provider receives is then the prompt we hash,
             // store and replay, so a retry cannot resurrect the original text.
@@ -293,7 +297,7 @@ public class ChatCompletionsController {
                         projectLimit != null && projectLimit > 0 ? projectLimit : limit);
             }
             try {
-                return tokenCount.count(body, key);
+                return tokenCount.count(systemPrompts.apply(body), key);
             } finally {
                 concurrency.release(key);
             }

@@ -24,6 +24,7 @@ public class AdminController {
     private final AliasService aliasService;
     private final AlertService alerts;
     private final MailSettingsService mailSettingsService;
+    private final SystemPromptService systemPromptService;
     private final DailyDigestService digest;
     private final com.anindra.path.config.GatewayProperties props;
 
@@ -145,6 +146,26 @@ public class AdminController {
                 "to", String.valueOf(updated.get("to")),
                 "enabled", String.valueOf(updated.get("configured"))));
         return updated;
+    }
+
+    // ------------------------------------------------------------ system prompt
+
+    @GetMapping("/system-prompt")
+    public Map<String, Object> systemPrompt() {
+        return systemPromptService.view();
+    }
+
+    @PutMapping("/system-prompt")
+    public Map<String, Object> updateSystemPrompt(@RequestBody SystemPromptInput input) {
+        var updated = systemPromptService.save(input.text(), input.enabled());
+        // The prompt itself may contain sensitive instructions: audit the shape only.
+        audit.record("system-prompt.update", "system-prompt", java.util.Map.of(
+                "enabled", String.valueOf(updated.get("enabled")),
+                "chars", String.valueOf(String.valueOf(updated.get("text")).length())));
+        return updated;
+    }
+
+    public record SystemPromptInput(String text, Boolean enabled) {
     }
 
     @PostMapping("/alerts/test")

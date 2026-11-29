@@ -143,6 +143,13 @@ digest is written to the workflow summary so it can be pinned.
   Email is not retried: a real SMTP server has its own queue, and a retry here could
   duplicate a message it already accepted. `channel="email"` and `channel="digest"` carry `delivered` and
   `dropped` only.
+- **The default system prompt is editable from the console**
+  (`GET/PUT /admin/system-prompt`). It is prepended to every chat request as a `system`
+  message, ahead of any prompt the caller sent. Disabling it keeps the text for later.
+  Treat the text as sensitive: it is stored verbatim and appears in prompt logs when those
+  are enabled; audit records store only its length. The row is cached in each gateway
+  process for 5 seconds; a save clears the cache on the node that handled it, so other
+  replicas pick up the change within that window.
 - **Mail settings are editable from the console** (`GET/PUT /admin/mail-settings`): host,
   port, username, password, from and recipients. They win over `SPRING_MAIL_*`, which stays
   as the config-file route; `source` in the response says which is in force. The password is

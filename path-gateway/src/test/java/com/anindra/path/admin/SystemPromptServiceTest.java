@@ -1,0 +1,101 @@
+package com.anindra.path.admin;
+
+import com.anindra.path.api.ApiException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:systemprompttest;MODE=PostgreSQL;DB_CLOSE_DELAY=-1",
+        "spring.jpa.hibernate.ddl-auto=validate",
+        "gateway.bootstrap-demo-key=false",
+        "gateway.master-key-path=./target/test-master.key"
+})
+class SystemPromptServiceTest {
+
+    @Autowired
+    private SystemPromptService service;
+
+    @Autowired
+    private ObjectMapper mapper;
+
+    @BeforeEach
+    void clean() {
+        // A disabled save also clears the in-memory cache.
+        service.save("", false);
+    }
+
+    private ObjectNode body() throws Exception {
+        return (ObjectNode) mapper.readTree("""
+                {"model":"gpt-4o-mini","messages":[
+                  {"role":"system","content":"Caller rule."},
+                  {"role":"user","content":"Hi"}
+                ]}
+                """);
+    }
+
+    @Test
+    void prependsTheDefaultBeforeCallerSystemMessages() throws Exception {
+        service.save("Gateway policy.", true);
+
+        ObjectNode applied = service.apply(body());
+
+        assertThat(applied.path("messages").size()).isEqualTo(3);
+        assertThat(applied.path("messages").get(0).path("role").asText()).isEqualTo("system");
+        assertThat(applied.path("messages").get(0).path("content").asText())
+                .isEqualTo("Gateway policy.");
+        assertThat(applied.path("messages").get(1).path("content").asText())
+                .isEqualTo("Caller rule.");
+        assertThat(applied.path("messages").get(2).path("role").asText()).isEqualTo("user");
+    }
+
+    @Test
+    void disabledPromptLeavesTheRequestUntouched() throws Exception {
+        service.save("Gateway policy.", false);
+
+        ObjectNode applied = service.apply(body());
+
+        assertThat(applied.path("messages").size()).isEqualTo(2);
+        assertThat(applied.path("messages").get(0).path("content").asText())
+                .isEqualTo("Caller rule.");
+        assertThat(service.view().get("text")).isEqualTo("Gateway policy.");
+    }
+
+    @Test
+    void aSaveImmediatelyReplacesTheCachedPrompt() {
+        service.save("first", true);
+        assertThat(service.activeText()).isEqualTo("first");
+
+        service.save("second", true);
+        assertThat(service.activeText()).isEqualTo("second");
+    }
+
+    @Test
+    void enablingAnEmptyPromptIsRejected() {
+        assertThatThrownBy(() -> service.save("  ", true))
+                .isInstanceOf(ApiException.class)
+                .extracting(e -> ((ApiException) e).status()).isEqualTo(400);
+    }
+
+    @Test
+    void promptsLongerThanTheLimitAreRejected() {
+        String tooLong = "x".repeat(SystemPromptService.MAX_CHARS + 1);
+        assertThatThrownBy(() -> service.save(tooLong, true))
+                .isInstanceOf(ApiException.class)
+                .extracting(e -> ((ApiException) e).status()).isEqualTo(400);
+    }
+
+    @Test
+    void disablingKeepsTheStoredText() {
+        service.save("Gateway policy.", true);
+        var view = service.save(null, false);
+        assertThat(view.get("enabled")).isEqualTo(false);
+        assertThat(view.get("text")).isEqualTo("Gateway policy.");
+    }
+}

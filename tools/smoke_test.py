@@ -55,6 +55,12 @@ def jreq(*args, **kwargs):
     return status, headers, parsed
 
 
+def last_payload():
+    """The last request the mock received on each wire format."""
+    with urllib.request.urlopen(MOCK.rsplit("/v1", 1)[0] + "/last", timeout=10) as resp:
+        return json.loads(resp.read())
+
+
 def sse_post(path, body, key, timeout=60, headers=None):
     """Returns (status, headers, list_of_data_payloads)."""
     request = urllib.request.Request(BASE + path, data=json.dumps(body).encode(), method="POST")
@@ -920,6 +926,49 @@ def main():
     ids = [m["id"] for m in models.get("data", [])]
     check("synced catalogue gained claude alias", any(i.startswith("claude") for i in ids), str(ids))
     check("sync skipped embedding models", "text-embedding-3-small" not in ids, str(ids))
+
+    # ------------------------------------------------------ default system prompt
+    status, _, saved = jreq("PUT", "/admin/system-prompt",
+                            {"enabled": True, "text": "Gateway policy from console."},
+                            admin=True)
+    check("default system prompt saved",
+          status == 200 and saved.get("enabled") is True
+          and saved.get("text") == "Gateway policy from console.", str(saved)[:200])
+
+    status, _, _ = jreq("POST", "/v1/chat/completions", {
+        "model": "gpt-4o-mini",
+        "messages": [{"role": "system", "content": "Caller rule."},
+                     {"role": "user", "content": "Hi"}]}, key=key)
+    check("chat with both system prompts 200", status == 200, str(status))
+    messages_seen = (last_payload().get("openai") or {}).get("messages", [])
+    check("default prompt prepended before caller messages",
+          len(messages_seen) >= 2
+          and messages_seen[0] == {"role": "system", "content": "Gateway policy from console."},
+          str(messages_seen)[:250])
+    check("caller system prompt kept",
+          len(messages_seen) >= 2 and messages_seen[1].get("content") == "Caller rule.",
+          str(messages_seen)[:250])
+
+    status, _, _ = jreq("POST", "/v1/chat/completions", {
+        "model": "claude-3.5-haiku",
+        "messages": [{"role": "system", "content": "Caller rule."},
+                     {"role": "user", "content": "Hi"}]}, key=key)
+    check("anthropic with both system prompts 200", status == 200, str(status))
+    anthropic_system = (last_payload().get("anthropic") or {}).get("system", "")
+    check("anthropic system combines both prompts",
+          anthropic_system == "Gateway policy from console.\n\nCaller rule.",
+          repr(anthropic_system))
+
+    status, _, off = jreq("PUT", "/admin/system-prompt", {"enabled": False}, admin=True)
+    check("default system prompt disabled",
+          status == 200 and off.get("enabled") is False
+          and off.get("text") == "Gateway policy from console.", str(off)[:200])
+
+    status, _, _ = jreq("POST", "/v1/chat/completions", {
+        "model": "gpt-4o-mini", "messages": [{"role": "user", "content": "Hi"}]}, key=key)
+    after_off = (last_payload().get("openai") or {}).get("messages", [])
+    check("disabled prompt is not injected",
+          bool(after_off) and after_off[0].get("role") == "user", str(after_off)[:200])
 
     # ------------------------------------------------------------------- summary
     passed = sum(1 for _, ok, _ in results if ok)

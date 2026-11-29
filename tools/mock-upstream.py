@@ -23,6 +23,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 9099
 
+# Last provider-bound payloads, exposed at GET /last for the smoke suite.
+LAST = {"openai": None, "anthropic": None}
+
 
 def _embedding(text, dims=32):
     """Deterministic bag-of-words vector, so near-duplicate prompts are near in cosine.
@@ -94,6 +97,9 @@ class Handler(BaseHTTPRequestHandler):
         return json.loads(self.rfile.read(length) or b"{}")
 
     def do_GET(self):
+        if self.path.split("?")[0] == "/last":
+            self._json(200, LAST)
+            return
         if self.path.endswith("/models"):
             data = [
                 {"id": "gpt-4o-mini", "object": "model"},
@@ -112,6 +118,10 @@ class Handler(BaseHTTPRequestHandler):
         model = str(body.get("model", ""))
         # Azure puts the version in a query string, so suffix checks need the bare path.
         route = urllib.parse.urlparse(self.path).path
+        if route.endswith("/chat/completions"):
+            LAST["openai"] = body
+        elif route.endswith("/messages"):
+            LAST["anthropic"] = body
 
         # Azure shape: /openai/deployments/<name>/chat/completions?api-version=...
         if "/openai/deployments/" in route:

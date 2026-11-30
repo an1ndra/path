@@ -2,7 +2,7 @@
 # out-of-bounds write in the HotSpot Base64 decoder, fixed in 21.0.13.1+2. A floating 21 tag
 # would resolve to whatever the registry serves at build time; this pin makes the runtime
 # auditable and forces a deliberate bump for the next CPU.
-FROM eclipse-temurin:21.0.13.1_2-jdk-alpine-3.23 AS build
+FROM eclipse-temurin:24-jdk-alpine-3.22 AS build
 WORKDIR /app
 
 # Fetch Maven here instead of through ./mvnw. The wrapper's download produced a file that
@@ -35,7 +35,7 @@ COPY path-gateway/src/ path-gateway/src/
 # The gateway does not depend on the adapter, so the image build skips the Spring AI module.
 RUN mvn -B -q -DskipTests -pl path-gateway package
 
-FROM eclipse-temurin:21.0.13.1_2-jre-alpine-3.23
+FROM eclipse-temurin:24-jre-alpine-3.22
 WORKDIR /app
 
 # curl is here for the container health check below: Dokploy (and Docker) can act on it,

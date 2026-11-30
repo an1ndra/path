@@ -5,6 +5,7 @@ verbatim as the body of the matching GitHub release.
 
 | Version | Date | Notes |
 |---|---|---|
+| v0.2.14 | 2026-11-30 | [changelog/v0.2.14.md](changelog/v0.2.14.md) |
 | v0.2.13 | 2026-11-29 | [changelog/v0.2.13.md](changelog/v0.2.13.md) |
 | v0.2.11 | 2026-11-24 | [changelog/v0.2.11.md](changelog/v0.2.11.md) |
 | v0.2.10 | 2026-11-24 | [changelog/v0.2.10.md](changelog/v0.2.10.md) |

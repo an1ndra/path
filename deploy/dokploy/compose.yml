@@ -55,6 +55,9 @@ services:
       GATEWAY_ADMIN_TOKEN: ${GATEWAY_ADMIN_TOKEN:-}
       GATEWAY_PROXY_AUTH: ${GATEWAY_PROXY_AUTH:-false}
       GATEWAY_PROXY_AUTH_HEADER: ${GATEWAY_PROXY_AUTH_HEADER:-X-Forwarded-User}
+      # Long-context coding agents send several MB of JSON. The app default (1 MiB) is
+      # too small for a 1M-token model, so the deployed stack allows 16 MiB.
+      GATEWAY_MAX_REQUEST_BYTES: ${GATEWAY_MAX_REQUEST_BYTES:-16777216}
       GATEWAY_RATE_LIMIT_BACKEND: ${GATEWAY_RATE_LIMIT_BACKEND:-memory}
       VALKEY_HOST: ${VALKEY_HOST:-valkey}
       GATEWAY_USAGE_RETENTION: ${GATEWAY_USAGE_RETENTION:-180d}

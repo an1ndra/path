@@ -33,7 +33,7 @@ embeddings, system prompts, the admin surface and metering.
 python3 tools/mock-upstream.py 9099 &
 GATEWAY_ADMIN_TOKEN=test-admin GATEWAY_SEED_DEFAULTS=true \
   GATEWAY_SEMANTIC_MODEL=embed-test \
-  java -jar path-gateway/target/path-0.2.13.jar &
+  java -jar path-gateway/target/path-0.2.14.jar &
 python3 tools/smoke_test.py
 ```
 

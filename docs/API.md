@@ -397,6 +397,9 @@ ids land at `0.00` and are flagged in `description`.
 | PATCH | `/admin/ip-rules/{id}` | enable or disable a rule |
 | DELETE | `/admin/ip-rules/{id}` | delete a rule |
 | GET | `/admin/ip-observations?limit=100` | addresses seen at `/admin` and `/v1`, with country and user agent |
+| GET | `/admin/end-users?limit=200` | end-user spend, requests, tokens and last seen |
+| POST | `/admin/end-users/block` | block an `end_user` (`end_user`, `reason`) |
+| DELETE | `/admin/end-users/block?endUser=` | unblock an end user |
 | GET | `/admin/audit?limit=100&page=0&action=` | admin writes, newest first |
 | GET | `/admin/prompt-logs?limit=50&page=0&keyId=` | stored prompts when logging is on |
 | POST | `/admin/digest/test?date=2026-11-19` | send yesterday's summary now and return its text |

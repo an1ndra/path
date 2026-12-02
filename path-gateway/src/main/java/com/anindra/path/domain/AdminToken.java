@@ -35,6 +35,12 @@ public class AdminToken {
     @Column(nullable = false, length = 32)
     private String scopes = "read";
 
+    /** owner, admin or viewer. Null keeps the legacy scopes-only behaviour. */
+    @Column(length = 16)
+    private String role;
+
+    private Instant expiresAt;
+
     @Column(nullable = false)
     private boolean enabled = true;
 

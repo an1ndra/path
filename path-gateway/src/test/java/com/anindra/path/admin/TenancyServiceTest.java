@@ -24,6 +24,9 @@ class TenancyServiceTest {
     @Autowired
     private ProjectRepository projects;
 
+    @Autowired
+    private com.anindra.path.repo.AdminTokenRepository adminTokens;
+
     @BeforeEach
     void clean() {
         projects.deleteAll();
@@ -76,6 +79,37 @@ class TenancyServiceTest {
     @Test
     void invalidScopesAreRejected() {
         assertThatThrownBy(() -> tenancy.createToken("bad", "admin"))
+                .isInstanceOf(ApiException.class)
+                .hasFieldOrPropertyWithValue("code", "invalid_request");
+    }
+
+    @Test
+    void aViewerRoleOverridesWriteScopes() {
+        var created = tenancy.createToken("viewer", "read,write", "viewer", null);
+
+        var principal = tenancy.authenticate(created.plaintext()).orElseThrow();
+        assertThat(principal.canWrite()).isFalse();
+        assertThat(tenancy.listTokens().stream()
+                .filter(t -> created.token().getId().equals(t.get("id")))
+                .findFirst().orElseThrow().get("role")).isEqualTo("viewer");
+    }
+
+    @Test
+    void anExpiredTokenStopsAuthenticating() {
+        var created = tenancy.createToken("short-lived", "read", "viewer",
+                java.time.Instant.now().plusSeconds(60));
+        assertThat(tenancy.authenticate(created.plaintext())).isPresent();
+
+        var stored = adminTokens.findById(created.token().getId()).orElseThrow();
+        stored.setExpiresAt(java.time.Instant.now().minusSeconds(1));
+        adminTokens.save(stored);
+
+        assertThat(tenancy.authenticate(created.plaintext())).isEmpty();
+    }
+
+    @Test
+    void anUnknownRoleIsRejected() {
+        assertThatThrownBy(() -> tenancy.createToken("bad-role", "read", "superuser", null))
                 .isInstanceOf(ApiException.class)
                 .hasFieldOrPropertyWithValue("code", "invalid_request");
     }

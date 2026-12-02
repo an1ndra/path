@@ -32,6 +32,7 @@ public class ChatService {
     private final UpstreamClient upstream;
     private final UsageService usage;
     private final ApiKeyService apiKeys;
+    private final EndUserService endUserService;
     private final CreditGuard creditGuard;
     private final ProviderCircuitBreaker breaker;
     private final RoutingMetrics metrics;
@@ -42,7 +43,8 @@ public class ChatService {
     private final Map<ProviderType, ProviderAdapter> adapters = new EnumMap<>(ProviderType.class);
 
     public ChatService(RouteResolver resolver, ProviderCredentials credentials, UpstreamClient upstream,
-                       UsageService usage, ApiKeyService apiKeys, CreditGuard creditGuard,
+                       UsageService usage, ApiKeyService apiKeys, EndUserService endUserService,
+                       CreditGuard creditGuard,
                        ProviderCircuitBreaker breaker, RoutingMetrics metrics,
                        ResponseCacheService cache, SemanticCacheService semantic,
                        GatewayProperties props, ObjectMapper mapper,
@@ -52,6 +54,7 @@ public class ChatService {
         this.upstream = upstream;
         this.usage = usage;
         this.apiKeys = apiKeys;
+        this.endUserService = endUserService;
         this.creditGuard = creditGuard;
         this.breaker = breaker;
         this.metrics = metrics;
@@ -63,6 +66,7 @@ public class ChatService {
     }
 
     public Result complete(ChatRequestSpec spec, ClientKey key) {
+        endUserService.assertAllowed(spec.endUser());
         List<RouteResolver.ResolvedRoute> chain = resolver.resolve(spec, key.getId());
         CreditGuard.Reservation reserved = creditGuard.check(key, spec, chain.get(0));
         try {

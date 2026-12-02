@@ -392,6 +392,11 @@ ids land at `0.00` and are flagged in `description`.
 | GET | `/admin/stats?window=24h` | totals, percentiles, cache, providers/models |
 | GET | `/admin/stats?window=24h&bucket=1h` | the same, plus a bucketed time series |
 | GET | `/admin/usage?window=24h&limit=100&page=0&keyId=&endUser=` | raw usage rows, paged; the response carries `total` and `has_more` |
+| GET | `/admin/ip-rules` | IP allow/deny rules |
+| POST | `/admin/ip-rules` | add a rule (`cidr`, `scope`, `action`, `note`, `expires_at`) |
+| PATCH | `/admin/ip-rules/{id}` | enable or disable a rule |
+| DELETE | `/admin/ip-rules/{id}` | delete a rule |
+| GET | `/admin/ip-observations?limit=100` | addresses seen at `/admin` and `/v1`, with country and user agent |
 | GET | `/admin/audit?limit=100&page=0&action=` | admin writes, newest first |
 | GET | `/admin/prompt-logs?limit=50&page=0&keyId=` | stored prompts when logging is on |
 | POST | `/admin/digest/test?date=2026-11-19` | send yesterday's summary now and return its text |

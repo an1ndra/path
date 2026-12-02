@@ -22,7 +22,11 @@ jobs:
             echo "::error::DOKPLOY_API_KEY is not set; cannot trigger the deployment."
             exit 1
           fi
-          curl -fsS -X POST "https://dokploy.hacksubset.com/api/compose.deploy" \
+          status=$(curl -sS -o /tmp/dokploy-response.json -w '%{http_code}' \
+            -X POST "https://dokploy.hacksubset.com/api/compose.deploy" \
             -H "x-api-key: $DOKPLOY_API_KEY" \
             -H "Content-Type: application/json" \
-            -d '{"composeId":"qFd9GlvcRtYr8iYIYNwhl","title":"GitHub tag ${{ github.ref_name }}"}'
+            -d '{"composeId":"qFd9GlvcRtYr8iYIYNwhl","title":"GitHub tag ${{ github.ref_name }}"}')
+          echo "Dokploy answered HTTP $status"
+          head -c 500 /tmp/dokploy-response.json; echo
+          test "$status" -ge 200 && test "$status" -lt 300

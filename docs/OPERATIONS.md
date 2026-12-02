@@ -96,10 +96,11 @@ curl -s localhost:8080/admin/providers/health -H "$A"
 
 ```bash
 curl -s 'localhost:8080/admin/stats?window=24h' -H "$A"
-curl -s 'localhost:8080/admin/usage?window=7d&limit=50' -H "$A"
+curl -s 'localhost:8080/admin/usage?window=7d&limit=50&page=0' -H "$A"
+curl -s 'localhost:8080/admin/usage?window=7d&keyId=3&endUser=alice' -H "$A"
 curl -s 'localhost:8080/admin/usage/export?window=30d&limit=5000' -H "$A" -o usage.csv
-curl -s 'localhost:8080/admin/audit?action=route.update&limit=50' -H "$A"
-curl -s 'localhost:8080/admin/prompt-logs?limit=20' -H "$A"
+curl -s 'localhost:8080/admin/audit?action=route.update&limit=50&page=0' -H "$A"
+curl -s 'localhost:8080/admin/prompt-logs?limit=20&page=0' -H "$A"
 ```
 
 ## CI runners

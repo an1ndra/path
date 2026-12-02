@@ -359,8 +359,9 @@ public class AdminController {
                                      @RequestParam(required = false) Long projectId,
                                      @RequestParam(required = false) String endUser,
                                      @RequestParam(defaultValue = "24h") String window,
-                                     @RequestParam(defaultValue = "100") int limit) {
-        return reporting.usage(keyId, projectId, endUser, window, limit);
+                                     @RequestParam(defaultValue = "100") int limit,
+                                     @RequestParam(defaultValue = "0") int page) {
+        return reporting.usage(keyId, projectId, endUser, window, limit, page);
     }
 
     @PostMapping("/providers/{id}/probe")
@@ -418,14 +419,16 @@ public class AdminController {
 
     @GetMapping("/audit")
     public List<Map<String, Object>> auditLog(@RequestParam(required = false) String action,
-                                              @RequestParam(defaultValue = "100") int limit) {
-        return audit.list(action, limit);
+                                              @RequestParam(defaultValue = "100") int limit,
+                                              @RequestParam(defaultValue = "0") int page) {
+        return audit.list(action, limit, page);
     }
 
     @GetMapping("/prompt-logs")
     public List<Map<String, Object>> promptLogs(@RequestParam(required = false) Long keyId,
-                                                @RequestParam(defaultValue = "50") int limit) {
-        return promptLogs.list(keyId, limit);
+                                                @RequestParam(defaultValue = "50") int limit,
+                                                @RequestParam(defaultValue = "0") int page) {
+        return promptLogs.list(keyId, limit, page);
     }
 
     @PostMapping("/models/sync")

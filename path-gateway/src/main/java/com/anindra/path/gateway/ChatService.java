@@ -121,7 +121,9 @@ public class ChatService {
 
             if (available > 0 && !breaker.isAvailable(providerId)) {
                 lastError = new ApiException(503, "upstream_error", "circuit_open",
-                        "Provider '" + rr.providerSlug() + "' is temporarily unavailable.");
+                        exposeDetail()
+                                ? "Provider '" + rr.providerSlug() + "' is temporarily unavailable."
+                                : "The provider for this model is temporarily unavailable. Retry shortly.");
                 failures.add(rr.providerSlug() + ": circuit open");
                 fallbackFrom = fallbackFrom == null ? rr.providerSlug() : fallbackFrom;
                 continue;
@@ -131,7 +133,9 @@ public class ChatService {
 
             if (apiKey == null) {
                 lastError = ApiException.upstream(502,
-                        "Provider '" + rr.providerSlug() + "' has no API key configured.",
+                        exposeDetail()
+                                ? "Provider '" + rr.providerSlug() + "' has no API key configured."
+                                : "The gateway is not configured for this model. Contact the gateway operator.",
                         "provider_not_configured");
                 failures.add(rr.providerSlug() + ": not configured");
                 fallbackFrom = fallbackFrom == null ? rr.providerSlug() : fallbackFrom;
@@ -156,11 +160,11 @@ public class ChatService {
                     }
                     if (failure.retryable() && i < chain.size() - 1) {
                         failures.add(rr.providerSlug() + ": " + failure.getMessage());
-                        lastError = toApiException(failure);
+                        lastError = toApiException(failure, exposeDetail());
                         fallbackFrom = fallbackFrom == null ? rr.providerSlug() : fallbackFrom;
                         continue;
                     }
-                    lastError = toApiException(failure);
+                    lastError = toApiException(failure, exposeDetail());
                     long latency = elapsedMs(started);
                     usage.recordError(key, spec, rr.providerSlug(), rr.route().getUpstreamModelId(),
                             latency, false, attempts, lastError.status(), lastError.code(), lastError.getMessage());
@@ -199,12 +203,32 @@ public class ChatService {
                 return new Result(normalized, rr.providerSlug(), rr.route().getUpstreamModelId(), cost,
                         latency, cacheKey == null ? "off" : "miss");
 
+            } catch (UpstreamException e) {
+                // Raised by an adapter itself (for example a failed Vertex token exchange),
+                // not by the response check above.
+                if (e.retryable()) {
+                    recordBreakerFailure(providerId, e);
+                }
+                metrics.recordFailure(rr.providerSlug(), spec.publicModel());
+                log.warn("Upstream {} failed before a response: {} ({})",
+                        rr.providerSlug(), e.getMessage(), e.providerCode());
+                lastError = toApiException(e, exposeDetail());
+                failures.add(rr.providerSlug() + ": " + e.getMessage());
+                fallbackFrom = fallbackFrom == null ? rr.providerSlug() : fallbackFrom;
+                if (e.retryable() && i < chain.size() - 1) {
+                    continue;
+                }
+                usage.recordError(key, spec, rr.providerSlug(), rr.route().getUpstreamModelId(),
+                        elapsedMs(started), false, attempts, lastError.status(), lastError.code(),
+                        lastError.getMessage());
+                throw lastError;
+
             } catch (IOException e) {
                 breaker.onFailure(providerId);
                 metrics.recordFailure(rr.providerSlug(), spec.publicModel());
                 String reason = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
-                lastError = ApiException.upstream(502,
-                        "Could not reach " + rr.providerSlug() + ": " + reason, "upstream_network_error");
+                log.warn("Could not reach upstream {}: {}", rr.providerSlug(), reason);
+                lastError = networkError(rr.providerSlug(), reason, exposeDetail());
                 failures.add(rr.providerSlug() + ": " + reason);
                 fallbackFrom = fallbackFrom == null ? rr.providerSlug() : fallbackFrom;
                 if (i == chain.size() - 1) {
@@ -216,9 +240,16 @@ public class ChatService {
             }
         }
 
+        if (!failures.isEmpty()) {
+            log.warn("All routes failed for model {}: {}", spec.publicModel(), String.join("; ", failures));
+        }
         if (lastError == null) {
-            lastError = ApiException.upstream(502, "All upstream routes failed.", "all_providers_failed");
-        } else if (!failures.isEmpty()) {
+            lastError = ApiException.upstream(502,
+                    exposeDetail()
+                            ? "All upstream routes failed."
+                            : "No provider could serve this request right now. Retry shortly.",
+                    "all_providers_failed");
+        } else if (exposeDetail() && !failures.isEmpty()) {
             lastError = new ApiException(lastError.status(), lastError.type(), lastError.code(),
                     lastError.getMessage() + " (routes tried: " + String.join("; ", failures) + ")");
         }
@@ -256,10 +287,17 @@ public class ChatService {
     private ProviderAdapter adapterFor(Provider provider) {
         ProviderAdapter adapter = adapters.get(provider.getType());
         if (adapter == null) {
-            throw ApiException.upstream(500, "No adapter for provider type " + provider.getType(),
+            throw ApiException.upstream(500,
+                    exposeDetail()
+                            ? "No adapter for provider type " + provider.getType()
+                            : "This model is not supported by the gateway.",
                     "adapter_missing");
         }
         return adapter;
+    }
+
+    private boolean exposeDetail() {
+        return props.getErrors().isExposeUpstreamDetail();
     }
 
     static String firstNonBlank(String... values) {
@@ -271,7 +309,54 @@ public class ChatService {
         return null;
     }
 
+    /** A connect/read failure that never produced an HTTP status from the provider. */
+    static ApiException networkError(String providerSlug, String reason, boolean exposeDetail) {
+        return ApiException.upstream(502,
+                exposeDetail
+                        ? "Could not reach " + providerSlug + ": " + reason
+                        : "The selected provider is currently unreachable. Retry shortly.",
+                "upstream_network_error");
+    }
+
+    /** Client-facing mapping: the gateway's own wording, never the provider's. */
     public static ApiException toApiException(UpstreamException e) {
+        return toApiException(e, false);
+    }
+
+    public static ApiException toApiException(UpstreamException e, boolean exposeDetail) {
+        if (exposeDetail) {
+            return toDetailedApiException(e);
+        }
+        int status = e.status();
+        if (status == 400 || status == 422) {
+            // This one is about the caller's own body ("context length exceeded",
+            // "unsupported role"), so the detail is useful and safe to keep.
+            return new ApiException(400, "invalid_request_error", "upstream_invalid_request", e.getMessage());
+        }
+        if (status == 401 || status == 403) {
+            return new ApiException(502, "upstream_error", "provider_auth_error",
+                    "The gateway could not authenticate with the selected provider. "
+                            + "This is a gateway configuration problem, not a problem with your request.");
+        }
+        if (status == 404) {
+            return ApiException.notFound(
+                    "The requested model is not available on the selected provider.", "model_not_found");
+        }
+        if (status == 429) {
+            int retryAfter = e.retryAfterSeconds() > 0 ? e.retryAfterSeconds() : 5;
+            return ApiException.rateLimited(
+                    "The provider is rate limiting requests. Retry shortly.", retryAfter);
+        }
+        if (status == 408) {
+            return new ApiException(504, "upstream_error", "upstream_timeout",
+                    "The provider did not respond in time. Retry shortly.");
+        }
+        return new ApiException(502, "upstream_error", "upstream_error",
+                "The provider returned an error. Retry shortly.");
+    }
+
+    /** Opt-in passthrough for operators debugging an integration. */
+    private static ApiException toDetailedApiException(UpstreamException e) {
         int status = e.status();
         if (status == 400 || status == 422) {
             return new ApiException(400, "invalid_request_error", "upstream_invalid_request", e.getMessage());

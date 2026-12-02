@@ -1,6 +1,7 @@
 package com.anindra.path.gateway;
 
 import com.anindra.path.api.ApiException;
+import com.anindra.path.config.GatewayProperties;
 import com.anindra.path.domain.ClientKey;
 import com.anindra.path.domain.Provider;
 import com.anindra.path.domain.ProviderType;
@@ -34,6 +35,7 @@ public class EmbeddingsService {
     private final ApiKeyService apiKeys;
     private final CreditGuard creditGuard;
     private final ObjectMapper mapper;
+    private final GatewayProperties props;
 
     public Result embed(ObjectNode request, ClientKey key) {
         JsonNode input = request.get("input");
@@ -59,7 +61,9 @@ public class EmbeddingsService {
         String apiKey = credentials.apiKey(provider);
         if (apiKey == null) {
             throw ApiException.upstream(502,
-                    "Provider '" + provider.getSlug() + "' has no API key configured.",
+                    exposeDetail()
+                            ? "Provider '" + provider.getSlug() + "' has no API key configured."
+                            : "The gateway is not configured for this model. Contact the gateway operator.",
                     "provider_not_configured");
         }
 
@@ -83,7 +87,7 @@ public class EmbeddingsService {
                     headers, body.toString());
             if (!response.ok()) {
                 throw ChatService.toApiException(UpstreamClient.mapError(
-                        response.status(), response.body(), response.headers()));
+                        response.status(), response.body(), response.headers()), exposeDetail());
             }
             JsonNode parsed = mapper.readTree(response.body());
             if (parsed instanceof ObjectNode object) {
@@ -94,12 +98,15 @@ public class EmbeddingsService {
                     UsageService.CallMeta.nonStream(ChatService.elapsedMs(started), null, "stop", 1, null));
             return new Result(parsed, provider.getSlug(), resolved.route().getUpstreamModelId(), cost);
         } catch (IOException e) {
-            throw ApiException.upstream(502, "Could not reach " + provider.getSlug() + ": " + e.getMessage(),
-                    "upstream_network_error");
+            throw ChatService.networkError(provider.getSlug(), e.getMessage(), exposeDetail());
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw ApiException.upstream(502, "Request interrupted", "upstream_interrupted");
         }
+    }
+
+    private boolean exposeDetail() {
+        return props.getErrors().isExposeUpstreamDetail();
     }
 
     /** RouteResolver speaks ChatRequestSpec; embeddings only need the model and fallbacks. */

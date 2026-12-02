@@ -84,6 +84,19 @@ public class GatewayProperties {
     private SharedState sharedState = new SharedState();
     private Alert alert = new Alert();
     private Digest digest = new Digest();
+    private Errors errors = new Errors();
+
+    /**
+     * What an upstream failure looks like to the caller. Provider text can name the
+     * provider, echo part of a credential, or leak internal hostnames, so it is
+     * off by default; the full cause is always logged.
+     */
+    @Getter
+    @Setter
+    public static class Errors {
+        /** Put the provider's raw error text and per-route details in the response. */
+        private boolean exposeUpstreamDetail = false;
+    }
 
     /** Daily spend digest. Off when no email channel is configured, whatever this says. */
     @Getter

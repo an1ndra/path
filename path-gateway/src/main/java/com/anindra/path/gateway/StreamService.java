@@ -41,6 +41,7 @@ public class StreamService {
     private final ProviderCredentials credentials;
     private final UpstreamClient upstream;
     private final UsageService usage;
+    private final EndUserService endUserService;
     private final CreditGuard creditGuard;
     private final ProviderCircuitBreaker breaker;
     private final RoutingMetrics metrics;
@@ -50,13 +51,15 @@ public class StreamService {
     private final Map<ProviderType, ProviderAdapter> adapters = new EnumMap<>(ProviderType.class);
 
     public StreamService(RouteResolver resolver, ProviderCredentials credentials, UpstreamClient upstream,
-                         UsageService usage, CreditGuard creditGuard, ProviderCircuitBreaker breaker,
+                         UsageService usage, EndUserService endUserService, CreditGuard creditGuard,
+                         ProviderCircuitBreaker breaker,
                          RoutingMetrics metrics, ResponseCacheService cache, ObjectMapper mapper,
                          GatewayProperties props, List<ProviderAdapter> adapterList) {
         this.resolver = resolver;
         this.credentials = credentials;
         this.upstream = upstream;
         this.usage = usage;
+        this.endUserService = endUserService;
         this.creditGuard = creditGuard;
         this.breaker = breaker;
         this.metrics = metrics;
@@ -73,6 +76,7 @@ public class StreamService {
 
     /** Resolve the fallback chain and authorise spend. Throws before any bytes are sent. */
     public Prepared prepare(ChatRequestSpec spec, ClientKey key) {
+        endUserService.assertAllowed(spec.endUser());
         List<RouteResolver.ResolvedRoute> chain = resolver.resolve(spec, key.getId());
         CreditGuard.Reservation reserved = creditGuard.check(key, spec, chain.get(0));
         return new Prepared(chain, reserved);

@@ -170,7 +170,11 @@ public class TenancyService {
             row.put("name", token.getName());
             row.put("masked_token", token.getTokenPrefix() + "..." + token.getTokenSuffix());
             row.put("scopes", token.getScopes());
+            row.put("role", roleOf(token));
             row.put("enabled", token.isEnabled());
+            row.put("expires_at", token.getExpiresAt() == null ? null : token.getExpiresAt().toString());
+            row.put("expired", token.getExpiresAt() != null
+                    && token.getExpiresAt().isBefore(java.time.Instant.now()));
             row.put("created_at", token.getCreatedAt().toString());
             out.add(row);
         }
@@ -179,10 +183,20 @@ public class TenancyService {
 
     @Transactional
     public CreatedToken createToken(String name, String scopes) {
+        return createToken(name, scopes, null, null);
+    }
+
+    @Transactional
+    public CreatedToken createToken(String name, String scopes, String role,
+                                    java.time.Instant expiresAt) {
         if (name == null || name.isBlank()) {
             throw ApiException.badRequest("name is required", "name");
         }
-        String normalized = normalizeScopes(scopes);
+        String normalizedRole = normalizeRole(role);
+        String normalized = normalizedRole == null ? normalizeScopes(scopes) : scopesForRole(normalizedRole);
+        if (expiresAt != null && !expiresAt.isAfter(java.time.Instant.now())) {
+            throw ApiException.badRequest("'expires_at' must be in the future.", "expires_at");
+        }
         String secret = "adm_" + random(40);
         AdminToken token = new AdminToken();
         token.setName(name.trim());
@@ -190,6 +204,8 @@ public class TenancyService {
         token.setTokenPrefix(secret.substring(0, 12));
         token.setTokenSuffix(secret.substring(secret.length() - 4));
         token.setScopes(normalized);
+        token.setRole(normalizedRole);
+        token.setExpiresAt(expiresAt);
         tokens.save(token);
         return new CreatedToken(token, secret);
     }
@@ -206,7 +222,31 @@ public class TenancyService {
     public Optional<Principal> authenticate(String rawToken) {
         return tokens.findByTokenHash(ApiKeyService.hash(rawToken))
                 .filter(AdminToken::isEnabled)
-                .map(token -> new Principal(token.getName(), scopesOf(token.getScopes())));
+                .filter(token -> token.getExpiresAt() == null
+                        || token.getExpiresAt().isAfter(java.time.Instant.now()))
+                .map(token -> new Principal(token.getName(),
+                        token.getRole() == null ? scopesOf(token.getScopes())
+                                : scopesOf(scopesForRole(token.getRole()))));
+    }
+
+    private static String normalizeRole(String role) {
+        if (role == null || role.isBlank()) {
+            return null;
+        }
+        String value = role.trim().toLowerCase();
+        if (!value.equals("owner") && !value.equals("admin") && !value.equals("viewer")) {
+            throw ApiException.badRequest("'role' must be owner, admin or viewer.", "role");
+        }
+        return value;
+    }
+
+    private static String roleOf(AdminToken token) {
+        return token.getRole() != null ? token.getRole()
+                : scopesOf(token.getScopes()).contains("write") ? "admin" : "viewer";
+    }
+
+    private static String scopesForRole(String role) {
+        return "viewer".equals(role) ? "read" : "read,write";
     }
 
     private static String normalizeScopes(String scopes) {

@@ -282,7 +282,9 @@ public class AdminController {
                                Integer maxConcurrentRequests) {
     }
 
-    public record TokenInput(String name, String scopes) {
+    public record TokenInput(String name, String scopes, String role,
+                             @com.fasterxml.jackson.annotation.JsonAlias("expiresAt")
+                             String expires_at) {
     }
 
     @GetMapping("/projects")
@@ -327,12 +329,15 @@ public class AdminController {
 
     @PostMapping("/tokens")
     public Map<String, Object> createToken(@RequestBody TokenInput input) {
-        var created = tenancy.createToken(input.name(), input.scopes());
+        var created = tenancy.createToken(input.name(), input.scopes(), input.role(),
+                input.expires_at() == null || input.expires_at().isBlank()
+                        ? null : instant(input.expires_at(), "expires_at"));
         audit.record("token.create", "token:" + created.token().getId(), input);
         Map<String, Object> view = new java.util.LinkedHashMap<>();
         view.put("id", created.token().getId());
         view.put("name", created.token().getName());
         view.put("scopes", created.token().getScopes());
+        view.put("role", created.token().getRole());
         view.put("token", created.plaintext());
         view.put("warning", "Store this token now. It is not shown again.");
         return view;

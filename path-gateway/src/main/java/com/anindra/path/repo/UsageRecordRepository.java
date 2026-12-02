@@ -89,6 +89,11 @@ public interface UsageRecordRepository extends JpaRepository<UsageRecord, Long> 
             + "group by u.publicModelId order by sum(u.costUsd) desc")
     List<Object[]> topModelsByCostBetween(Instant from, Instant to, Pageable pageable);
 
+    @Query("select u.endUser, count(u), coalesce(sum(u.totalTokens), 0), "
+            + "coalesce(sum(u.costUsd), 0), max(u.createdAt) from UsageRecord u "
+            + "where u.endUser is not null group by u.endUser order by sum(u.costUsd) desc")
+    List<Object[]> groupByEndUser(Pageable pageable);
+
     @Query("select u.publicModelId, u.latencyMs from UsageRecord u "
             + "where u.status = com.anindra.path.domain.UsageRecord.Status.SUCCESS "
             + "and u.publicModelId is not null and u.createdAt >= :from and u.createdAt < :to "

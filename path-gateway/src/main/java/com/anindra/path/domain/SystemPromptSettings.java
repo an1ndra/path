@@ -25,7 +25,7 @@ public class SystemPromptSettings {
 
     private boolean enabled;
 
-    @Column(length = 16000)
+    @Column(length = 100000)
     private String text = "";
 
     private Instant updatedAt;

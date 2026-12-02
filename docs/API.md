@@ -109,8 +109,9 @@ curl -s -X PUT http://localhost:8080/admin/system-prompt \
   -d '{"enabled":true,"text":"Always answer in British English."}'
 ```
 
-`text` accepts up to 16,000 characters. Enabling with blank text returns 400; disabling
-keeps the stored text. The console edits this same endpoint.
+`text` accepts up to 100,000 characters. Enabling with blank text returns 400; disabling
+keeps the stored text. The console edits this same endpoint and reads the live limit from
+`max_chars`.
 
 **Non-streaming**
 

@@ -9,7 +9,9 @@ Notes for the next release. Nothing is published from this file; copy it to
 
 ## Changed
 
-- Nothing yet.
+- The gateway-wide default system prompt now accepts up to 100,000 characters
+  (was 16,000), enough for a full upstream prompt. Migration `V24` widens the
+  column; the admin console reads the new limit from `max_chars`.
 
 ## Fixed
 

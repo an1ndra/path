@@ -84,6 +84,17 @@ class SystemPromptServiceTest {
     }
 
     @Test
+    void aPromptBeyondTheOldLimitIsAccepted() {
+        // 16k was too small for a full upstream prompt; 20k must round-trip.
+        String longPrompt = "x".repeat(20_000);
+
+        service.save(longPrompt, true);
+
+        assertThat(service.activeText()).hasSize(20_000);
+        assertThat(service.view().get("max_chars")).isEqualTo(SystemPromptService.MAX_CHARS);
+    }
+
+    @Test
     void promptsLongerThanTheLimitAreRejected() {
         String tooLong = "x".repeat(SystemPromptService.MAX_CHARS + 1);
         assertThatThrownBy(() -> service.save(tooLong, true))

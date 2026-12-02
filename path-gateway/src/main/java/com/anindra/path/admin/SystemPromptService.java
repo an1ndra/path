@@ -34,7 +34,8 @@ import java.util.concurrent.atomic.AtomicReference;
 @RequiredArgsConstructor
 public class SystemPromptService {
 
-    public static final int MAX_CHARS = 16000;
+    /** Large enough for a full upstream prompt; the Claude Code core prompt is ~18k. */
+    public static final int MAX_CHARS = 100_000;
     private static final Duration CACHE_TTL = Duration.ofSeconds(5);
 
     private final SystemPromptSettingsRepository repository;

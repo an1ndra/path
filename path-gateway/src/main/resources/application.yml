@@ -120,6 +120,11 @@ gateway:
     enabled: ${GATEWAY_DIGEST:true}
     cron: "${GATEWAY_DIGEST_CRON:0 0 8 * * *}"
   usage-retention: ${GATEWAY_USAGE_RETENTION:180d}
+  # Provider error text can name the provider, echo part of a credential, or expose
+  # internal hostnames. Off means callers get the gateway's own message; the full
+  # cause is still logged and visible in the admin probe.
+  errors:
+    expose-upstream-detail: ${GATEWAY_EXPOSE_UPSTREAM_DETAIL:false}
   idempotency:
     ttl: ${GATEWAY_IDEMPOTENCY_TTL:24h}
     pending-timeout: ${GATEWAY_IDEMPOTENCY_PENDING:2m}

@@ -42,9 +42,10 @@ Every failure uses the OpenAI envelope:
 | `insufficient_credits` | 402 | balance cannot cover the call |
 | `rate_limit_exceeded` | 429 | per-key RPM limit (has `Retry-After`) |
 | `provider_not_configured` | 502 | provider row has no credential |
-| `provider_auth_error` | 502 | upstream rejected the gateway's key |
+| `provider_auth_error` | 502 | upstream rejected the gateway's key (expired, revoked or wrong) |
 | `upstream_invalid_request` | 400 | upstream rejected the client's body |
 | `upstream_timeout` | 504 | connect/read/idle timeout |
+| `upstream_network_error` | 502 | the provider could not be reached |
 | `upstream_error` | 502 | upstream 5xx or unmapped failure |
 | `all_providers_failed` | 502 | every route in the chain failed |
 | `circuit_open` | 503 | provider parked by the circuit breaker |
@@ -57,6 +58,17 @@ Every failure uses the OpenAI envelope:
 | `shutting_down` | 503 | instance is draining; retry elsewhere |
 | `unsupported_endpoint` | 501 | endpoint not available for this provider type |
 | `route_exists` / `provider_exists` | 409 | duplicate admin create |
+
+Upstream failures are translated into the gateway's own message. The provider's raw
+text is **not** returned by default for authentication, network, timeout and 5xx
+failures: it can name the provider, echo part of a credential (some providers include
+the key prefix in an auth error), or expose internal hostnames. A 400/422 is the
+exception, because its text describes the caller's own body (`context length exceeded`,
+`unsupported role`) and is useful; it is passed through unchanged. The full cause is
+logged with the provider slug and remains visible through
+`POST /admin/providers/{id}/probe`. Set `GATEWAY_EXPOSE_UPSTREAM_DETAIL=true` when
+debugging an integration and you want the raw text plus the per-route failure list in
+the response.
 
 ---
 

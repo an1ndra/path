@@ -38,6 +38,7 @@ except the provider credentials you actually use.
 | `GATEWAY_IDEMPOTENCY_MAX_BYTES` | `2097152` | larger responses are not stored for replay |
 | `GATEWAY_IDEMPOTENCY_PENDING` | `2m` | abandoned PENDING claims are reclaimed after this |
 | `GATEWAY_CACHE_MAX_BYTES` | `2097152` | larger responses are not cached |
+| `GATEWAY_EXPOSE_UPSTREAM_DETAIL` | `false` | return the provider's raw error text and per-route details to callers; off keeps the gateway's own wording |
 
 Timeouts live in `application.yml` under `gateway.*`: `connect-timeout` (10s),
 `request-timeout` (180s), `stream-idle-timeout` (120s). A provider row can override the

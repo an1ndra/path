@@ -129,7 +129,9 @@ public class StreamService {
 
             if (available > 0 && !breaker.isAvailable(providerId)) {
                 lastError = new ApiException(503, "upstream_error", "circuit_open",
-                        "Provider '" + provider.getSlug() + "' is temporarily unavailable.");
+                        exposeDetail()
+                                ? "Provider '" + provider.getSlug() + "' is temporarily unavailable."
+                                : "The provider for this model is temporarily unavailable. Retry shortly.");
                 failures.add(provider.getSlug() + ": circuit open");
                 fallbackFrom = fallbackFrom == null ? provider.getSlug() : fallbackFrom;
                 continue;
@@ -138,13 +140,19 @@ public class StreamService {
             attempts++;
 
             if (adapter == null) {
-                lastError = ApiException.upstream(500, "No adapter for " + provider.getType(), "adapter_missing");
+                lastError = ApiException.upstream(500,
+                        exposeDetail()
+                                ? "No adapter for " + provider.getType()
+                                : "This model is not supported by the gateway.",
+                        "adapter_missing");
                 continue;
             }
             String apiKey = credentials.apiKey(provider);
             if (apiKey == null) {
                 lastError = ApiException.upstream(502,
-                        "Provider '" + provider.getSlug() + "' has no API key configured.",
+                        exposeDetail()
+                                ? "Provider '" + provider.getSlug() + "' has no API key configured."
+                                : "The gateway is not configured for this model. Contact the gateway operator.",
                         "provider_not_configured");
                 failures.add(provider.getSlug() + ": not configured");
                 fallbackFrom = fallbackFrom == null ? provider.getSlug() : fallbackFrom;
@@ -226,6 +234,8 @@ public class StreamService {
                 return true;
 
             } catch (UpstreamException e) {
+                log.warn("Stream route {} -> {} ({}): {}", provider.getSlug(), e.status(),
+                        e.providerCode(), e.getMessage());
                 metrics.recordFailure(provider.getSlug(), spec.publicModel());
                 if (e.retryable()) {
                     if (e.status() == 429 && e.retryAfterSeconds() > 0) {
@@ -234,7 +244,7 @@ public class StreamService {
                         breaker.onFailure(providerId);
                     }
                 }
-                lastError = ChatService.toApiException(e);
+                lastError = ChatService.toApiException(e, exposeDetail());
                 if (!committed && e.retryable() && i < chain.size() - 1) {
                     log.warn("Stream route {} failed before first chunk ({}), trying next",
                             provider.getSlug(), e.getMessage());
@@ -265,10 +275,9 @@ public class StreamService {
 
             } catch (IOException e) {
                 breaker.onFailure(providerId);
+                log.warn("Stream to upstream {} broke: {}", provider.getSlug(), e.getMessage());
                 if (!committed) {
-                    lastError = ApiException.upstream(502,
-                            "Could not reach " + provider.getSlug() + ": " + e.getMessage(),
-                            "upstream_network_error");
+                    lastError = ChatService.networkError(provider.getSlug(), e.getMessage(), exposeDetail());
                     if (i < chain.size() - 1) {
                         failures.add(provider.getSlug() + ": " + e.getMessage());
                         fallbackFrom = fallbackFrom == null ? provider.getSlug() : fallbackFrom;
@@ -276,7 +285,9 @@ public class StreamService {
                     }
                 }
                 lastError = ApiException.upstream(502,
-                        "Stream to " + provider.getSlug() + " broke: " + e.getMessage(),
+                        exposeDetail()
+                                ? "Stream to " + provider.getSlug() + " broke: " + e.getMessage()
+                                : "The connection to the provider was interrupted. Retry shortly.",
                         "upstream_stream_error");
                 usage.recordError(key, spec, provider.getSlug(), rr.route().getUpstreamModelId(),
                         ChatService.elapsedMs(started), true, attempts, lastError.status(), lastError.code(), lastError.getMessage());
@@ -298,9 +309,16 @@ public class StreamService {
             }
         }
 
+        if (!failures.isEmpty()) {
+            log.warn("All stream routes failed for model {}: {}", spec.publicModel(), String.join("; ", failures));
+        }
         if (lastError == null) {
-            lastError = ApiException.upstream(502, "All upstream routes failed.", "all_providers_failed");
-        } else if (!failures.isEmpty()) {
+            lastError = ApiException.upstream(502,
+                    exposeDetail()
+                            ? "All upstream routes failed."
+                            : "No provider could serve this request right now. Retry shortly.",
+                    "all_providers_failed");
+        } else if (exposeDetail() && !failures.isEmpty()) {
             lastError = new ApiException(lastError.status(), lastError.type(), lastError.code(),
                     lastError.getMessage() + " (routes tried: " + String.join("; ", failures) + ")");
         }
@@ -308,6 +326,10 @@ public class StreamService {
                 lastError.code(), lastError.getMessage());
         emitError(out, lastError);
         return false;
+    }
+
+    private boolean exposeDetail() {
+        return props.getErrors().isExposeUpstreamDetail();
     }
 
     /** Writes through while capturing the SSE payload for the response cache. */

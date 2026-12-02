@@ -298,6 +298,28 @@ def main():
     check("allow_fallbacks=false surfaces the 500", status == 502 and
           body.get("error", {}).get("code") == "upstream_error", str(status) + str(body)[:200])
 
+    # Provider text must stay behind the gateway: an expired key is our fault, not the
+    # caller's, and the upstream body can echo part of the credential.
+    jreq("POST", "/admin/routes", {
+        "publicModelId": "auth-error-test", "providerId": providers["openai"]["id"],
+        "upstreamModelId": "unauthorized-model", "priority": 1,
+        "inputPricePerMillion": 1, "outputPricePerMillion": 1}, admin=True)
+    status, _, body = jreq("POST", "/v1/chat/completions", {
+        "model": "auth-error-test", "messages": [{"role": "user", "content": "hi"}]}, key=key)
+    err = body.get("error", {})
+    check("expired provider key is reported as the gateway's error",
+          status == 502 and err.get("code") == "provider_auth_error"
+          and "bad key" not in err.get("message", "")
+          and "gateway configuration" in err.get("message", ""),
+          str(status) + str(err)[:200])
+
+    _, _, streamed = sse_post("/v1/chat/completions", {
+        "model": "auth-error-test", "stream": True,
+        "messages": [{"role": "user", "content": "hi"}]}, key)
+    stream_error = next((p for p in streamed if "provider_auth_error" in p), "")
+    check("streaming uses the same gateway-owned error",
+          bool(stream_error) and "bad key" not in stream_error, stream_error[:200])
+
     # --------------------------------------------------------------- limits, params
     status, _, body = jreq("POST", "/v1/chat/completions",
                            {"model": "gpt-4o-mini",

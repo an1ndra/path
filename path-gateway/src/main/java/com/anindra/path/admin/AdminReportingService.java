@@ -26,27 +26,47 @@ public class AdminReportingService {
     private final com.anindra.path.repo.ClientKeyRepository keys;
 
     public Map<String, Object> usage(Long keyId, Long projectId, String endUser, String window,
-                                     int limit) {
+                                     int limit, int page) {
         Duration parsed = Durations.cap(Durations.parse(window, Duration.ofHours(24)), Duration.ofDays(365));
         int capped = Math.max(1, Math.min(limit, 500));
+        int safePage = Math.max(0, page);
+        PageRequest pageable = PageRequest.of(safePage, capped);
         java.time.Instant from = java.time.Instant.now().minus(parsed);
+        boolean hasEndUser = endUser != null && !endUser.isBlank();
 
         List<UsageRecord> records;
-        if (endUser != null && !endUser.isBlank()) {
-            records = keyId != null
-                    ? usage.findByClientKeyIdAndEndUserOrderByCreatedAtDesc(
-                            keyId, endUser, PageRequest.of(0, capped))
-                    : usage.findAll(PageRequest.of(0, capped)).stream()
-                            .filter(r -> endUser.equals(r.getEndUser())).toList();
-        } else if (keyId != null) {
-            records = usage.findByClientKeyIdOrderByCreatedAtDesc(keyId, PageRequest.of(0, capped));
+        long total;
+        if (keyId != null) {
+            if (hasEndUser) {
+                records = usage.findByClientKeyIdAndEndUserAndCreatedAtAfterOrderByCreatedAtDesc(
+                        keyId, endUser, from, pageable);
+                total = usage.countByClientKeyIdAndEndUserAndCreatedAtAfter(keyId, endUser, from);
+            } else {
+                records = usage.findByClientKeyIdAndCreatedAtAfterOrderByCreatedAtDesc(
+                        keyId, from, pageable);
+                total = usage.countByClientKeyIdAndCreatedAtAfter(keyId, from);
+            }
         } else if (projectId != null) {
             List<Long> keyIds = projectKeyIds(projectId);
-            records = keyIds.isEmpty() ? List.of()
-                    : usage.findByClientKeyIdInAndCreatedAtAfterOrderByCreatedAtDesc(
-                            keyIds, from, PageRequest.of(0, capped));
+            if (keyIds.isEmpty()) {
+                records = List.of();
+                total = 0;
+            } else if (hasEndUser) {
+                records = usage.findByClientKeyIdInAndEndUserAndCreatedAtAfterOrderByCreatedAtDesc(
+                        keyIds, endUser, from, pageable);
+                total = usage.countByClientKeyIdInAndEndUserAndCreatedAtAfter(keyIds, endUser, from);
+            } else {
+                records = usage.findByClientKeyIdInAndCreatedAtAfterOrderByCreatedAtDesc(
+                        keyIds, from, pageable);
+                total = usage.countByClientKeyIdInAndCreatedAtAfter(keyIds, from);
+            }
+        } else if (hasEndUser) {
+            records = usage.findByEndUserAndCreatedAtAfterOrderByCreatedAtDesc(
+                    endUser, from, pageable);
+            total = usage.countByEndUserAndCreatedAtAfter(endUser, from);
         } else {
-            records = usage.findByCreatedAtAfterOrderByCreatedAtDesc(from, PageRequest.of(0, capped));
+            records = usage.findByCreatedAtAfterOrderByCreatedAtDesc(from, pageable);
+            total = usage.countByCreatedAtAfter(from);
         }
 
         List<Map<String, Object>> rows = new ArrayList<>();
@@ -56,7 +76,7 @@ public class AdminReportingService {
             row.put("at", r.getCreatedAt().toString());
             row.put("key_id", r.getClientKeyId());
             row.put("key_name", r.getClientKeyName());
-        row.put("end_user", r.getEndUser());
+            row.put("end_user", r.getEndUser());
             row.put("model", r.getPublicModelId());
             row.put("provider", r.getProviderSlug());
             row.put("upstream_model", r.getUpstreamModelId());
@@ -97,7 +117,11 @@ public class AdminReportingService {
         out.put("window", parsed.toString());
         out.put("project_id", projectId);
         out.put("end_user", endUser);
+        out.put("page", safePage);
+        out.put("limit", capped);
         out.put("count", rows.size());
+        out.put("total", total);
+        out.put("has_more", ((long) safePage + 1) * capped < total);
         out.put("data", rows);
         return out;
     }
@@ -106,17 +130,31 @@ public class AdminReportingService {
     public String usageCsv(Long keyId, Long projectId, String endUser, java.time.Instant from,
                            java.time.Instant to, int limit) {
         int capped = Math.max(1, Math.min(limit, 50_000));
+        PageRequest pageable = PageRequest.of(0, capped);
+        boolean hasEndUser = endUser != null && !endUser.isBlank();
         List<UsageRecord> rows;
-        if (projectId != null) {
+        if (keyId != null) {
+            rows = hasEndUser
+                    ? usage.findByClientKeyIdAndEndUserAndCreatedAtBetweenOrderByCreatedAtAsc(
+                            keyId, endUser, from, to, pageable)
+                    : usage.findByClientKeyIdAndCreatedAtBetweenOrderByCreatedAtAsc(
+                            keyId, from, to, pageable);
+        } else if (projectId != null) {
             List<Long> keyIds = projectKeyIds(projectId);
-            rows = keyIds.isEmpty() ? List.of()
-                    : usage.findByClientKeyIdInAndCreatedAtBetweenOrderByCreatedAtAsc(
-                            keyIds, from, to, PageRequest.of(0, capped));
-        } else if (endUser != null && !endUser.isBlank()) {
-            rows = usage.findByCreatedAtBetweenOrderByCreatedAtAsc(from, to, PageRequest.of(0, capped))
-                    .stream().filter(r -> endUser.equals(r.getEndUser())).toList();
+            if (keyIds.isEmpty()) {
+                rows = List.of();
+            } else if (hasEndUser) {
+                rows = usage.findByClientKeyIdInAndEndUserAndCreatedAtBetweenOrderByCreatedAtAsc(
+                        keyIds, endUser, from, to, pageable);
+            } else {
+                rows = usage.findByClientKeyIdInAndCreatedAtBetweenOrderByCreatedAtAsc(
+                        keyIds, from, to, pageable);
+            }
+        } else if (hasEndUser) {
+            rows = usage.findByEndUserAndCreatedAtBetweenOrderByCreatedAtAsc(
+                    endUser, from, to, pageable);
         } else {
-            rows = usage.findByCreatedAtBetweenOrderByCreatedAtAsc(from, to, PageRequest.of(0, capped));
+            rows = usage.findByCreatedAtBetweenOrderByCreatedAtAsc(from, to, pageable);
         }
 
         StringBuilder csv = new StringBuilder();
@@ -126,9 +164,6 @@ public class AdminReportingService {
                 .append("cost_usd,latency_ms,ttft_ms,streamed,status,error_code,end_user\n");
 
         for (UsageRecord r : rows) {
-            if (keyId != null && !keyId.equals(r.getClientKeyId())) {
-                continue;
-            }
             csv.append(r.getCreatedAt()).append(',')
                     .append(r.getClientKeyId() == null ? "" : r.getClientKeyId()).append(',')
                     .append(escape(r.getClientKeyName())).append(',')

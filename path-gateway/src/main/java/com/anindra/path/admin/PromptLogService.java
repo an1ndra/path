@@ -57,10 +57,15 @@ public class PromptLogService {
     }
 
     public List<Map<String, Object>> list(Long clientKeyId, int limit) {
+        return list(clientKeyId, limit, 0);
+    }
+
+    public List<Map<String, Object>> list(Long clientKeyId, int limit, int page) {
         int capped = Math.max(1, Math.min(limit, 200));
+        int safePage = Math.max(0, page);
         List<PromptLog> rows = clientKeyId == null
-                ? logs.findAllByOrderByCreatedAtDesc(PageRequest.of(0, capped))
-                : logs.findByClientKeyIdOrderByCreatedAtDesc(clientKeyId, PageRequest.of(0, capped));
+                ? logs.findAllByOrderByCreatedAtDesc(PageRequest.of(safePage, capped))
+                : logs.findByClientKeyIdOrderByCreatedAtDesc(clientKeyId, PageRequest.of(safePage, capped));
 
         List<Map<String, Object>> out = new ArrayList<>();
         for (PromptLog row : rows) {

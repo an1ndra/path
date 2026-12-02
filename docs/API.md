@@ -391,9 +391,11 @@ ids land at `0.00` and are flagged in `description`.
 |---|---|---|
 | GET | `/admin/stats?window=24h` | totals, percentiles, cache, providers/models |
 | GET | `/admin/stats?window=24h&bucket=1h` | the same, plus a bucketed time series |
-| GET | `/admin/usage?window=24h&limit=100&keyId=` | raw usage rows |
+| GET | `/admin/usage?window=24h&limit=100&page=0&keyId=&endUser=` | raw usage rows, paged; the response carries `total` and `has_more` |
+| GET | `/admin/audit?limit=100&page=0&action=` | admin writes, newest first |
+| GET | `/admin/prompt-logs?limit=50&page=0&keyId=` | stored prompts when logging is on |
 | POST | `/admin/digest/test?date=2026-11-19` | send yesterday's summary now and return its text |
-| GET | `/admin/usage/export?from=2026-01-01&to=2026-02-01` | CSV for an explicit date slice (archive before a purge) |
+| GET | `/admin/usage/export?from=2026-01-01&to=2026-02-01` | CSV for an explicit date slice (archive before a purge); `keyId`, `endUser` and `projectId` filter the query, not the result |
 
 ```json
 {

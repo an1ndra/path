@@ -7,11 +7,12 @@ The admin console lives in its own repository, [an1ndra/path-admin](https://gith
 ## What it covers
 
 Read and write against this API: dashboard (spend, cache, latency, provider circuits, top
-models, recent failures), providers (create/edit with a provider API key, probe, delete),
-routes (add a model, enable/disable, delete), client keys (create with budgets and
-allowlists, top up, revoke), **configuration** (the gateway switches, the default system
-prompt, alert email and the daily digest) and **settings** (the session: identity, scopes,
-token, sign out).
+models, recent failures), usage (filter by key/end user/window, page through rows, export
+CSV), audit (every admin write, filterable by action), providers (create/edit with a
+provider API key, probe, delete), routes (add a model, enable/disable, delete), client keys
+(create with budgets and allowlists, top up, revoke), **configuration** (the gateway
+switches, the default system prompt, alert email and the daily digest) and **settings**
+(the session: identity, scopes, token, sign out).
 
 ## Auth
 

@@ -15,6 +15,12 @@ Notes for the next release. Nothing is published from this file; copy it to
 
 ## Fixed
 
+- `/admin/usage` now applies `keyId`, `endUser` and `window` in the query. A
+  key-scoped request used to ignore the window, and an end-user filter ran after
+  the row limit, so older matching rows disappeared. The CSV export had the same
+  post-limit filter and could omit a key's rows on a busy gateway.
+- `/admin/usage`, `/admin/audit` and `/admin/prompt-logs` accept `page`; usage
+  returns `total` and `has_more` so the console can page instead of guessing.
 - Upstream failures no longer leak the provider's own error text to callers. An expired
   or revoked provider key now returns a gateway-owned `provider_auth_error`, and an
   unreachable provider returns a gateway-owned `upstream_network_error`, instead of

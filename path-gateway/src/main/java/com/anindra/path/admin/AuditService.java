@@ -99,10 +99,15 @@ public class AuditService {
     }
 
     public List<Map<String, Object>> list(String action, int limit) {
+        return list(action, limit, 0);
+    }
+
+    public List<Map<String, Object>> list(String action, int limit, int page) {
         int capped = Math.max(1, Math.min(limit, 500));
+        int safePage = Math.max(0, page);
         List<AdminAudit> rows = action == null || action.isBlank()
-                ? audit.findAllByOrderByCreatedAtDesc(PageRequest.of(0, capped))
-                : audit.findByActionOrderByCreatedAtDesc(action, PageRequest.of(0, capped));
+                ? audit.findAllByOrderByCreatedAtDesc(PageRequest.of(safePage, capped))
+                : audit.findByActionOrderByCreatedAtDesc(action, PageRequest.of(safePage, capped));
 
         List<Map<String, Object>> out = new ArrayList<>();
         for (AdminAudit row : rows) {

@@ -15,6 +15,35 @@ public interface UsageRecordRepository extends JpaRepository<UsageRecord, Long> 
 
     List<UsageRecord> findByCreatedAtAfterOrderByCreatedAtDesc(Instant from, Pageable pageable);
 
+    // Windowed variants. The bare findByClientKeyId... above ignores `window`, which made
+    // ?keyId=1&window=1h return all-time rows.
+    List<UsageRecord> findByClientKeyIdAndCreatedAtAfterOrderByCreatedAtDesc(
+            Long clientKeyId, Instant from, Pageable pageable);
+
+    List<UsageRecord> findByEndUserAndCreatedAtAfterOrderByCreatedAtDesc(
+            String endUser, Instant from, Pageable pageable);
+
+    List<UsageRecord> findByClientKeyIdAndEndUserAndCreatedAtAfterOrderByCreatedAtDesc(
+            Long clientKeyId, String endUser, Instant from, Pageable pageable);
+
+    List<UsageRecord> findByClientKeyIdInAndEndUserAndCreatedAtAfterOrderByCreatedAtDesc(
+            java.util.Collection<Long> keyIds, String endUser, Instant from, Pageable pageable);
+
+    // Exact slices for the CSV export, with the key and end-user filters in the query
+    // rather than applied after the row limit.
+    List<UsageRecord> findByClientKeyIdAndCreatedAtBetweenOrderByCreatedAtAsc(
+            Long clientKeyId, Instant from, Instant to, Pageable pageable);
+
+    List<UsageRecord> findByEndUserAndCreatedAtBetweenOrderByCreatedAtAsc(
+            String endUser, Instant from, Instant to, Pageable pageable);
+
+    List<UsageRecord> findByClientKeyIdAndEndUserAndCreatedAtBetweenOrderByCreatedAtAsc(
+            Long clientKeyId, String endUser, Instant from, Instant to, Pageable pageable);
+
+    List<UsageRecord> findByClientKeyIdInAndEndUserAndCreatedAtBetweenOrderByCreatedAtAsc(
+            java.util.Collection<Long> keyIds, String endUser, Instant from, Instant to,
+            Pageable pageable);
+
     List<UsageRecord> findByCreatedAtBetweenOrderByCreatedAtAsc(Instant from, Instant to, Pageable pageable);
 
     List<UsageRecord> findByClientKeyIdInAndCreatedAtAfterOrderByCreatedAtDesc(
@@ -74,6 +103,16 @@ public interface UsageRecordRepository extends JpaRepository<UsageRecord, Long> 
     long deleteByCreatedAtBefore(Instant cutoff);
 
     long countByClientKeyIdAndCreatedAtAfter(Long clientKeyId, Instant from);
+
+    long countByClientKeyIdInAndCreatedAtAfter(
+            java.util.Collection<Long> keyIds, Instant from);
+
+    long countByEndUserAndCreatedAtAfter(String endUser, Instant from);
+
+    long countByClientKeyIdAndEndUserAndCreatedAtAfter(Long clientKeyId, String endUser, Instant from);
+
+    long countByClientKeyIdInAndEndUserAndCreatedAtAfter(
+            java.util.Collection<Long> keyIds, String endUser, Instant from);
 
     @Query("select coalesce(sum(u.costUsd), 0) from UsageRecord u "
             + "where u.clientKeyId in (select k.id from ClientKey k where k.projectId = :projectId) "

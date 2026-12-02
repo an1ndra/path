@@ -39,6 +39,7 @@ public class AuthFilter extends OncePerRequestFilter {
 
     private final ApiKeyService apiKeys;
     private final RateLimitStore rateLimiter;
+    private final com.anindra.path.gateway.IpAccessService ipAccess;
     private final com.anindra.path.admin.TenancyService tenancy;
     private final AdminAuthLimiter adminAuthLimiter;
     private final ClientAuthLimiter clientAuthLimiter;
@@ -64,6 +65,21 @@ public class AuthFilter extends OncePerRequestFilter {
         }
 
         try {
+            // IP rules are enforced before authentication, so a blocked address cannot
+            // spend valid credentials. The actuator stays out of this: blocking it would
+            // break the orchestrator's health probe.
+            String ruleScope = path.startsWith("/admin") ? "admin"
+                    : path.startsWith("/v1") ? "api" : null;
+            if (ruleScope != null) {
+                String address = clientAddress(request);
+                com.anindra.path.gateway.IpAccessService.Decision decision = ipAccess.check(address, ruleScope);
+                if (!decision.allowed()) {
+                    throw new ApiException(403, "permission_error", decision.code(), decision.message());
+                }
+                ipAccess.observe(address, ruleScope, request.getHeader("CF-IPCountry"),
+                        request.getHeader("User-Agent"));
+            }
+
             if (path.startsWith("/admin")) {
                 requireAdmin(request);
             } else if (path.startsWith("/actuator")) {

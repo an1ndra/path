@@ -28,6 +28,7 @@ public class AdminAuthController {
     private final GatewayProperties props;
     private final ObjectMapper mapper;
     private final AuditService audit;
+    private final com.anindra.path.config.AdminAuthLimiter authLimiter;
 
     public record Credentials(String username, String password) {
     }
@@ -45,15 +46,37 @@ public class AdminAuthController {
 
     @PostMapping("/auth/setup")
     public Map<String, Object> setup(@RequestBody Credentials input, HttpServletRequest request) {
-        AdminAuthService.SessionResult result = auth.setup(input.username(), input.password());
-        return sessionResponse(result, request);
+        limitAuthAttempts(request);
+        try {
+            AdminAuthService.SessionResult result = auth.setup(input.username(), input.password());
+            authLimiter.onSuccess(request.getRemoteAddr());
+            return sessionResponse(result, request);
+        } catch (RuntimeException e) {
+            authLimiter.onFailure(request.getRemoteAddr());
+            throw e;
+        }
     }
 
     @PostMapping("/auth/login")
     public Map<String, Object> login(@RequestBody Credentials input, HttpServletRequest request) {
-        AdminAuthService.SessionResult result = auth.login(input.username(), input.password(),
-                request.getRemoteAddr(), request.getHeader("User-Agent"));
-        return sessionResponse(result, request);
+        limitAuthAttempts(request);
+        try {
+            AdminAuthService.SessionResult result = auth.login(input.username(), input.password(),
+                    request.getRemoteAddr(), request.getHeader("User-Agent"));
+            authLimiter.onSuccess(request.getRemoteAddr());
+            return sessionResponse(result, request);
+        } catch (RuntimeException e) {
+            authLimiter.onFailure(request.getRemoteAddr());
+            throw e;
+        }
+    }
+
+    private void limitAuthAttempts(HttpServletRequest request) {
+        long retry = authLimiter.retryAfterSeconds(request.getRemoteAddr());
+        if (retry > 0) {
+            throw ApiException.rateLimited(
+                    "Too many failed sign-in attempts. Retry in " + retry + "s.", (int) retry);
+        }
     }
 
     @GetMapping("/auth/me")

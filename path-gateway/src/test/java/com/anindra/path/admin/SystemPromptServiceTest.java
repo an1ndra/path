@@ -71,12 +71,21 @@ class SystemPromptServiceTest {
     void acceptLanguageSelectsStoredTranslation() throws Exception {
         service.save("Default policy.", true, java.util.Map.of(
                 "hi", "हिन्दी नीति।",
-                "bn", "বাংলা নীতি।"));
+                "bn", "বাংলা নীতি।",
+                "zh", "中文政策。",
+                "ko", "한국어 정책.",
+                "ja", "日本語ポリシー。"));
 
         assertThat(service.apply(body(), "hi-IN,hi;q=0.9").path("messages").get(0).path("content").asText())
                 .isEqualTo("हिन्दी नीति।");
         assertThat(service.apply(body(), "bn").path("messages").get(0).path("content").asText())
                 .isEqualTo("বাংলা নীতি।");
+        assertThat(service.apply(body(), "zh-CN").path("messages").get(0).path("content").asText())
+                .isEqualTo("中文政策。");
+        assertThat(service.apply(body(), "ko-KR").path("messages").get(0).path("content").asText())
+                .isEqualTo("한국어 정책.");
+        assertThat(service.apply(body(), "ja-JP").path("messages").get(0).path("content").asText())
+                .isEqualTo("日本語ポリシー。");
         // English and unsupported languages fall back to the default text.
         assertThat(service.apply(body(), "fr-FR").path("messages").get(0).path("content").asText())
                 .isEqualTo("Default policy.");

@@ -42,7 +42,7 @@ public class SystemPromptService {
     /** Large enough for a full upstream prompt; the Claude Code core prompt is ~18k. */
     public static final int MAX_CHARS = 100_000;
     private static final Duration CACHE_TTL = Duration.ofSeconds(5);
-    private static final Set<String> SUPPORTED = Set.of("en", "hi", "bn");
+    private static final Set<String> SUPPORTED = Set.of("en", "hi", "bn", "zh", "ko", "ja");
 
     private final SystemPromptSettingsRepository repository;
     private final SystemPromptTranslationRepository translations;
@@ -130,7 +130,7 @@ public class SystemPromptService {
                 String locale = entry.getKey() == null ? "" : entry.getKey().trim().toLowerCase(Locale.ROOT);
                 if (!SUPPORTED.contains(locale) || locale.equals("en")) {
                     throw ApiException.badRequest(
-                            "'translations' supports hi and bn.", "translations");
+                            "'translations' supports hi, bn, zh, ko and ja.", "translations");
                 }
                 if (entry.getValue() != null && entry.getValue().length() > MAX_CHARS) {
                     throw ApiException.badRequest(
@@ -203,7 +203,7 @@ public class SystemPromptService {
         return loaded;
     }
 
-    /** en is the default text; hi/bn are stored translations. */
+    /** en is the default text; the other supported tags are stored translations. */
     private static String pickLocale(String acceptLanguage) {
         if (acceptLanguage == null || acceptLanguage.isBlank()) {
             return null;

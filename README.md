@@ -44,6 +44,31 @@ flowchart LR
 - **Operable** — Flyway migrations, health/readiness, Prometheus metrics, tracing,
   structured logs, an admin audit trail and an OpenAPI spec.
 
+## Screenshots
+
+The console that ships alongside the gateway ([an1ndra/path-admin](https://github.com/an1ndra/path-admin)),
+shown against example data.
+
+**Dashboard** — requests, spend, cache hit rate, latency percentiles, per-provider circuits
+and recent failures for the selected window.
+
+<img src="docs/screenshots/dashboard.webp" alt="Path dashboard: requests, spend, cache, latency, providers and recent failures" width="100%">
+
+**Routes** — every public model id mapped to an upstream provider and price, with its
+cache and state, so fallback chains are visible in one table.
+
+<img src="docs/screenshots/routes.webp" alt="Path routes: public model to provider mapping with prices and state" width="100%">
+
+**Usage** — every stored request, filterable by key, end user and window, priced per call
+and exportable as CSV.
+
+<img src="docs/screenshots/usage.webp" alt="Path usage: stored requests with tokens, cost, latency and status" width="100%">
+
+**Security** — recent calls with the key, client address and user agent that made them, so
+a key can be traced to the machines using it.
+
+<img src="docs/screenshots/security.webp" alt="Path security: recent calls with key, client IP, user agent and request id" width="100%">
+
 ## Install on Kubernetes
 
 ```bash

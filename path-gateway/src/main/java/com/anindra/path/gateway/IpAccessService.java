@@ -110,10 +110,11 @@ public class IpAccessService {
             return;
         }
         long now = System.currentTimeMillis();
-        Long previous = lastObserved.put(ip, now);
+        Long previous = lastObserved.get(ip);
         if (previous != null && now - previous < OBSERVE_INTERVAL.toMillis()) {
             return;
         }
+        lastObserved.put(ip, now);
         try {
             IpObservation observation = observations.findById(ip).orElseGet(() -> {
                 IpObservation created = new IpObservation();

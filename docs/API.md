@@ -72,6 +72,27 @@ the response.
 
 ---
 
+## Console auth
+
+The console signs in with a username/password account or GitHub OAuth. Successful login
+returns a session token; send it as `X-Admin-Session`. Sessions expire after
+`GATEWAY_SESSION_TTL` (default 7 days) and are revoked by logout.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/admin/auth/status` | public: `setup_required`, `github_enabled` |
+| POST | `/admin/auth/setup` | create the first owner; only while no users exist |
+| POST | `/admin/auth/login` | `{username,password}` → `{session,user,scopes}` |
+| GET | `/admin/auth/me` | the signed-in user and scopes |
+| POST | `/admin/auth/logout` | revoke the current session |
+| GET | `/admin/auth/github/start` | `{authorize_url}` for the GitHub redirect |
+| GET | `/admin/auth/github/callback` | GitHub redirect target; ends at the console |
+| GET/POST | `/admin/users` | list/create console users |
+| PATCH/DELETE | `/admin/users/{id}` | role, password, email, enable/disable, delete |
+
+`X-Admin-Token` remains supported for automation and bootstrap; the console itself uses
+sessions. A `viewer` can read but not mutate; `admin` and `owner` can write.
+
 ## Public API
 
 ### `POST /v1/chat/completions`

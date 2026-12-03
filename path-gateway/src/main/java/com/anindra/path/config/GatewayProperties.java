@@ -85,6 +85,26 @@ public class GatewayProperties {
     private Alert alert = new Alert();
     private Digest digest = new Digest();
     private Errors errors = new Errors();
+    private Github github = new Github();
+
+    /** Admin console login. Empty client id/secret leaves GitHub login disabled. */
+    @Getter
+    @Setter
+    public static class Github {
+        private String clientId = "";
+        private String clientSecret = "";
+        /** Public gateway callback, e.g. https://path.example.com/admin/auth/github/callback. */
+        private String redirectUri = "";
+        /** Console login page, e.g. https://admin.example.com/login. */
+        private String consoleUrl = "";
+        /** Comma-separated GitHub logins allowed to sign in. Empty = only existing users. */
+        private String allowedUsers = "";
+        /** Role granted to an allowlisted GitHub user on first login. */
+        private String defaultRole = "viewer";
+    }
+
+    /** How long a console login session stays valid. */
+    private Duration sessionTtl = Duration.ofDays(7);
 
     /**
      * What an upstream failure looks like to the caller. Provider text can name the

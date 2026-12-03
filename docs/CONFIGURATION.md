@@ -14,6 +14,13 @@ except the provider credentials you actually use.
 | `GATEWAY_CORS_ORIGINS` | `*` | comma-separated origin patterns |
 | `GATEWAY_MAX_REQUEST_BYTES` | `1048576` | request bodies larger than this get 413 |
 | `GATEWAY_DRAIN_TIMEOUT` | `30s` | how long shutdown waits for in-flight streams |
+| `GATEWAY_SESSION_TTL` | `7d` | console login session lifetime |
+| `GATEWAY_GITHUB_CLIENT_ID` | empty | GitHub OAuth app client id; empty disables GitHub login |
+| `GATEWAY_GITHUB_CLIENT_SECRET` | empty | GitHub OAuth app secret |
+| `GATEWAY_GITHUB_REDIRECT_URI` | empty | public callback, e.g. `https://gw.example.com/admin/auth/github/callback` |
+| `GATEWAY_GITHUB_CONSOLE_URL` | empty | console login page the callback redirects to |
+| `GATEWAY_GITHUB_ALLOWED_USERS` | empty | comma-separated GitHub logins allowed to sign in; empty means existing users only |
+| `GATEWAY_GITHUB_DEFAULT_ROLE` | `viewer` | role for an allowlisted GitHub user on first login |
 
 ## Keys and budgets
 

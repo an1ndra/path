@@ -36,10 +36,13 @@ public class AuthFilter extends OncePerRequestFilter {
     /** Project concurrency cap for the resolved key, or absent when unlimited. */
     public static final String PROJECT_CONCURRENCY_ATTR = "gateway.projectConcurrency";
     public static final String ADMIN_PRINCIPAL_ATTR = "gateway.adminPrincipal";
+    public static final String ADMIN_SESSION_HEADER = "X-Admin-Session";
+    public static final String ADMIN_USER_ID_ATTR = "gateway.adminUserId";
 
     private final ApiKeyService apiKeys;
     private final RateLimitStore rateLimiter;
     private final com.anindra.path.gateway.IpAccessService ipAccess;
+    private final com.anindra.path.admin.AdminAuthService adminAuth;
     private final com.anindra.path.admin.TenancyService tenancy;
     private final AdminAuthLimiter adminAuthLimiter;
     private final ClientAuthLimiter clientAuthLimiter;
@@ -81,6 +84,10 @@ public class AuthFilter extends OncePerRequestFilter {
             }
 
             if (path.startsWith("/admin")) {
+                if (isPublicAdminAuth(path, request.getMethod())) {
+                    chain.doFilter(request, response);
+                    return;
+                }
                 requireAdmin(request);
             } else if (path.startsWith("/actuator")) {
                 requireActuatorAccess(request, path);
@@ -233,6 +240,20 @@ public class AuthFilter extends OncePerRequestFilter {
     }
 
     private void requireAdmin(HttpServletRequest request) {
+        String session = request.getHeader(ADMIN_SESSION_HEADER);
+        if (session != null && !session.isBlank()) {
+            com.anindra.path.domain.AdminUser user = adminAuth.authenticateSession(session)
+                    .orElseThrow(() -> ApiException.unauthorized(
+                            "Your session is invalid or expired. Sign in again.", "session_invalid"));
+            com.anindra.path.admin.TenancyService.Principal principal =
+                    new com.anindra.path.admin.TenancyService.Principal(
+                            user.getUsername(), adminAuth.scopesFor(user));
+            request.setAttribute(ADMIN_PRINCIPAL_ATTR, principal);
+            request.setAttribute(ADMIN_USER_ID_ATTR, user.getId());
+            requireWrite(request, principal);
+            return;
+        }
+
         // SSO at the edge: an authenticating proxy (Authentik, Keycloak, oauth2-proxy, Cloudflare
         // Access) resolves the human and injects an identity header. The gateway then trusts it
         // instead of a pasted token. This is only safe when the gateway cannot be reached except
@@ -271,10 +292,27 @@ public class AuthFilter extends OncePerRequestFilter {
         }
 
         request.setAttribute(ADMIN_PRINCIPAL_ATTR, principal);
+        requireWrite(request, principal);
+    }
+
+    private static boolean isPublicAdminAuth(String path, String method) {
+        String verb = method == null ? "" : method.toUpperCase();
+        if ("/admin/auth/status".equals(path) || "/admin/auth/github/start".equals(path)
+                || "/admin/auth/github/callback".equals(path)) {
+            return "GET".equals(verb);
+        }
+        if ("/admin/auth/login".equals(path) || "/admin/auth/setup".equals(path)) {
+            return "POST".equals(verb);
+        }
+        return false;
+    }
+
+    private static void requireWrite(HttpServletRequest request,
+                                     com.anindra.path.admin.TenancyService.Principal principal) {
         boolean mutating = !"GET".equalsIgnoreCase(request.getMethod())
                 && !"HEAD".equalsIgnoreCase(request.getMethod());
         if (mutating && !principal.canWrite()) {
-            throw ApiException.forbidden("This admin token has read-only scope.");
+            throw ApiException.forbidden("This account has read-only scope.");
         }
     }
 

@@ -21,9 +21,17 @@ selected by `Accept-Language`.
 
 ## Auth
 
-The console logs in with an **admin token** (`X-Admin-Token`), kept in `sessionStorage`.
-There are no user accounts, passwords or cookies. Mint per-person tokens so actions stay
-attributable:
+The console signs in with a **username/password account** or **GitHub OAuth** and keeps
+the resulting session token in `sessionStorage`. The first visit shows a setup form that
+creates the owner; later users are managed on the Users page with `owner`, `admin` or
+`viewer` roles. `X-Admin-Token` remains supported for automation and bootstrap, but the
+console no longer asks for it.
+
+GitHub login needs an OAuth app whose callback is
+`https://<gateway>/admin/auth/github/callback`; set `GATEWAY_GITHUB_CLIENT_ID`,
+`GATEWAY_GITHUB_CLIENT_SECRET`, `GATEWAY_GITHUB_REDIRECT_URI` and
+`GATEWAY_GITHUB_CONSOLE_URL`. `GATEWAY_GITHUB_ALLOWED_USERS` limits which GitHub logins
+may create an account.
 
 ```bash
 curl -X POST http://localhost:8080/admin/tokens \

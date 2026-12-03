@@ -1,0 +1,51 @@
+# Staging stack: Develop, On Push. Separate database, volumes and host port from production.
+# Reach it on http://<server-ip>:8081 (or add a domain in Dokploy later).
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: path
+      POSTGRES_USER: path
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata_staging:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U path -d path"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  gateway:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: jdbc:postgresql://postgres:5432/path
+      DB_USER: path
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      PORT: "8080"
+      GATEWAY_MASTER_KEY: ${GATEWAY_MASTER_KEY:?set GATEWAY_MASTER_KEY}
+      GATEWAY_ADMIN_TOKEN: ${GATEWAY_ADMIN_TOKEN:?set GATEWAY_ADMIN_TOKEN}
+      GATEWAY_CORS_ORIGINS: ${GATEWAY_CORS_ORIGINS:-*}
+      GATEWAY_MAX_REQUEST_BYTES: "16777216"
+      GATEWAY_RATE_LIMIT_BACKEND: memory
+      GATEWAY_USAGE_RETENTION: 30d
+      GATEWAY_DRAIN_TIMEOUT: 25s
+      # Staging is for trying routes quickly; the demo catalogue is useful here.
+      GATEWAY_SEED_DEFAULTS: "true"
+      GATEWAY_API_DOCS: "true"
+    ports:
+      - "8081:8080"
+    stop_grace_period: 40s
+    volumes:
+      - pathdata_staging:/app/data
+
+volumes:
+  pgdata_staging:
+  pathdata_staging:

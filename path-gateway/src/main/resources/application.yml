@@ -120,6 +120,15 @@ gateway:
     enabled: ${GATEWAY_DIGEST:true}
     cron: "${GATEWAY_DIGEST_CRON:0 0 8 * * *}"
   usage-retention: ${GATEWAY_USAGE_RETENTION:180d}
+  # Console login: sessions, password accounts and GitHub OAuth.
+  session-ttl: ${GATEWAY_SESSION_TTL:7d}
+  github:
+    client-id: ${GATEWAY_GITHUB_CLIENT_ID:}
+    client-secret: ${GATEWAY_GITHUB_CLIENT_SECRET:}
+    redirect-uri: ${GATEWAY_GITHUB_REDIRECT_URI:}
+    console-url: ${GATEWAY_GITHUB_CONSOLE_URL:}
+    allowed-users: ${GATEWAY_GITHUB_ALLOWED_USERS:}
+    default-role: ${GATEWAY_GITHUB_DEFAULT_ROLE:viewer}
   # Provider error text can name the provider, echo part of a credential, or expose
   # internal hostnames. Off means callers get the gateway's own message; the full
   # cause is still logged and visible in the admin probe.

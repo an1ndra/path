@@ -2,7 +2,8 @@
 
 There is no UI in this repository: the gateway is a single Java process and stays that way.
 The admin console lives in its own repository, [an1ndra/path-admin](https://github.com/an1ndra/path-admin)
-(Vite + React, served as static files).
+(Vite + React, served as static files). The [README](../README.md#screenshots) carries four
+screenshots of it against example data.
 
 ## What it covers
 

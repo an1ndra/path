@@ -99,6 +99,16 @@ class IpAccessServiceTest {
     }
 
     @Test
+    void observationsAreThrottledByWritesNotByRequests() {
+        when(observations.findById("198.51.100.7")).thenReturn(java.util.Optional.empty());
+
+        service.observe("198.51.100.7", "api", "IN", "test");
+        service.observe("198.51.100.7", "api", "IN", "test");
+
+        Mockito.verify(observations, Mockito.times(1)).save(Mockito.any());
+    }
+
+    @Test
     void createRejectsAnUnknownScopeOrAction() {
         assertThatThrownBy(() -> service.createRule("10.0.0.0/8", "nope", "deny", null, null, "test"))
                 .isInstanceOf(ApiException.class);

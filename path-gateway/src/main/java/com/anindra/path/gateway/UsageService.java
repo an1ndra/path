@@ -89,6 +89,20 @@ public class UsageService {
         return value == null ? BigDecimal.ZERO : value;
     }
 
+    private static String requestAttr(String name) {
+        var attributes = org.springframework.web.context.request.RequestContextHolder
+                .getRequestAttributes();
+        if (attributes instanceof org.springframework.web.context.request.ServletRequestAttributes servlet) {
+            Object value = servlet.getRequest().getAttribute(name);
+            return value == null ? null : String.valueOf(value);
+        }
+        return null;
+    }
+
+    private static String truncate(String value, int max) {
+        return value == null || value.length() <= max ? value : value.substring(0, max);
+    }
+
     @Transactional
     public BigDecimal recordSuccess(ClientKey key, ChatRequestSpec spec, RouteResolver.ResolvedRoute resolved,
                                     TokenUsage tokens, CallMeta meta) {
@@ -123,6 +137,8 @@ public class UsageService {
         record.setStreamed(meta.streamed());
         record.setUpstreamRequestId(meta.requestId());
         record.setRequestId(currentRequestId());
+        record.setClientIp(requestAttr(com.anindra.path.config.AuthFilter.CLIENT_IP_ATTR));
+        record.setUserAgent(truncate(requestAttr(com.anindra.path.config.AuthFilter.CLIENT_UA_ATTR), 255));
         record.setFinishReason(meta.finishReason());
         record.setAttempts(meta.attempts());
         record.setFallbackFrom(meta.fallbackFrom());
@@ -182,6 +198,8 @@ public class UsageService {
         record.setErrorCode(code);
         record.setErrorMessage(message != null && message.length() > 500 ? message.substring(0, 500) : message);
         record.setRequestId(currentRequestId());
+        record.setClientIp(requestAttr(com.anindra.path.config.AuthFilter.CLIENT_IP_ATTR));
+        record.setUserAgent(truncate(requestAttr(com.anindra.path.config.AuthFilter.CLIENT_UA_ATTR), 255));
         usage.save(record);
         // Kept separate from path_requests_total so an alert can tell a 4xx from a 5xx
         // without a high-cardinality label on the request counter.

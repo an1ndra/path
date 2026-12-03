@@ -99,6 +99,8 @@ public class AdminReportingService {
             row.put("tokens_per_second", r.getTokensPerSecond());
             row.put("upstream_request_id", r.getUpstreamRequestId());
             row.put("request_id", r.getRequestId());
+            row.put("client_ip", r.getClientIp());
+            row.put("user_agent", r.getUserAgent());
             row.put("finish_reason", r.getFinishReason());
             row.put("attempts", r.getAttempts());
             row.put("fallback_from", r.getFallbackFrom());
@@ -161,7 +163,7 @@ public class AdminReportingService {
         csv.append("created_at,key_id,key_name,model,provider,upstream_model,prompt_tokens,")
                 .append("completion_tokens,cached_input_tokens,cache_write_tokens,reasoning_tokens,")
                 .append("input_cost_usd,cached_input_cost_usd,cache_write_cost_usd,output_cost_usd,")
-                .append("cost_usd,latency_ms,ttft_ms,streamed,status,error_code,end_user\n");
+                .append("cost_usd,latency_ms,ttft_ms,streamed,status,error_code,end_user,client_ip,user_agent\n");
 
         for (UsageRecord r : rows) {
             csv.append(r.getCreatedAt()).append(',')
@@ -185,7 +187,9 @@ public class AdminReportingService {
                     .append(r.isStreamed()).append(',')
                     .append(r.getStatus().name().toLowerCase()).append(',')
                     .append(escape(r.getErrorCode())).append(',')
-                    .append(escape(r.getEndUser()))
+                    .append(escape(r.getEndUser())).append(',')
+                    .append(escape(r.getClientIp())).append(',')
+                    .append(escape(r.getUserAgent()))
                     .append('\n');
         }
         return csv.toString();

@@ -38,6 +38,8 @@ public class AuthFilter extends OncePerRequestFilter {
     public static final String ADMIN_PRINCIPAL_ATTR = "gateway.adminPrincipal";
     public static final String ADMIN_SESSION_HEADER = "X-Admin-Session";
     public static final String ADMIN_USER_ID_ATTR = "gateway.adminUserId";
+    public static final String CLIENT_IP_ATTR = "gateway.clientIp";
+    public static final String CLIENT_UA_ATTR = "gateway.userAgent";
 
     private final ApiKeyService apiKeys;
     private final RateLimitStore rateLimiter;
@@ -75,6 +77,8 @@ public class AuthFilter extends OncePerRequestFilter {
                     : path.startsWith("/v1") ? "api" : null;
             if (ruleScope != null) {
                 String address = clientAddress(request);
+                request.setAttribute(CLIENT_IP_ATTR, address);
+                request.setAttribute(CLIENT_UA_ATTR, request.getHeader("User-Agent"));
                 com.anindra.path.gateway.IpAccessService.Decision decision = ipAccess.check(address, ruleScope);
                 if (!decision.allowed()) {
                     throw new ApiException(403, "permission_error", decision.code(), decision.message());
@@ -93,6 +97,7 @@ public class AuthFilter extends OncePerRequestFilter {
                 requireActuatorAccess(request, path);
             } else if (!isPublicModelsRequest(request)) {
                 ClientKey key = authenticateClientKey(request);
+                enforceKeyIp(key, (String) request.getAttribute(CLIENT_IP_ATTR));
                 int retryAfter = rateLimiter.acquire(key.getId(), key.getRpmLimit());
                 if (retryAfter > 0) {
                     throw ApiException.rateLimited(
@@ -228,8 +233,23 @@ public class AuthFilter extends OncePerRequestFilter {
         }
     }
 
-    private ClientKey resolveClientKey(HttpServletRequest request) {
-        String header = request.getHeader(HttpHeaders.AUTHORIZATION);
+    /** A key can be pinned to one or more IPs/CIDRs; blank means any address. */
+    private static void enforceKeyIp(ClientKey key, String address) {
+        String allowed = key.getAllowedIps();
+        if (allowed == null || allowed.isBlank() || address == null || address.isBlank()) {
+            return;
+        }
+        for (String rule : allowed.split(",")) {
+            String candidate = rule.trim();
+            if (!candidate.isEmpty() && com.anindra.path.gateway.IpAccessService.matches(candidate, address)) {
+                return;
+            }
+        }
+        throw ApiException.forbidden(
+                "This API key is not allowed from address " + address + ".", "key_ip_not_allowed");
+    }
+
+    private ClientKey resolveClientKey(HttpServletRequest request) {        String header = request.getHeader(HttpHeaders.AUTHORIZATION);
         String token = null;
         if (header != null && header.regionMatches(true, 0, "Bearer ", 0, 7)) {
             token = header.substring(7).trim();

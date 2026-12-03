@@ -101,6 +101,13 @@ public class UsageRecord {
     @Column(length = 128)
     private String requestId;
 
+    /** Resolved client address (CF-Connecting-IP when configured, else the socket address). */
+    @Column(length = 64)
+    private String clientIp;
+
+    @Column(length = 255)
+    private String userAgent;
+
     @Column(length = 32)
     private String finishReason;
 

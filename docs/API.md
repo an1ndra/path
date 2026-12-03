@@ -53,6 +53,7 @@ Every failure uses the OpenAI envelope:
 | `payload_too_large` | 413 | request body above `GATEWAY_MAX_REQUEST_BYTES` |
 | `unsupported_parameter` | 422 | parameter has no equivalent for this provider |
 | `model_not_allowed` | 403 | key's `allowed_models` does not cover the model |
+| `key_ip_not_allowed` | 403 | key's `allowed_ips` does not cover the caller's address |
 | `idempotency_conflict` | 409 | same `Idempotency-Key`, different body |
 | `idempotency_in_progress` | 409 | duplicate while the first attempt is running |
 | `shutting_down` | 503 | instance is draining; retry elsewhere |
@@ -427,6 +428,12 @@ ids land at `0.00` and are flagged in `description`.
 | GET | `/admin/prompt-logs?limit=50&page=0&keyId=` | stored prompts when logging is on |
 | POST | `/admin/digest/test?date=2026-11-19` | send yesterday's summary now and return its text |
 | GET | `/admin/usage/export?from=2026-01-01&to=2026-02-01` | CSV for an explicit date slice (archive before a purge); `keyId`, `endUser` and `projectId` filter the query, not the result |
+
+Usage rows now carry `client_ip` and `user_agent`, so a key can be tied to the
+addresses that used it. A client key may also set `allowed_ips` (comma-separated
+IPs/CIDRs); requests from any other address fail with 403 `key_ip_not_allowed`.
+The console's Security page lists recent calls with key, IP, user agent and
+request id.
 
 ```json
 {

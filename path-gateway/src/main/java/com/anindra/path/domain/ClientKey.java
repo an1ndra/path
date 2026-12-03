@@ -71,6 +71,10 @@ public class ClientKey {
     @Column(length = 1024)
     private String allowedModels;
 
+    /** Comma-separated IPs/CIDRs; blank means any address. */
+    @Column(length = 1024)
+    private String allowedIps;
+
     /** Per-end-user daily cap applied to any request carrying an end_user. */
     @Column(precision = 18, scale = 6)
     private BigDecimal endUserDailyLimitUsd;

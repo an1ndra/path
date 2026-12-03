@@ -912,6 +912,9 @@ def main():
           any(r["provider"] == "anthropic" and r["cache_write_tokens"] == 2 for r in rows),
           str([(r["provider"], r["cache_write_tokens"]) for r in rows]))
     check("usage rows itemise cost", all("cost_breakdown" in r for r in rows))
+    check("usage rows carry the client address and user agent",
+          any(r.get("client_ip") and r.get("user_agent") for r in rows),
+          str([(r.get("client_ip"), r.get("user_agent")) for r in rows[:3]]))
     check("streamed rows record ttft", any(r["streamed"] and r.get("ttft_ms") for r in rows))
     check("streamed rows record throughput", any(r["streamed"] and r.get("tokens_per_second") for r in rows))
     check("rows carry an upstream request id", any(r.get("upstream_request_id") for r in rows),

@@ -288,9 +288,17 @@ public class IpAccessService {
         return value.matches("[0-9a-fA-F:.]+");
     }
 
+    /** True when {@code ip} is inside {@code cidr}; used by per-key allowlists. */
+    public static boolean matches(String cidr, String ip) {
+        try {
+            return Cidr.parse(cidr).contains(InetAddress.getByName(ip));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     /** A parsed IPv4/IPv6 network. Prefix 0 is rejected so a rule cannot silently block everything. */
     static final class Cidr {
-
         private final String text;
         private final byte[] network;
         private final int prefix;

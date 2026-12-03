@@ -14,7 +14,9 @@ providers (create/edit with a
 provider API key, probe, delete), routes (add a model, enable/disable, delete), client keys
 (create with budgets and allowlists, top up, revoke), **configuration** (the gateway
 switches, the default system prompt, alert email and the daily digest) and **settings**
-(the session: identity, scopes, token, sign out).
+(the session: identity, scopes, token, sign out). The sidebar language selector switches
+the console between English, Hindi and Bengali and remembers the choice per browser; the
+Configuration prompt editor stores Hindi/Bengali variants selected by `Accept-Language`.
 
 ## Auth
 

@@ -157,7 +157,7 @@ public class AdminController {
 
     @PutMapping("/system-prompt")
     public Map<String, Object> updateSystemPrompt(@RequestBody SystemPromptInput input) {
-        var updated = systemPromptService.save(input.text(), input.enabled());
+        var updated = systemPromptService.save(input.text(), input.enabled(), input.translations());
         // The prompt itself may contain sensitive instructions: audit the shape only.
         audit.record("system-prompt.update", "system-prompt", java.util.Map.of(
                 "enabled", String.valueOf(updated.get("enabled")),
@@ -165,7 +165,8 @@ public class AdminController {
         return updated;
     }
 
-    public record SystemPromptInput(String text, Boolean enabled) {
+    public record SystemPromptInput(String text, Boolean enabled,
+                                    java.util.Map<String, String> translations) {
     }
 
     @PostMapping("/alerts/test")

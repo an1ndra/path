@@ -101,7 +101,7 @@ public class ChatCompletionsController {
                                      HttpServletResponse response) throws IOException {
         // Inject before sanitising and hashing: the stored, metered and replayed prompt is
         // then exactly what the provider receives.
-        body = systemPrompts.apply(body);
+        body = systemPrompts.apply(body, request.getHeader("Accept-Language"));
         if (sanitizer.redactBeforeSend()) {
             // Redact first: the prompt the provider receives is then the prompt we hash,
             // store and replay, so a retry cannot resurrect the original text.
@@ -297,7 +297,8 @@ public class ChatCompletionsController {
                         projectLimit != null && projectLimit > 0 ? projectLimit : limit);
             }
             try {
-                return tokenCount.count(systemPrompts.apply(body), key);
+                return tokenCount.count(
+                        systemPrompts.apply(body, request.getHeader("Accept-Language")), key);
             } finally {
                 concurrency.release(key);
             }

@@ -68,6 +68,24 @@ class SystemPromptServiceTest {
     }
 
     @Test
+    void acceptLanguageSelectsStoredTranslation() throws Exception {
+        service.save("Default policy.", true, java.util.Map.of(
+                "hi", "हिन्दी नीति।",
+                "bn", "বাংলা নীতি।"));
+
+        assertThat(service.apply(body(), "hi-IN,hi;q=0.9").path("messages").get(0).path("content").asText())
+                .isEqualTo("हिन्दी नीति।");
+        assertThat(service.apply(body(), "bn").path("messages").get(0).path("content").asText())
+                .isEqualTo("বাংলা নীতি।");
+        // English and unsupported languages fall back to the default text.
+        assertThat(service.apply(body(), "fr-FR").path("messages").get(0).path("content").asText())
+                .isEqualTo("Default policy.");
+        assertThat(service.view().get("translations"))
+                .asInstanceOf(org.assertj.core.api.InstanceOfAssertFactories.MAP)
+                .containsEntry("hi", "हिन्दी नीति।");
+    }
+
+    @Test
     void aSaveImmediatelyReplacesTheCachedPrompt() {
         service.save("first", true);
         assertThat(service.activeText()).isEqualTo("first");

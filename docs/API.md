@@ -111,7 +111,9 @@ curl -s -X PUT http://localhost:8080/admin/system-prompt \
 
 `text` accepts up to 100,000 characters. Enabling with blank text returns 400; disabling
 keeps the stored text. The console edits this same endpoint and reads the live limit from
-`max_chars`.
+`max_chars`. `translations` accepts `hi` and `bn`; a request's `Accept-Language` selects
+one, and an absent/blank translation falls back to `text`. `GET /admin/system-prompt`
+returns the stored `translations` map.
 
 **Non-streaming**
 

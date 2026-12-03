@@ -7,7 +7,7 @@
     <parent>
         <groupId>io.github.an1ndra</groupId>
         <artifactId>path-parent</artifactId>
-        <version>0.2.17</version>
+        <version>0.2.18</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 

@@ -50,6 +50,24 @@ Pushes to `Develop`, pull requests and Dependabot branches therefore never touch
 production; only a tag does. If a deploy should be skipped for a tag, disable auto-deploy
 before pushing it.
 
+The `Deploy` GitHub Actions workflow fires the per-compose **Webhook URL** (Compose →
+Deployments), stored as the `DOKPLOY_WEBHOOK_URL` secret. It deliberately does not use
+`POST /api/compose.deploy` with `DOKPLOY_API_KEY`: Cloudflare challenges that endpoint for
+GitHub-hosted runner IPs and answers with a 403 "Just a moment" page. Two details make the
+webhook work where the API does not:
+
+- the request sends a named `User-Agent`; a bare `curl` agent is the thing the challenge
+  stops, so keep it if you edit the step;
+- the body is a GitHub push envelope (`X-GitHub-Event: push`, `ref: refs/heads/main`,
+  `head_commit`). Dokploy only reads a branch when that header is present, and a tag ref
+  does not match the compose branch, so a tag deploy asks for `main` — where the tag commit
+  lives, and what the compose builds.
+
+If Cloudflare ever starts challenging the named agent too, add a WAF skip rule for the
+webhook path; do not disable protection for the whole dashboard hostname. The Dokploy git
+integration and this workflow can both fire on the same tag, so a release may run two
+builds; the compose builds from the same source, so they converge on the same code.
+
 The compose builds from the tagged source (`build: context: ../..`) rather than pulling
 `:latest`. That is deliberate: both webhooks fire at the same moment, so a `:latest` pull
 would race the image build and could deploy the previous release. Building the tagged

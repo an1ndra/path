@@ -30,6 +30,7 @@ jobs:
           status=$(curl -sS -o /tmp/dokploy-response.json -w '%{http_code}' \
             -X POST "$DOKPLOY_WEBHOOK_URL" \
             -H "Content-Type: application/json" \
+            -A "path-deploy/1.0 (+https://github.com/an1ndra/path)" \
             -d '{"source":"github-actions","ref":"${{ github.ref_name }}"}')
           echo "Dokploy answered HTTP $status"
           head -c 500 /tmp/dokploy-response.json; echo

@@ -14,11 +14,15 @@ jobs:
     name: Deploy the compose service
     runs-on: ubuntu-26.04
     steps:
-      # The authenticated admin API (POST /api/compose.deploy) is behind Cloudflare's
+      # The authenticated admin API (POST /api/compose.deploy) sits behind Cloudflare's
       # bot challenge, which answers GitHub-hosted runners with a 403 "Just a moment"
-      # page. The per-compose webhook is the integration path GitHub itself uses, so a
-      # token URL works where the API key does not. Store it as DOKPLOY_WEBHOOK_URL
-      # (Dokploy: Compose -> Deployments -> Webhook URL).
+      # page. Two things make the per-compose webhook work instead:
+      #   - a named user agent, which the challenge does not stop (a bare curl is);
+      #   - the GitHub push envelope. Dokploy's handler reads the branch only when an
+      #     X-GitHub-Event header is present, and rejects a ref that is not the
+      #     compose's branch (main), so a tag deploy asks for main — the tag commit is
+      #     on main, and the compose builds the checked-out main.
+      # Store the URL as DOKPLOY_WEBHOOK_URL (Dokploy: Compose -> Deployments).
       - name: Trigger Dokploy compose deploy
         env:
           DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
@@ -27,11 +31,16 @@ jobs:
             echo "::error::DOKPLOY_WEBHOOK_URL is not set; cannot trigger the deployment."
             exit 1
           fi
+          payload=$(jq -nc \
+            --arg sha "${{ github.sha }}" \
+            --arg message "Deploy ${{ github.ref_name }}" \
+            '{ref: "refs/heads/main", head_commit: {id: $sha, message: $message}, commits: []}')
           status=$(curl -sS -o /tmp/dokploy-response.json -w '%{http_code}' \
             -X POST "$DOKPLOY_WEBHOOK_URL" \
             -H "Content-Type: application/json" \
+            -H "X-GitHub-Event: push" \
             -A "path-deploy/1.0 (+https://github.com/an1ndra/path)" \
-            -d '{"source":"github-actions","ref":"${{ github.ref_name }}"}')
+            -d "$payload")
           echo "Dokploy answered HTTP $status"
           head -c 500 /tmp/dokploy-response.json; echo
           test "$status" -ge 200 && test "$status" -lt 300

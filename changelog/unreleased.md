@@ -5,7 +5,9 @@ Notes for the next release. Nothing is published from this file; copy it to
 
 ## Added
 
-- Nothing yet.
+- `GET /admin/crypto-posture` reports the JVM's TLS protocols, key-exchange groups and
+  installed PQC primitives, with the `docs/CRYPTO.md` inventory behind it. Read scope is
+  enough; on Java 21 it states plainly that outbound TLS has no hybrid key exchange yet.
 
 ## Changed
 

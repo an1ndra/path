@@ -133,6 +133,7 @@ startup; a mismatch fails the boot. Tests run the same migrations against in-mem
 | `docs/ARCHITECTURE.md` | request flow, routing, metering fields |
 | `docs/CONFIGURATION.md` | every environment variable and profile |
 | `docs/OPERATIONS.md` | admin API, metrics, migrations, alerts |
+| `docs/CRYPTO.md` | cryptographic inventory, TLS posture, PQC gaps |
 | `docs/LIMITS.md` | design notes and known gaps |
 | `docs/TESTING.md` | test suites and the mock upstream |
 | `docs/ROADMAP.md` | delivered work and the open stories |
@@ -294,6 +295,12 @@ is a guess, not a commitment — re-tag when reality disagrees.
   provider-reported usage.
 - **`usage_estimated=true`** means the provider returned no `usage` block and the counts
   were inferred from text length. Never present those as observed.
+- **JSSE on Java 21 has no hybrid key exchange, and a bad `jdk.tls.namedGroups` kills all
+  TLS.** ML-KEM exists as a JCA primitive (`Security.getAlgorithms("KEM")`) but
+  `X25519MLKEM768` reaches JSSE only in Java 27 (JEP 527). Setting `jdk.tls.namedGroups`
+  to a group the JVM does not know throws `ExceptionInInitializerError` at
+  `SSLContext.getDefault()`, so every outbound call fails — never set it speculatively.
+  `GET /admin/crypto-posture` reports the live group list.
 - **The demo key is unlimited** and is created when the key table is empty. Set
   `GATEWAY_BOOTSTRAP_DEMO_KEY=false` anywhere real.
 - **`tools/smoke_test.py` needs a clean DB** for the demo-key path; otherwise it creates

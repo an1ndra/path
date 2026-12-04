@@ -229,6 +229,19 @@ class GatewayApiTest {
     }
 
     @Test
+    void cryptoPostureIsReadableWithAReadScopedToken() throws Exception {
+        // The inventory is what a read-only auditor needs, so read scope must suffice.
+        String readOnly = tenancy.createToken("posture-viewer", "read").plaintext();
+        mvc.perform(get("/admin/crypto-posture").header("X-Admin-Token", readOnly))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tls.enabled_protocols").isArray())
+                .andExpect(jsonPath("$.tls.hybrid_key_exchange").isBoolean())
+                .andExpect(jsonPath("$.pqc.ml_kem").isBoolean())
+                .andExpect(jsonPath("$.warnings").isArray())
+                .andExpect(jsonPath("$.reference").value("docs/CRYPTO.md"));
+    }
+
+    @Test
     void systemPromptIsEditableThroughTheAdminApi() throws Exception {
         mvc.perform(get("/admin/system-prompt").header("X-Admin-Token", "test-admin"))
                 .andExpect(status().isOk())

@@ -468,6 +468,30 @@ most 500 points. The series is one query over `usage_records` for the whole wind
 bucketed in Java (`AdminReportingService`), not one query per point; `p95_latency_ms`
 covers successful calls only. Omitting `bucket` leaves the response exactly as before.
 
+### Crypto posture
+
+`GET /admin/crypto-posture` — read-only inventory of the running JVM: enabled TLS
+protocols, the key-exchange groups JSSE supports, whether any of them is a post-quantum
+hybrid, and which PQC primitives (`ML-KEM`, `ML-DSA`) are installed. Read scope is
+enough; it exposes no credential. See [CRYPTO.md](CRYPTO.md) for what each field means
+and the current gaps.
+
+```json
+{
+  "java_version": "21.0.13.1",
+  "tls": {
+    "enabled_protocols": ["TLSv1.3", "TLSv1.2"],
+    "supported_named_groups": ["x25519", "secp256r1", "secp384r1", "secp521r1", "x448", "..."],
+    "hybrid_key_exchange": false,
+    "hybrid_groups": [],
+    "tls12_enabled": true
+  },
+  "pqc": {"ml_kem": true, "ml_dsa": true, "kem_algorithms": ["ML-KEM", "ML-KEM-512", "..."]},
+  "warnings": ["JSSE offers no post-quantum key exchange: every outbound TLS connection uses classical ECDHE. ..."],
+  "reference": "docs/CRYPTO.md"
+}
+```
+
 ---
 
 ### Gemini extensions

@@ -1,0 +1,14 @@
+meta {
+  name: Crypto posture
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/admin/crypto-posture
+  auth: none
+}
+
+headers {
+  X-Admin-Token: {{adminToken}}
+}

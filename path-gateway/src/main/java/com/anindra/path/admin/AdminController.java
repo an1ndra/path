@@ -26,6 +26,7 @@ public class AdminController {
     private final MailSettingsService mailSettingsService;
     private final SystemPromptService systemPromptService;
     private final DailyDigestService digest;
+    private final CryptoPostureService cryptoPosture;
     private final com.anindra.path.config.GatewayProperties props;
 
     // ------------------------------------------------------------- providers
@@ -242,6 +243,15 @@ public class AdminController {
         out.put("public_models", props.isPublicModels());
         out.put("demo_key_bootstrap", props.isBootstrapDemoKey());
         return out;
+    }
+
+    /**
+     * Cryptographic inventory of the running JVM (see docs/CRYPTO.md). Read-only, and read
+     * scope is enough: it exposes no credential, only which algorithms this build can use.
+     */
+    @GetMapping("/crypto-posture")
+    public Map<String, Object> cryptoPosture() {
+        return cryptoPosture.snapshot();
     }
 
     // --------------------------------------------------------------- aliases

@@ -87,7 +87,13 @@ public class ModelSyncService {
             }
             List<String> modelIds;
             try {
-                modelIds = providerModels.fetchModelIds(provider, apiKey);
+                ProviderModelsService.ModelList fetched = providerModels.read(provider, apiKey);
+                if (fetched.note() != null) {
+                    log.warn("Model sync for {}: {}", provider.getSlug(), fetched.note());
+                    errors.add(provider.getSlug() + ": " + fetched.note());
+                    continue;
+                }
+                modelIds = fetched.ids();
             } catch (Exception e) {
                 log.warn("Model sync failed for {}: {}", provider.getSlug(), e.getMessage());
                 errors.add(provider.getSlug() + ": " + e.getMessage());

@@ -31,6 +31,9 @@ curl -s -X POST localhost:8080/admin/keys/1/revoke -H "$A"
 
 # import each provider's model list (built-in prices for well-known ids, 0.00 otherwise)
 curl -s -X POST localhost:8080/admin/models/sync -H "$A"
+
+# the same list read-only, for the console's route picker (writes nothing)
+curl -s localhost:8080/admin/providers/1/models -H "$A"
 ```
 
 ## Removing the example catalogue

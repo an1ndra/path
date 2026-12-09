@@ -100,7 +100,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.split("?")[0] == "/last":
             self._json(200, LAST)
             return
-        if self.path.endswith("/models"):
+        # Azure lists its catalogue at /openai/models?api-version=..., so match the path
+        # without the query string rather than the raw request target.
+        if urllib.parse.urlparse(self.path).path.endswith("/models"):
             data = [
                 {"id": "gpt-4o-mini", "object": "model"},
                 {"id": "gpt-4o", "object": "model"},

@@ -355,6 +355,25 @@ def main():
     check("provider health summary lists circuits",
           status == 200 and any(p.get("circuit_state") for p in health), str(status))
 
+    # ------------------------------------------------------ provider model list
+    # The console's route picker reads this: read-only, so it must not create a route.
+    status, _, listing = jreq("GET", f"/admin/providers/{providers['openai']['id']}/models",
+                              admin=True)
+    listed = [m.get("id") for m in listing.get("models", [])]
+    check("provider model list returns the provider's ids",
+          status == 200 and "gpt-4o-mini" in listed and listing.get("count") == len(listed),
+          str(status) + str(listing)[:160])
+    check("provider model list flags embedding ids as non-chat",
+          any(m.get("id") == "text-embedding-3-small" and m.get("chat") is False
+              for m in listing.get("models", [])), str(listed)[:160])
+    check("provider model list marks already-routed ids",
+          any(m.get("id") == "gpt-4o-mini" and m.get("routed") is True
+              for m in listing.get("models", [])), str(listed)[:160])
+    status, _, _ = jreq("GET", "/admin/providers/999999/models", admin=True)
+    check("provider model list 404s on an unknown provider", status == 404, str(status))
+    status, _, _ = jreq("GET", f"/admin/providers/{providers['openai']['id']}/models")
+    check("provider model list needs the admin token", status == 401, str(status))
+
     # ------------------------------------------------------------- usage export
     status, _, raw_csv = req("GET", "/admin/usage/export?window=30d&limit=100", admin=True)
     csv_text = raw_csv.decode()

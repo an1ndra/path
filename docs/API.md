@@ -409,6 +409,22 @@ ids land at `0.00` and are flagged in `description`.
 {"created": 4, "updated": 0, "skipped_providers": ["groq: no credential"], "errors": []}
 ```
 
+`GET /admin/providers/{id}/models` — the same list, read-only, for the console's
+route picker. It writes nothing, so opening the Add model dialog cannot change the
+catalogue. Every entry carries `routed` (a route already uses that upstream id) and
+`chat` (`false` for embedding, image and audio ids the provider also lists).
+
+```json
+{"provider": "openai", "type": "openai", "count": 2,
+ "models": [{"id": "gpt-4o-mini", "routed": true, "chat": true},
+            {"id": "text-embedding-3-small", "routed": false, "chat": false}]}
+```
+
+`note` explains an empty or caveated list: Vertex publishes none, a provider with no
+credential cannot be read, and Azure lists its model catalogue rather than deployment
+names. A provider that refuses the listing answers `502 models_fetch_failed`, never
+`401` — otherwise a wrong provider key would look like a signed-out console.
+
 ### Reporting
 
 | Method | Path | Purpose |

@@ -72,6 +72,18 @@ public class SemanticCacheService {
     }
 
     /**
+     * Drops the cached index for one (key, model) so the next lookup rebuilds it.
+     *
+     * <p>Called after a response is stored: the snapshot is built during the lookup that
+     * precedes the write, so without this an entry stays invisible to the tier for the
+     * whole {@link #INDEX_TTL_MS} — the smoke suite's "near duplicate" request lands
+     * milliseconds after the write and would always miss.
+     */
+    public void forget(Long clientKeyId, String publicModel) {
+        snapshots.remove(clientKeyId + ":" + publicModel);
+    }
+
+    /**
      * @return the prompt vector, or null when the tier is off or embedding failed. A
      *         failure here must never fail the request: the gateway simply behaves as if
      *         the tier were absent.

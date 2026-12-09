@@ -61,4 +61,22 @@ class SemanticCacheServiceTest {
 
         assertThat(service.lookup(8L, "m", new double[]{0, 1, 0, 0}, 0.9)).isEmpty();
     }
+
+    @Test
+    void forgetRebuildsTheIndexSoAnEntryStoredAfterTheLookupIsVisible() {
+        when(entries.findByClientKeyIdAndPublicModelIdAndEmbeddingIsNotNull(
+                eq(9L), eq("m"), any(Pageable.class)))
+                .thenReturn(List.of());
+        double[] query = {0.98, 0.2, 0, 0};
+        assertThat(service.lookup(9L, "m", query, 0.9)).isEmpty(); // caches an empty snapshot
+
+        // The row lands while the snapshot is still inside its TTL.
+        when(entries.findByClientKeyIdAndPublicModelIdAndEmbeddingIsNotNull(
+                eq(9L), eq("m"), any(Pageable.class)))
+                .thenReturn(List.of(row(2L, new double[]{1, 0, 0, 0})));
+        assertThat(service.lookup(9L, "m", query, 0.9)).isEmpty();
+
+        service.forget(9L, "m");
+        assertThat(service.lookup(9L, "m", query, 0.9)).isPresent();
+    }
 }

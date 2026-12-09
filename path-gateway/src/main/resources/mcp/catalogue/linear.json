@@ -1,0 +1,12 @@
+{
+  "slug": "linear",
+  "name": "Linear",
+  "category": "issue tracking",
+  "docs": "https://linear.app/docs/mcp",
+  "url": "https://mcp.linear.app/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Linear personal API key",
+  "notes": "Issues, projects and cycles. Read-only tools are usually enough for an agent; narrow the allowlist.",
+  "toolAllowlist": ""
+}

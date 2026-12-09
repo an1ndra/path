@@ -1,0 +1,12 @@
+{
+  "slug": "github",
+  "name": "GitHub",
+  "category": "source control",
+  "docs": "https://docs.github.com/en/copilot/customizing-copilot/using-model-context-protocol",
+  "url": "https://api.githubcopilot.com/mcp/",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Personal access token (repo, read:org)",
+  "notes": "GitHub's hosted MCP server. A fine-grained PAT works; OAuth arrives in a later Path release.",
+  "toolAllowlist": ""
+}

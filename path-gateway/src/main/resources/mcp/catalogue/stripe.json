@@ -1,0 +1,12 @@
+{
+  "slug": "stripe",
+  "name": "Stripe",
+  "category": "payments",
+  "docs": "https://docs.stripe.com/mcp",
+  "url": "https://mcp.stripe.com",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Stripe restricted key",
+  "notes": "Use a restricted key, never the secret key: whoever holds the token can do everything the token allows.",
+  "toolAllowlist": ""
+}

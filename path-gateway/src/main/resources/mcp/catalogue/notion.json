@@ -1,0 +1,12 @@
+{
+  "slug": "notion",
+  "name": "Notion",
+  "category": "knowledge base",
+  "docs": "https://developers.notion.com/docs/mcp",
+  "url": "https://mcp.notion.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Notion integration token",
+  "notes": "Only pages shared with the integration are reachable; share deliberately.",
+  "toolAllowlist": ""
+}

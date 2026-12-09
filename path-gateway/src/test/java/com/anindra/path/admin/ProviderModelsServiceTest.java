@@ -150,16 +150,30 @@ class ProviderModelsServiceTest {
     }
 
     @Test
-    void upstreamRefusalBecomes502SoTheConsoleStaysSignedIn() {
+    void aRejectedKeyIsANoteNotAnErrorSoTheConsoleCanShowIt() {
         provider(ProviderType.OPENAI);
         status = 401;
-        body = "{\"error\":{\"message\":\"invalid api key\"}}";
+        body = "{\"error\":{\"type\":\"authentication_error\",\"code\":\"api_key_expired\","
+                + "\"message\":\"This API key is expired\"}}";
+
+        Map<String, Object> out = service.list(7L);
+
+        assertThat(out.get("count")).isEqualTo(0);
+        assertThat((String) out.get("note"))
+                .contains("rejected the stored credential", "401", "api_key_expired");
+    }
+
+    @Test
+    void anUpstreamServerErrorIs502() {
+        provider(ProviderType.OPENAI);
+        status = 500;
+        body = "{\"error\":{\"message\":\"boom\"}}";
 
         assertThatThrownBy(() -> service.list(7L))
                 .isInstanceOfSatisfying(ApiException.class, e -> {
                     assertThat(e.status()).isEqualTo(502);
                     assertThat(e.code()).isEqualTo("models_fetch_failed");
-                    assertThat(e.getMessage()).contains("invalid api key");
+                    assertThat(e.getMessage()).contains("boom");
                 });
     }
 

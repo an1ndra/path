@@ -65,7 +65,11 @@ public class ProviderModelsService {
 
         List<String> ids;
         try {
-            ids = fetchModelIds(provider, apiKey);
+            ModelList fetched = read(provider, apiKey);
+            if (fetched.note() != null) {
+                out.put("note", fetched.note());
+            }
+            ids = fetched.ids();
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {
@@ -95,11 +99,19 @@ public class ProviderModelsService {
     }
 
     /**
+     * One provider's model ids, plus a note when the answer is a configuration problem
+     * rather than a failure: an expired key is something the operator can fix, and it
+     * belongs on the field, not in an error banner the console cannot read.
+     */
+    public record ModelList(List<String> ids, String note) {
+    }
+
+    /**
      * Reads one provider's model ids. Throws {@link ApiException} with status 502 when the
-     * provider refuses: a provider-side 401 must not reach the console as a 401, or the
+     * provider fails: a provider-side 401 must not reach the console as a 401, or the
      * operator would be signed out for the provider's key being wrong.
      */
-    public List<String> fetchModelIds(Provider provider, String apiKey) throws Exception {
+    public ModelList read(Provider provider, String apiKey) throws Exception {
         if (provider.getType() == ProviderType.VERTEX) {
             // No model-listing endpoint, and the credential is a service account, not a key.
             throw new ApiException(400, "invalid_request_error", "models_unsupported",
@@ -117,6 +129,12 @@ public class ProviderModelsService {
         }
 
         UpstreamClient.Response response = upstream.get(ProviderUrls.models(provider), headers);
+        if (response.status() == 401 || response.status() == 403) {
+            String code = rejectionCode(response.body());
+            return new ModelList(List.of(), provider.getSlug() + " rejected the stored credential (HTTP "
+                    + response.status() + (code == null ? "" : ", " + code)
+                    + "). Update the key on the Providers page to list its models.");
+        }
         if (response.status() >= 400) {
             throw new ApiException(502, "upstream_error", "models_fetch_failed",
                     provider.getSlug() + " answered HTTP " + response.status() + ": "
@@ -142,7 +160,26 @@ public class ProviderModelsService {
                 }
             }
         }
-        return ids;
+        return new ModelList(ids, null);
+    }
+
+    /**
+     * The provider's own error code, which is more specific than the generic type
+     * (`api_key_expired` rather than `authentication_error`). Null when the body is not
+     * the usual OpenAI-shaped envelope.
+     */
+    private String rejectionCode(String body) {
+        try {
+            JsonNode error = mapper.readTree(body).path("error");
+            for (String field : List.of("code", "type")) {
+                if (error.hasNonNull(field)) {
+                    return error.get(field).asText();
+                }
+            }
+        } catch (Exception ignored) {
+            // a non-JSON body is not worth failing over; the status says enough
+        }
+        return null;
     }
 
     /**

@@ -1,14 +1,9 @@
 package com.anindra.path.admin;
 
-import com.anindra.path.api.ApiException;
 import com.anindra.path.domain.Provider;
-import com.anindra.path.domain.ProviderType;
-import com.anindra.path.gateway.UpstreamClient;
 import com.anindra.path.gateway.ProviderCredentials;
 import com.anindra.path.repo.ModelRouteRepository;
 import com.anindra.path.repo.ProviderRepository;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -72,15 +67,10 @@ public class ModelSyncService {
         PRICES.put(model, new Price(in, cached, new BigDecimal(output), write));
     }
 
-    private static final List<String> NON_CHAT_MARKERS = List.of(
-            "embedding", "embed", "tts", "whisper", "dall-e", "moderation", "transcribe",
-            "rerank", "realtime", "image", "audio", "speech", "guard", "safety");
-
     private final ProviderRepository providers;
     private final ModelRouteRepository routes;
-    private final UpstreamClient upstream;
+    private final ProviderModelsService providerModels;
     private final ProviderCredentials credentials;
-    private final ObjectMapper mapper;
 
     @Transactional
     public Map<String, Object> sync() {
@@ -97,7 +87,7 @@ public class ModelSyncService {
             }
             List<String> modelIds;
             try {
-                modelIds = fetchModelIds(provider, apiKey);
+                modelIds = providerModels.fetchModelIds(provider, apiKey);
             } catch (Exception e) {
                 log.warn("Model sync failed for {}: {}", provider.getSlug(), e.getMessage());
                 errors.add(provider.getSlug() + ": " + e.getMessage());
@@ -105,7 +95,7 @@ public class ModelSyncService {
             }
 
             for (String upstreamId : modelIds) {
-                if (isNonChat(upstreamId)) {
+                if (!ProviderModelsService.isChatModel(upstreamId)) {
                     continue;
                 }
                 Price price = PRICES.get(upstreamId);
@@ -148,62 +138,5 @@ public class ModelSyncService {
         out.put("skipped_providers", skippedProviders);
         out.put("errors", errors);
         return out;
-    }
-
-    private boolean isNonChat(String id) {
-        String lower = id.toLowerCase();
-        return NON_CHAT_MARKERS.stream().anyMatch(lower::contains);
-    }
-
-    private List<String> fetchModelIds(Provider provider, String apiKey) throws Exception {
-        if (provider.getType() == ProviderType.VERTEX) {
-            // No model-listing endpoint, and the credential is a service account, not a key.
-            throw new ApiException(400, "invalid_request_error", "models_unsupported",
-                    "Vertex does not publish a model list; add routes by hand.");
-        }
-        String url = provider.getBaseUrl() + "/models";
-        Map<String, String> headers = new LinkedHashMap<>();
-        if (provider.getType() == ProviderType.ANTHROPIC) {
-            headers.put("x-api-key", apiKey);
-            headers.put("anthropic-version", "2023-06-01");
-        } else if (provider.getType() == ProviderType.GEMINI) {
-            headers.put("x-goog-api-key", apiKey);
-        } else {
-            headers.put("Authorization", "Bearer " + apiKey);
-        }
-
-        UpstreamClient.Response response = upstream.get(url, headers);
-        if (response.status() >= 400) {
-            throw new ApiException(response.status(), "upstream_error", "models_fetch_failed",
-                    "HTTP " + response.status() + ": " + abbreviate(response.body()));
-        }
-        JsonNode root = mapper.readTree(response.body());
-        List<String> ids = new ArrayList<>();
-        JsonNode data = root.path("data");
-        if (data.isArray()) {
-            for (JsonNode node : data) {
-                if (node.hasNonNull("id")) {
-                    ids.add(node.get("id").asText());
-                }
-            }
-        }
-        // Gemini lists {models:[{name:"models/gemini-2.5-pro", ...}]}; the id is the tail.
-        JsonNode gemini = root.path("models");
-        if (gemini.isArray()) {
-            for (JsonNode node : gemini) {
-                String name = node.path("name").asText("");
-                if (!name.isBlank()) {
-                    ids.add(name.startsWith("models/") ? name.substring("models/".length()) : name);
-                }
-            }
-        }
-        return ids;
-    }
-
-    private static String abbreviate(String s) {
-        if (s == null) {
-            return "";
-        }
-        return s.length() <= 200 ? s : s.substring(0, 200) + "…";
     }
 }

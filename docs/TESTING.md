@@ -22,6 +22,18 @@
 | `TokenEstimateTest` | real tokenization with a heuristic fallback |
 | `ConcurrencyLimiterTest` | per-key permits, no over-release |
 | `AuditServiceTest` / `AlertServiceTest` / `PromptLogServiceTest` | audit trail, webhook cooldown, redaction |
+| `PostgresReservationTest` | real Postgres: every migration applies, Hibernate validates, concurrent reservations cannot overshoot |
+| `ValkeySharedStateTest` | real Valkey: shared circuit state and probe ownership, OPEN expiry, permit leases, shared RPM counter |
+| `SemanticIndexTest` / `SemanticCacheServiceTest` | LSH recall and pruning, exact re-ranking, snapshot reuse within the TTL |
+
+The Postgres and Valkey suites use Testcontainers and are skipped when no container
+runtime is available (`@Testcontainers(disabledWithoutDocker = true)`); CI's Docker
+always runs them. With rootless Podman locally, point Testcontainers at the socket:
+
+```bash
+DOCKER_HOST=unix:///run/user/$UID/podman/podman.sock \
+TESTCONTAINERS_RYUK_DISABLED=true ./mvnw verify
+```
 
 ## End-to-end suite
 
@@ -69,4 +81,5 @@ It is not part of CI.
 `.github/workflows/ci.yml` runs `./mvnw verify`, then starts the gateway against the mock
 and runs the full smoke suite, uploading the OpenAPI spec as an artifact.
 `.github/workflows/canary.yml` sends one 8-token call per configured provider nightly and
-opens an issue on failure.
+opens an issue on failure. `.github/workflows/fuzz.yml` runs the five-minute
+`ChatRequestDeepFuzzCheck` nightly; the normal build only pays for the 10s fuzz test.

@@ -17,6 +17,7 @@ public class AdminController {
     private final AdminService admin;
     private final AdminReportingService reporting;
     private final ModelSyncService modelSync;
+    private final ProviderModelsService providerModels;
     private final ProviderProbeService probes;
     private final AuditService audit;
     private final PromptLogService promptLogs;
@@ -383,6 +384,12 @@ public class AdminController {
     @PostMapping("/providers/{id}/probe")
     public Map<String, Object> probe(@PathVariable Long id) {
         return probes.probe(id);
+    }
+
+    /** The provider's live model list, read-only: the console's route picker. */
+    @GetMapping("/providers/{id}/models")
+    public Map<String, Object> providerModels(@PathVariable Long id) {
+        return providerModels.list(id);
     }
 
     @GetMapping("/providers/health")

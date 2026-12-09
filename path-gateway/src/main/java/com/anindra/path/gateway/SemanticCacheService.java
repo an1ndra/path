@@ -14,7 +14,11 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -42,9 +46,41 @@ public class SemanticCacheService {
     private final GatewayProperties props;
     private final ObjectMapper mapper;
 
+    /** How long a per-key index is trusted before it is rebuilt from the database. */
+    private static final long INDEX_TTL_MS = 30_000;
+    /** Bounds memory: each index holds at most semantic-max-entries vectors. */
+    private static final int MAX_INDEXES = 128;
+
+    private record Snapshot(SemanticIndex index, Map<Long, ResponseCacheEntry> rows, long builtAt) {
+    }
+
+    /**
+     * LRU of per-(key, model) indexes. Access order, so a busy tenant keeps its index and
+     * an idle one is evicted; the database can always rebuild it.
+     */
+    private final Map<String, Snapshot> snapshots = Collections.synchronizedMap(
+            new LinkedHashMap<>(16, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Snapshot> eldest) {
+                    return size() > MAX_INDEXES;
+                }
+            });
+
     public boolean enabled() {
         String model = props.getCache().getSemanticModel();
         return model != null && !model.isBlank();
+    }
+
+    /**
+     * Drops the cached index for one (key, model) so the next lookup rebuilds it.
+     *
+     * <p>Called after a response is stored: the snapshot is built during the lookup that
+     * precedes the write, so without this an entry stays invisible to the tier for the
+     * whole {@link #INDEX_TTL_MS} — the smoke suite's "near duplicate" request lands
+     * milliseconds after the write and would always miss.
+     */
+    public void forget(Long clientKeyId, String publicModel) {
+        snapshots.remove(clientKeyId + ":" + publicModel);
     }
 
     /**
@@ -77,39 +113,67 @@ public class SemanticCacheService {
     }
 
     /**
-     * Scans the candidate entries for this key and model. The candidate set is bounded by
-     * {@code semantic-max-entries}, so this stays a small comparison rather than a table
-     * scan; a larger deployment wants an ANN index, which is called out in docs/LIMITS.md.
+     * Looks up a near-duplicate through the LSH index. The candidate set is approximate
+     * (a shared random-hyperplane bucket), but every candidate is scored exactly, so a
+     * returned similarity is the true cosine. A miss can therefore be a true
+     * near-duplicate the index did not surface; it is never a wrong match.
      */
     public Optional<Hit> lookup(Long clientKeyId, String publicModel, double[] vector, double threshold) {
         if (vector == null || vector.length == 0) {
             return Optional.empty();
         }
-        List<ResponseCacheEntry> candidates = entries.findByClientKeyIdAndPublicModelIdAndEmbeddingIsNotNull(
-                clientKeyId, publicModel,
-                PageRequest.of(0, Math.max(1, props.getCache().getSemanticMaxEntries())));
-
+        Snapshot snapshot = snapshot(clientKeyId, publicModel, vector.length);
         Instant now = Instant.now();
         double best = -1;
         ResponseCacheEntry bestEntry = null;
-        for (ResponseCacheEntry candidate : candidates) {
-            if (candidate.getExpiresAt().isBefore(now)) {
+        for (SemanticIndex.Entry candidate : snapshot.index()
+                .candidates(vector, Math.max(1, props.getCache().getSemanticMaxEntries()))) {
+            ResponseCacheEntry entry = snapshot.rows().get(candidate.id());
+            if (entry == null || entry.getExpiresAt().isBefore(now)) {
                 continue;
             }
-            double[] other = parse(candidate.getEmbedding());
-            if (other == null) {
-                continue;
-            }
-            double similarity = cosine(vector, other);
+            double similarity = cosine(vector, candidate.vector());
             if (similarity >= threshold && similarity > best) {
                 best = similarity;
-                bestEntry = candidate;
+                bestEntry = entry;
             }
         }
         if (bestEntry == null) {
             return Optional.empty();
         }
         return Optional.of(new Hit(bestEntry, best));
+    }
+
+    /**
+     * The index for one (key, model), rebuilt from the database when older than
+     * {@link #INDEX_TTL_MS}. Rebuilding costs one bounded read, amortised over every
+     * lookup in the window.
+     */
+    private Snapshot snapshot(Long clientKeyId, String publicModel, int dimensions) {
+        String cacheKey = clientKeyId + ":" + publicModel;
+        long now = System.currentTimeMillis();
+        Snapshot cached = snapshots.get(cacheKey);
+        if (cached != null && now - cached.builtAt() < INDEX_TTL_MS) {
+            return cached;
+        }
+        List<ResponseCacheEntry> rows =
+                entries.findByClientKeyIdAndPublicModelIdAndEmbeddingIsNotNull(
+                        clientKeyId, publicModel,
+                        PageRequest.of(0, Math.max(1, props.getCache().getSemanticMaxEntries())));
+        SemanticIndex index = new SemanticIndex(dimensions,
+                31L * clientKeyId + String.valueOf(publicModel).hashCode());
+        Map<Long, ResponseCacheEntry> byId = new HashMap<>();
+        for (ResponseCacheEntry row : rows) {
+            double[] parsed = parse(row.getEmbedding());
+            if (parsed == null || parsed.length != dimensions) {
+                continue;
+            }
+            index.put(row.getId(), parsed, row.getExpiresAt());
+            byId.put(row.getId(), row);
+        }
+        Snapshot snapshot = new Snapshot(index, byId, now);
+        snapshots.put(cacheKey, snapshot);
+        return snapshot;
     }
 
     public String encode(double[] vector) {

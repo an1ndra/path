@@ -9,7 +9,7 @@ anyone reading the repo rather than the issue tracker.
 |---|---|---|
 | [#62](https://github.com/an1ndra/path/issues/62) | Spring AI `ChatModel` adapter module | a decision on the module name and whether it publishes as a second artifact |
 | [#75](https://github.com/an1ndra/path/issues/75) | Vertex AI / Gemini native | a decision: Vertex (service-account auth) or AI Studio only |
-| [#74](https://github.com/an1ndra/path/issues/74) | Valkey-shared breaker and limiter | a Valkey instance to verify the cross-replica behaviour honestly |
+| [#74](https://github.com/an1ndra/path/issues/74) | Valkey-shared breaker and limiter: the shared stores ship; what is missing is an end-to-end multi-replica soak | a multi-replica environment |
 | [#61](https://github.com/an1ndra/path/issues/61) | Usage retention and partitioning | Postgres only; retention shipped, partitioning unverified on H2 |
 | [#59](https://github.com/an1ndra/path/issues/59) | Publish to Maven Central | a verified namespace, a GPG key and a Portal token |
 
@@ -23,7 +23,7 @@ anyone reading the repo rather than the issue tracker.
 | Operations | Flyway migrations, readiness gating, shutdown drain, provider probe/health, admin audit log, webhook alerts, Prometheus metrics, OpenTelemetry tracing, ECS JSON logs, OpenAPI |
 | Features | exact-match response cache (streaming included), embeddings, opt-in redacted prompt logging, nightly provider canary |
 | Scale and tenancy | Valkey-backed shared RPM limiter, database budget reservations, projects, scoped admin tokens |
-| Assurance | Jazzer fuzzing of the request parser, property tests for translation invariants |
+| Assurance | Jazzer fuzzing of the request parser, property tests for translation invariants, Testcontainers suites against real Postgres and Valkey |
 | Post-0.1.0 audit | all twelve fixes (#38–#51): unpriced routes disabled, generic 500s with a reference id, chunked-body limits, admin auth limiter, master-key rotation, `projectId` filters, tag-on-main guard |
 | Runnability | `tools/demo.sh` (60-second tour against the mock), `docs/WHY-PATH.md` |
 | Routing and billing (0.2) | adaptive routing strategies (#63), operator-defined aliases (#68), project rate and concurrency limits (#65), project budget alerts (#69), `POST /v1/tokens/count` (#66), idempotent embeddings (#67) |

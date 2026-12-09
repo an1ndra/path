@@ -13,7 +13,9 @@ CSV), audit (every admin write, filterable by action), IP access (allow/deny CID
 the addresses seen, with country and user agent), security (recent calls with key, client
 IP, user agent and request id), end users (aggregate spend and blocking),
 providers (create/edit with a
-provider API key, probe, delete), routes (add a model, enable/disable, delete), client keys
+provider API key, probe, delete), routes (add a model — the upstream id is picked from
+the provider's own model list, or typed when the provider publishes none — enable/disable,
+delete), client keys
 (create with budgets and allowlists, top up, revoke), **configuration** (the gateway
 switches, the default system prompt, alert email and the daily digest) and **settings**
 (the session: identity, scopes, token, sign out). The sidebar language selector switches

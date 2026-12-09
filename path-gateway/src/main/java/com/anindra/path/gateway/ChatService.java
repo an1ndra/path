@@ -203,6 +203,11 @@ public class ChatService {
                     cache.store(cacheKey, key.getId(), spec.publicModel(), rr.providerSlug(),
                             rr.route(), "application/json", normalized.toString(), tokens, cost,
                             semantic.encode(vector), vector == null ? null : semantic.model());
+                    if (vector != null) {
+                        // The snapshot was built before this row existed; let the next
+                        // near-duplicate see it instead of waiting for the index TTL.
+                        semantic.forget(key.getId(), spec.publicModel());
+                    }
                 }
                 return new Result(normalized, rr.providerSlug(), rr.route().getUpstreamModelId(), cost,
                         latency, cacheKey == null ? "off" : "miss");

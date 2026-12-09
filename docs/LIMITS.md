@@ -60,9 +60,13 @@
   are scoped per client key. It is off by default because a hit here answers a *different*
   prompt.
 - **The semantic tier costs an embedding call per lookup.** That is why it is opt-in: the
-  gateway embeds the prompt before it can know whether anything is similar. Candidates
-  are bounded by `GATEWAY_SEMANTIC_MAX_ENTRIES` per key and model, so the comparison is a
-  small scan rather than a table scan; a large deployment wants an ANN index instead.
+  gateway embeds the prompt before it can know whether anything is similar. Candidates come
+  from a small random-hyperplane LSH index (four tables of eight bits) that is rebuilt from
+  the database every 30 seconds and bounded by `GATEWAY_SEMANTIC_MAX_ENTRIES` per key and
+  model, so a lookup scores a handful of candidates instead of every stored entry. The
+  candidate set is approximate but every score is exact: a hit is a true cosine match, a
+  miss can be a near-duplicate the index did not surface. Indexes are per process and
+  capped (LRU, 128 key/model pairs); the database stays the source of truth.
 - **The semantic tier serves non-streaming requests only.** Streaming still gets the exact
   tier, which is byte-identical and cheaper to reason about.
 - **Azure OpenAI is a provider shape, not a provider type.** Setting `api_version` on a
@@ -153,16 +157,17 @@
   limiter and budget reservations are shared as before, so money and rate limits stay
   correct in a cluster either way. Memory remains the default because the Valkey path is a
   network call on the hot path.
-- **Fuzzing is time-boxed.** `ChatRequestFuzzTest` runs Jazzer for 10s per build; deeper
-  fuzzing is a manual `jazzer` run rather than a long CI job.
+- **Fuzzing is time-boxed.** `ChatRequestFuzzTest` runs Jazzer for 10s per build; the
+  nightly `fuzz.yml` runs `ChatRequestDeepFuzzCheck` for five minutes against the same
+  target. A deeper run is still a manual `jazzer` invocation.
 
 **Gemini surfaces**
 
 | Surface | Thinking | Safety settings | Cached content | Tools | Images |
 |---|---|---|---|---|---|
 | `OPENAI` type, compatible endpoint | dropped | dropped | priced as plain input | yes | yes |
-| `GEMINI` type, AI Studio native | `thinkingConfig` or `reasoning_effort` | passed through | `cachedContentTokenCount` priced | yes | no (422) |
-| `VERTEX` type, native | same as AI Studio | same | same | yes | no (422) |
+| `GEMINI` type, AI Studio native | `thinkingConfig` or `reasoning_effort` | passed through | `cachedContentTokenCount` priced | yes | yes, inline base64 |
+| `VERTEX` type, native | same as AI Studio | same | same | yes | yes, inline base64 |
 
 A native Gemini route rejects an OpenAI parameter it cannot honour (`frequency_penalty`,
 `presence_penalty`, `seed`, `logit_bias`, `logprobs`, `n > 1`, a non-JSON
@@ -178,8 +183,14 @@ are not reassembled; the native stream carries text.
   so such a route returns 501 `unsupported_endpoint`.
 - **Audio is not proxied.** Chat images are supported (base64 and URL); audio inputs
   would need a per-provider upload flow.
-- **Anthropic beta features beyond prompt caching are not forwarded** — extended
-  thinking and server-side tools pass through only as ordinary content blocks.
+- **Anthropic extended thinking is forwarded.** A `thinking` object (or `reasoning_effort`,
+  mapped to a budget) becomes Anthropic's native `thinking`, and a budget that is below
+  1024 or not below `max_tokens` is a 422 before the call. Thinking blocks come back as
+  `reasoning_content` (streamed as `reasoning_content` deltas), never mixed into the
+  answer. Server-side tools and other beta features are still passed through only as
+  ordinary content blocks.
+- **Gemini images are inline only.** A base64 data URL becomes `inlineData`; a remote URL
+  is a 422 because Gemini cannot fetch arbitrary URLs. Anthropic accepts both forms.
 
 **Operational**
 

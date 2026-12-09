@@ -110,6 +110,36 @@ class GeminiAdapterTest {
     }
 
     @Test
+    void translatesBase64ImagesIntoInlineData() throws Exception {
+        ChatRequestSpec spec = spec("""
+                {"model":"gemini-2.5-pro","messages":[{"role":"user","content":[
+                  {"type":"text","text":"what is this?"},
+                  {"type":"image_url","image_url":{"url":"data:image/png;base64,AAA"}}]}]}
+                """);
+
+        JsonNode sent = mapper.readTree(
+                adapter.build(spec, route("gemini-2.5-pro"), provider(), "k", false).body());
+
+        JsonNode parts = sent.path("contents").get(0).path("parts");
+        assertThat(parts.get(0).path("text").asText()).isEqualTo("what is this?");
+        assertThat(parts.get(1).path("inlineData").path("mimeType").asText()).isEqualTo("image/png");
+        assertThat(parts.get(1).path("inlineData").path("data").asText()).isEqualTo("AAA");
+    }
+
+    @Test
+    void aRemoteImageIsRejectedWithAnActionableMessage() throws Exception {
+        ChatRequestSpec spec = spec("""
+                {"model":"gemini-2.5-pro","messages":[{"role":"user","content":[
+                  {"type":"image_url","image_url":{"url":"https://example.com/cat.png"}}]}]}
+                """);
+
+        assertThatThrownBy(() -> adapter.build(spec, route("gemini-2.5-pro"), provider(), "k", false))
+                .isInstanceOf(ApiException.class)
+                .hasMessageContaining("base64 data URL")
+                .satisfies(e -> assertThat(((ApiException) e).code()).isEqualTo("unsupported_parameter"));
+    }
+
+    @Test
     void normalisesTheResponseAndCountsThinkingAsCompletion() throws Exception {
         JsonNode nativeResponse = mapper.readTree("""
                 {"candidates":[{"content":{"role":"model","parts":[

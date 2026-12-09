@@ -190,11 +190,55 @@ public class GeminiAdapter implements ProviderAdapter {
                 }
                 continue;
             }
-            ObjectNode part = mapper.createObjectNode();
-            part.put("text", String.valueOf(textOf(message.get("content"))));
-            append(contents, "user", part);
+            for (JsonNode part : userParts(message.get("content"))) {
+                append(contents, "user", (ObjectNode) part);
+            }
         }
         return contents;
+    }
+
+    /** User content as Gemini parts: text and inline images. */
+    private ArrayNode userParts(JsonNode content) {
+        ArrayNode parts = mapper.createArrayNode();
+        if (content == null || content.isNull()) {
+            return parts;
+        }
+        if (content.isTextual()) {
+            parts.addObject().put("text", content.asText());
+            return parts;
+        }
+        if (!content.isArray()) {
+            return parts;
+        }
+        for (JsonNode part : content) {
+            String type = part.path("type").asText("text");
+            if (type.equals("text")) {
+                parts.addObject().put("text", part.path("text").asText());
+            } else if (type.equals("image_url")) {
+                parts.add(imagePart(part.path("image_url").path("url").asText("")));
+            }
+        }
+        return parts;
+    }
+
+    /**
+     * Gemini takes image bytes inline ({@code inlineData}); it cannot fetch an arbitrary
+     * URL the way Anthropic can. Saying so is better than silently dropping the image.
+     */
+    private ObjectNode imagePart(String url) {
+        int comma = url.indexOf(',');
+        if (!url.startsWith("data:") || comma < 0) {
+            throw new ApiException(422, "invalid_request_error", "unsupported_parameter",
+                    "Gemini accepts inline image data only. Send the image as a base64 data URL "
+                            + "(data:image/png;base64,...), not a remote URL.", "messages");
+        }
+        String meta = url.substring(5, comma);
+        String mimeType = meta.split(";")[0];
+        ObjectNode part = mapper.createObjectNode();
+        ObjectNode inline = part.putObject("inlineData");
+        inline.put("mimeType", mimeType.isBlank() ? "image/png" : mimeType);
+        inline.put("data", url.substring(comma + 1));
+        return part;
     }
 
     private void append(ArrayNode contents, String role, ObjectNode part) {
@@ -208,7 +252,7 @@ public class GeminiAdapter implements ProviderAdapter {
         turn.putArray("parts").add(part);
     }
 
-    /** OpenAI content is a string or an array of text parts; images are not translated. */
+    /** Assistant content as text: a model turn carries no image input. */
     private String textOf(JsonNode content) {
         if (content == null || content.isNull()) {
             return null;

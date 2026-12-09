@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="AiGateway (local)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.anindra.path.AiGatewayApplication" />
+    <module name="ai-gateway" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <envs>
+      <env name="GATEWAY_ADMIN_TOKEN" value="dev-admin" />
+      <env name="GATEWAY_CORS_ORIGINS" value="http://localhost:4173" />
+      <env name="GATEWAY_PUBLIC_MODELS" value="false" />
+      <env name="GATEWAY_SEED_DEFAULTS" value="false" />
+    </envs>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

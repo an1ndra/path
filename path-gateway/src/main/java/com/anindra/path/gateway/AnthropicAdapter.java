@@ -54,11 +54,13 @@ public class AnthropicAdapter implements ProviderAdapter {
         ObjectNode out = mapper.createObjectNode();
 
         out.put("model", route.getUpstreamModelId());
-        out.put("max_tokens", spec.maxTokens() != null ? spec.maxTokens() : 4096);
+        int maxTokens = spec.maxTokens() != null ? spec.maxTokens() : 4096;
+        out.put("max_tokens", maxTokens);
         out.put("stream", stream);
 
         copyNumber(body, out, "temperature");
         copyNumber(body, out, "top_p");
+        applyThinking(body, out, maxTokens);
 
         String system = spec.systemText();
         if (!system.isBlank()) {
@@ -123,6 +125,54 @@ public class AnthropicAdapter implements ProviderAdapter {
         headers.put("anthropic-version", ANTHROPIC_VERSION);
         headers.put("Accept", stream ? "text/event-stream" : "application/json");
         return new UpstreamRequest(join(provider.getBaseUrl(), "/messages"), headers, out.toString());
+    }
+
+    /**
+     * Extended thinking: Anthropic's {@code thinking} object, or the OpenAI-shaped
+     * {@code reasoning_effort} mapped to a budget. Anthropic requires a budget of at least
+     * 1024 and below {@code max_tokens}, so an impossible combination is a 422 here rather
+     * than an opaque upstream 400.
+     */
+    private void applyThinking(JsonNode body, ObjectNode out, int maxTokens) {
+        JsonNode thinking = body.has("thinking") ? body.get("thinking")
+                : body.get("thinking_config");
+        Long budget = null;
+        if (thinking != null && thinking.isObject()) {
+            if ("disabled".equals(thinking.path("type").asText("enabled"))) {
+                out.putObject("thinking").put("type", "disabled");
+                return;
+            }
+            JsonNode requested = thinking.has("budget_tokens")
+                    ? thinking.get("budget_tokens") : thinking.get("budgetTokens");
+            if (requested != null && requested.isNumber()) {
+                budget = requested.asLong();
+            }
+        } else if (thinking != null && thinking.isBoolean() && thinking.asBoolean()) {
+            budget = 2048L;
+        }
+        if (budget == null) {
+            String effort = body.path("reasoning_effort").asText(null);
+            if (effort == null) {
+                return;
+            }
+            budget = switch (effort) {
+                case "minimal", "low" -> 1024L;
+                case "medium" -> 2048L;
+                case "high" -> 8192L;
+                default -> throw unsupported("reasoning_effort");
+            };
+        }
+        if (budget < 1024) {
+            throw new ApiException(422, "invalid_request_error", "unsupported_parameter",
+                    "Anthropic thinking needs a budget of at least 1024 tokens, got " + budget + ".",
+                    "thinking");
+        }
+        if (budget >= maxTokens) {
+            throw new ApiException(422, "invalid_request_error", "unsupported_parameter",
+                    "Thinking budget " + budget + " must be below max_tokens (" + maxTokens
+                            + "). Raise max_tokens or lower the budget.", "max_tokens");
+        }
+        out.putObject("thinking").put("type", "enabled").put("budget_tokens", budget);
     }
 
     private static void validateParameters(ObjectNode body) {
@@ -366,6 +416,7 @@ public class AnthropicAdapter implements ProviderAdapter {
         out.put("model", spec.publicModel());
 
         StringBuilder text = new StringBuilder();
+        StringBuilder reasoning = new StringBuilder();
         ArrayNode toolCalls = mapper.createArrayNode();
         JsonNode content = upstream.get("content");
         if (content != null && content.isArray()) {
@@ -373,6 +424,10 @@ public class AnthropicAdapter implements ProviderAdapter {
                 String type = block.path("type").asText();
                 if (type.equals("text")) {
                     text.append(block.path("text").asText());
+                } else if (type.equals("thinking")) {
+                    // Surfaced the way OpenAI-compatible clients expect reasoning:
+                    // a separate field, never mixed into the answer.
+                    reasoning.append(block.path("thinking").asText());
                 } else if (type.equals("tool_use")) {
                     ObjectNode call = toolCalls.addObject();
                     call.put("id", block.path("id").asText());
@@ -393,6 +448,9 @@ public class AnthropicAdapter implements ProviderAdapter {
         }
         if (!toolCalls.isEmpty()) {
             message.set("tool_calls", toolCalls);
+        }
+        if (!reasoning.isEmpty()) {
+            message.put("reasoning_content", reasoning.toString());
         }
 
         ObjectNode choice = mapper.createObjectNode();
@@ -532,6 +590,9 @@ public class AnthropicAdapter implements ProviderAdapter {
                     if (deltaType.equals("text_delta")) {
                         out.add(chunk(mapper.createObjectNode()
                                 .put("content", delta.path("text").asText()), null));
+                    } else if (deltaType.equals("thinking_delta")) {
+                        out.add(chunk(mapper.createObjectNode()
+                                .put("reasoning_content", delta.path("thinking").asText()), null));
                     } else if (deltaType.equals("input_json_delta")) {
                         int blockIndex = event.path("index").asInt(0);
                         Integer toolIndex = blockToToolIndex.get(blockIndex);

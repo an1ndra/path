@@ -196,6 +196,77 @@ class AnthropicAdapterTest {
     }
 
     @Test
+    void forwardsExtendedThinkingAndRejectsAnImpossibleBudget() throws Exception {
+        ChatRequestSpec spec = spec("""
+                {"model":"claude-3.5-haiku","max_tokens":4096,
+                 "thinking":{"type":"enabled","budget_tokens":2048},
+                 "messages":[{"role":"user","content":"hi"}]}
+                """);
+
+        JsonNode body = mapper.readTree(
+                adapter.build(spec, route, provider, "k", false).body());
+        assertThat(body.path("thinking").path("type").asText()).isEqualTo("enabled");
+        assertThat(body.path("thinking").path("budget_tokens").asInt()).isEqualTo(2048);
+
+        ChatRequestSpec tooSmall = spec("""
+                {"model":"claude-3.5-haiku","max_tokens":1024,
+                 "thinking":{"type":"enabled","budget_tokens":2048},
+                 "messages":[{"role":"user","content":"hi"}]}
+                """);
+        assertThatThrownBy(() -> adapter.build(tooSmall, route, provider, "k", false))
+                .isInstanceOf(com.anindra.path.api.ApiException.class)
+                .hasMessageContaining("max_tokens");
+    }
+
+    @Test
+    void reasoningEffortBecomesAThinkingBudget() throws Exception {
+        ChatRequestSpec spec = spec("""
+                {"model":"claude-3.5-haiku","max_tokens":4096,"reasoning_effort":"medium",
+                 "messages":[{"role":"user","content":"hi"}]}
+                """);
+
+        JsonNode body = mapper.readTree(
+                adapter.build(spec, route, provider, "k", false).body());
+        assertThat(body.path("thinking").path("budget_tokens").asInt()).isEqualTo(2048);
+    }
+
+    @Test
+    void surfacesThinkingBlocksAsReasoningContent() throws Exception {
+        ChatRequestSpec spec = spec("""
+                {"model":"claude-3.5-haiku","messages":[{"role":"user","content":"hi"}]}
+                """);
+        JsonNode upstream = mapper.readTree("""
+                {"id":"msg_2","type":"message","role":"assistant",
+                 "content":[{"type":"thinking","thinking":"Let me think","signature":"sig"},
+                            {"type":"text","text":"42"}],
+                 "stop_reason":"end_turn","usage":{"input_tokens":5,"output_tokens":7}}
+                """);
+
+        JsonNode out = adapter.parseFullResponse(upstream, spec, route);
+
+        JsonNode message = out.get("choices").get(0).get("message");
+        assertThat(message.get("content").asText()).isEqualTo("42");
+        assertThat(message.get("reasoning_content").asText()).isEqualTo("Let me think");
+    }
+
+    @Test
+    void streamsThinkingDeltasAsReasoningContent() throws Exception {
+        ChatRequestSpec spec = spec("""
+                {"model":"claude-3.5-haiku","stream":true,
+                 "messages":[{"role":"user","content":"hi"}]}
+                """);
+        StreamTranslator translator = adapter.newStreamTranslator(spec, route);
+
+        List<JsonNode> chunks = translator.translate(
+                "data: {\"type\":\"content_block_delta\",\"index\":0,"
+                        + "\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"hmm\"}}");
+
+        assertThat(chunks).hasSize(1);
+        assertThat(chunks.get(0).get("choices").get(0).get("delta").get("reasoning_content").asText())
+                .isEqualTo("hmm");
+    }
+
+    @Test
     void translatesStreamEventsIncludingToolArguments() throws Exception {
         ChatRequestSpec spec = spec("""
                 {"model":"claude-3.5-haiku","stream":true,

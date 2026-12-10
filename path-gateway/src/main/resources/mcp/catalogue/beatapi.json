@@ -1,0 +1,12 @@
+{
+  "slug": "beatapi",
+  "name": "BeatAPI",
+  "category": "ai",
+  "docs": "https://docs.beatapi.io/integrations/mcp",
+  "url": "https://beatapi.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "BeatAPI API key (sk-…)",
+  "notes": "Unified model/data API gateway on beatapi.io with a single prepaid USD balance across 70+ models and 1000+ data APIs; capabilities_search/inspect are free, run calls are paid.",
+  "toolAllowlist": ""
+}

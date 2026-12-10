@@ -1,0 +1,12 @@
+{
+  "slug": "brapi",
+  "name": "brapi",
+  "category": "data",
+  "docs": "https://brapi.dev/docs/mcp",
+  "url": "https://brapi.dev/api/mcp/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "brapi API key (BRAPI_API_KEY)",
+  "notes": "Brazilian market-data API/MCP. Ten discovery tools work without login; other tools need an account/key. Use the Authorization: Bearer header per official auth docs, not the ?token= query alternative.",
+  "toolAllowlist": ""
+}

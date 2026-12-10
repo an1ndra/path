@@ -1,0 +1,12 @@
+{
+  "slug": "bitquery",
+  "name": "Bitquery",
+  "category": "data",
+  "docs": "https://docs.bitquery.io/docs/mcp/mcp-server/",
+  "url": "https://mcp.bitquery.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Bitquery access token (BITQUERY_ACCESS_TOKEN)",
+  "notes": "On-chain DEX/trading/tracing data API. OAuth is primary, but official docs document a static Bitquery API access token as Authorization: Bearer for Codex; MCP plans are sold separately.",
+  "toolAllowlist": ""
+}

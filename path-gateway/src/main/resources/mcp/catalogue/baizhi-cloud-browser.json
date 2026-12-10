@@ -1,0 +1,12 @@
+{
+  "slug": "baizhi-cloud-browser",
+  "name": "Baizhi Cloud Browser",
+  "category": "web scraping",
+  "docs": "https://capybrowser.app.baizhi.cloud/docs/installation.md",
+  "url": "https://capybrowser.app.baizhi.cloud/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Baizhi API key (BAIZHI_API_KEY)",
+  "notes": "Cloud browser sessions/profiles/downloads; runtime is billed from the prepaid balance and CDP page actions are performed by the client.",
+  "toolAllowlist": ""
+}

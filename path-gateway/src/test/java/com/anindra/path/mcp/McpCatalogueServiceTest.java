@@ -102,7 +102,13 @@ class McpCatalogueServiceTest {
                         "apiverve", "apiwatch", "apizone", "apkcube", "apyhub",
                         "aperiodic", "arkham", "artifactdeploy", "assemblyai",
                         "aw3-host", "audioscrape", "audexum", "assembli",
-                        "astro-agents", "autopay-synairo");
+                        "astro-agents", "autopay-synairo", "bitbusca", "bitquery",
+                        "bitview", "blooio", "bootify", "bot-hosting-net", "bouncelayer",
+                        "boxcompute", "boring-api", "bot403", "bowmark", "brapi", "blinkbox",
+                        "baizhi-agent-toolkit", "baizhi-cloud-browser", "bastrio",
+                        "beamfar-website-monitoring", "beatapi", "benchleader",
+                        "betterloop", "betterlytics", "bewary", "bharatlas",
+                        "bastion-helix-agent-lens");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);

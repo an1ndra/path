@@ -1,0 +1,12 @@
+{
+  "slug": "blinkbox",
+  "name": "Blinkbox",
+  "category": "automation",
+  "docs": "https://github.com/blinkboxhq/Blinkbox",
+  "url": "https://mcp.blinkbox.net/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Blinkbox API key",
+  "notes": "Workflow-automation developer platform (like n8n), hosted free tier at blinkbox.net with dashboard API key as Authorization: Bearer documented by the vendor project. Ignore the ?key= query alternative.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "betterlytics",
+  "name": "Betterlytics",
+  "category": "analytics",
+  "docs": "https://betterlytics.io/docs/dashboard/mcp",
+  "url": "https://betterlytics.io/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Betterlytics personal access token (btl_…)",
+  "notes": "Analytics/observability MCP. Cloud primary flow is OAuth sign-in, but a personal access token (30/90/180-day or no expiry) is documented for scripts/CI/self-hosted; read-only and dashboard-scoped.",
+  "toolAllowlist": ""
+}

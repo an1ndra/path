@@ -1,0 +1,12 @@
+{
+  "slug": "bitview",
+  "name": "Bitview",
+  "category": "data",
+  "docs": "https://bitview.space/mcp",
+  "url": "https://bitview.space/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Read-only Bitcoin blockchain data API with no authentication documented. Free, no sign-in, no SLA stated.",
+  "toolAllowlist": ""
+}

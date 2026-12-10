@@ -1,0 +1,12 @@
+{
+  "slug": "bastrio",
+  "name": "Bastrio",
+  "category": "infrastructure",
+  "docs": "https://bastr.io/mcp.html",
+  "url": "https://bastr.io/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Bastrio MCP API key (BASTRIO_MCP_API_KEY)",
+  "notes": "Remote-server/SSH MCP on bastr.io with scoped, expiring workspace keys. Some sensitive write tools return approval_required with an approval link — expect a human approval step for writes.",
+  "toolAllowlist": ""
+}

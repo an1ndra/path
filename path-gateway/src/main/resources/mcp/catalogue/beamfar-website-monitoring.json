@@ -1,0 +1,12 @@
+{
+  "slug": "beamfar-website-monitoring",
+  "name": "Beamfar Website Monitoring",
+  "category": "observability",
+  "docs": "https://beamfar.com/mcp-server",
+  "url": "https://api.beamfar.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Beamfar API key (bfk_…)",
+  "notes": "17 read-only monitoring tools (uptime, incidents, DNS/SSL changes, security scan) with a documented read-only static bearer key; OAuth 2.1 also offered.",
+  "toolAllowlist": ""
+}

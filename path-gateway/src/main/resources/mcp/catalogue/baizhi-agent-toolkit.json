@@ -1,0 +1,12 @@
+{
+  "slug": "baizhi-agent-toolkit",
+  "name": "Baizhi Agent Toolkit",
+  "category": "web scraping",
+  "docs": "https://baizhi.cloud/landing/agent-toolkit",
+  "url": "https://agent-toolkit.app.baizhi.cloud/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Baizhi API key (BAIZHI_API_KEY)",
+  "notes": "Vendor-hosted web search/scrape/extract tools on baizhi.cloud with a bearer API key; usage consumes prepaid credits.",
+  "toolAllowlist": ""
+}

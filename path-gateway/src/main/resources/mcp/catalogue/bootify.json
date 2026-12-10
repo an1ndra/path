@@ -1,0 +1,12 @@
+{
+  "slug": "bootify",
+  "name": "Bootify",
+  "category": "development",
+  "docs": "https://bootify.io/quickstart.html",
+  "url": "https://bootify.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Spring Boot code-generation developer tool, explicitly available without authentication. Registered customers may optionally add an MCP API key as Authorization: Bearer.",
+  "toolAllowlist": ""
+}

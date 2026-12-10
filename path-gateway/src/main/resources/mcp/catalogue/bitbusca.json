@@ -1,0 +1,12 @@
+{
+  "slug": "bitbusca",
+  "name": "BitBusca",
+  "category": "data",
+  "docs": "https://bitbusca.net/desenvolvedores/mcp",
+  "url": "https://api.bitbusca.net/api/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "BitBusca API key (bk_/bk_test_…)",
+  "notes": "Brazil CNPJ/DJEN/tenders registry data API with a static bearer API key documented in official developer docs. Prepaid credit pool; same key as the REST API.",
+  "toolAllowlist": ""
+}

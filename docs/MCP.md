@@ -62,8 +62,12 @@ Website Security, AIVane, AgentStack, Aient Security Advisories, AI Compute
 Radar, AI Deprecations, AIPayGen, AirGallery, AI Rate Card, anylocale,
 ApiBanana, Apexly, apipick, API Stable, API Status Check, APIVerve, apiwatch,
 APIzone, APKCube, ApyHub EU, Aperiodic, Arkham, ArtifactDeploy, AssemblyAI,
-AW3 Host, Audioscrape, Audexum, Assembli, Astro Agents and AutoPay by
-Synairo — with an Install
+AW3 Host, Audioscrape, Audexum, Assembli, Astro Agents, AutoPay by Synairo,
+BitBusca, Bitquery, Bitview, Blooio, Bootify, Bot-Hosting.net, BounceLayer
+Email Verification, BoxCompute, Boring API, Bot403, Bowmark, brapi, Blinkbox,
+Baizhi Agent Toolkit, Baizhi Cloud Browser, Bastrio, Beamfar Website
+Monitoring, BeatAPI, BenchLeader, Betterloop, Betterlytics, Bewary,
+bharatlas and Bastion Helix Agent Lens — with an Install
 button. Installing asks only for the
 token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.

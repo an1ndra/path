@@ -1,0 +1,12 @@
+{
+  "slug": "bharatlas",
+  "name": "bharatlas",
+  "category": "data",
+  "docs": "https://bharatlas.com/mcp",
+  "url": "https://bharatlas.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Open geo-data MCP over India geo layers (11 read/feedback tools) on the hosted endpoint, no auth. Authoring tools live only in the separate npm stdio package, not on this endpoint.",
+  "toolAllowlist": ""
+}

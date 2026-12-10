@@ -1,0 +1,12 @@
+{
+  "slug": "cloudflare-api",
+  "name": "Cloudflare API",
+  "category": "infrastructure",
+  "docs": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+  "url": "https://mcp.cloudflare.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Cloudflare API token",
+  "notes": "Cloudflare's unified Code Mode server: search/execute over the whole Cloudflare API plus docs and whoami. A bearer API token works for automation (IP-filtered tokens do not). The token's permissions are the ceiling — scope it down.",
+  "toolAllowlist": ""
+}

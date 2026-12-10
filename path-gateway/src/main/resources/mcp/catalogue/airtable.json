@@ -1,0 +1,12 @@
+{
+  "slug": "airtable",
+  "name": "Airtable",
+  "category": "database",
+  "docs": "https://www.airtable.com/developers/agents/mcp/other",
+  "url": "https://mcp.airtable.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Airtable personal access token (pat…)",
+  "notes": "Bases, records and schema through a personal access token sent as a bearer header. Scope the token to only the bases it may reach, and grant read scopes only if agents should not write.",
+  "toolAllowlist": ""
+}

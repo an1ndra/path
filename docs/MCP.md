@@ -44,8 +44,9 @@ claude mcp add --transport http path https://gateway.example.com/mcp \
 ## Admin
 
 The console's MCP page lists the shipped catalogue — GitHub, GitLab, Cloudflare
-observability and bindings, Sentry, Linear, Notion, Stripe, Vercel, Neon, Firecrawl, Exa,
-Tavily, Context7, Supabase, PostHog — with an Install button. Installing asks only for the
+observability, bindings and the unified Cloudflare API server, Sentry, Linear, Notion,
+Stripe, Vercel, Neon, Firecrawl, Exa, Tavily, Context7, Supabase, PostHog, Atlassian
+(Rovo), Parallel Search, Slack and Airtable — with an Install button. Installing asks only for the
 token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.
 

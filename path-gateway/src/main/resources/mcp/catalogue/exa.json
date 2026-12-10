@@ -1,0 +1,13 @@
+{
+  "slug": "exa",
+  "name": "Exa",
+  "category": "search",
+  "docs": "https://exa.ai/docs/get-started/exa-mcp",
+  "url": "https://mcp.exa.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "x-api-key",
+  "tokenLabel": "Exa API key",
+  "notes": "Keyless works at a free rate limit (web search and fetch only, IPv4 direct); a key adds Agent tools and higher limits.",
+  "toolAllowlist": ""
+}

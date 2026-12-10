@@ -1,0 +1,12 @@
+{
+  "slug": "microsoft-learn",
+  "name": "Microsoft Learn",
+  "category": "documentation",
+  "docs": "https://learn.microsoft.com/en-us/training/support/mcp",
+  "url": "https://learn.microsoft.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Microsoft's official documentation knowledge service. Public, no authentication, no charge.",
+  "toolAllowlist": ""
+}

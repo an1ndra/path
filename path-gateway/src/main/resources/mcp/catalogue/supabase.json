@@ -1,0 +1,12 @@
+{
+  "slug": "supabase",
+  "name": "Supabase",
+  "category": "database",
+  "docs": "https://supabase.com/docs/guides/ai-tools/mcp",
+  "url": "https://mcp.supabase.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Supabase personal access token (sbp_…)",
+  "notes": "Scope the token to one project with the least permission it needs; consider read-only. OAuth connect arrives in a later Path release.",
+  "toolAllowlist": ""
+}

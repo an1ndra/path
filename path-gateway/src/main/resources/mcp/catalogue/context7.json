@@ -1,0 +1,12 @@
+{
+  "slug": "context7",
+  "name": "Context7",
+  "category": "documentation",
+  "docs": "https://context7.com/docs/resources/all-clients",
+  "url": "https://mcp.context7.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Context7 API key (ctx7sk-…)",
+  "notes": "Up-to-date library documentation: resolve-library-id and query-docs. The key raises rate limits.",
+  "toolAllowlist": ""
+}

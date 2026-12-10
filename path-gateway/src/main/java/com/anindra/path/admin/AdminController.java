@@ -467,6 +467,30 @@ public class AdminController {
         return mcp.catalogue();
     }
 
+    @PostMapping("/mcp/catalogue")
+    public Map<String, Object> createMcpCatalogue(
+            @RequestBody com.anindra.path.mcp.McpCatalogueService.Input in) {
+        var result = mcp.createCatalogue(in);
+        audit.record("mcp_catalogue.create", String.valueOf(result.get("slug")), in);
+        return result;
+    }
+
+    @PatchMapping("/mcp/catalogue/{slug}")
+    public Map<String, Object> updateMcpCatalogue(
+            @PathVariable String slug,
+            @RequestBody com.anindra.path.mcp.McpCatalogueService.Input in) {
+        var result = mcp.updateCatalogue(slug, in);
+        audit.record("mcp_catalogue.update", slug, in);
+        return result;
+    }
+
+    @DeleteMapping("/mcp/catalogue/{slug}")
+    public Map<String, Object> deleteMcpCatalogue(@PathVariable String slug) {
+        mcp.deleteCatalogue(slug);
+        audit.record("mcp_catalogue.delete", slug, null);
+        return Map.of("deleted", true, "slug", slug);
+    }
+
     @GetMapping("/mcp/servers")
     public List<Map<String, Object>> mcpServers() {
         return mcp.list();

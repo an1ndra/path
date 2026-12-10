@@ -439,6 +439,50 @@ def main():
                                                 for r in admin_tools),
           str(admin_tools)[:200])
 
+    # A server can be installed ahead of its token, disabled, then enabled once rotated.
+    status, _, staged = jreq("POST", "/admin/mcp/servers", {
+        "slug": "mock-staged", "name": "Mock Staged", "url": mcp_base + "/mcp",
+        "transport": "streamable_http", "auth_type": "bearer", "enabled": False}, admin=True)
+    check("an mcp server installs disabled without a token",
+          status == 200 and staged.get("enabled") is False
+          and staged.get("credential_configured") is False,
+          str(status) + str(staged)[:160])
+    _, _, staged_list = jreq("POST", "/mcp", {
+        "jsonrpc": "2.0", "id": 6, "method": "tools/list"}, key=key)
+    staged_names = [t["name"] for t in staged_list.get("result", {}).get("tools", [])]
+    check("a disabled mcp server is not exposed",
+          all(not n.startswith("mock-staged__") for n in staged_names), str(staged_names))
+    jreq("POST", f"/admin/mcp/servers/{staged['id']}/rotate",
+         {"token": "staged-secret"}, admin=True)
+    status, _, enabled = jreq("PATCH", f"/admin/mcp/servers/{staged['id']}",
+                              {"enabled": True}, admin=True)
+    check("a rotated server can be enabled",
+          status == 200 and enabled.get("enabled") is True, str(enabled)[:160])
+
+    # The catalogue lives in the database (seeded from the shipped files) and is editable.
+    status, _, catalogue = jreq("GET", "/admin/mcp/catalogue", admin=True)
+    cat_slugs = [e.get("slug") for e in catalogue] if isinstance(catalogue, list) else []
+    check("the catalogue is served from the database",
+          status == 200 and len(cat_slugs) >= 16
+          and "github" in cat_slugs and "exa" in cat_slugs and "supabase" in cat_slugs,
+          str(status) + str(cat_slugs)[:160])
+    status, _, cat_entry = jreq("POST", "/admin/mcp/catalogue", {
+        "slug": "smoke-cat", "name": "Smoke Cat", "url": mcp_base + "/mcp",
+        "transport": "streamable_http", "auth": "header", "authHeader": "X-Smoke"}, admin=True)
+    check("admin can add a catalogue entry",
+          status == 200 and cat_entry.get("slug") == "smoke-cat",
+          str(status) + str(cat_entry)[:160])
+    status, _, cat_entry = jreq("PATCH", "/admin/mcp/catalogue/smoke-cat", {
+        "name": "Smoke Cat Renamed", "url": mcp_base + "/mcp"}, admin=True)
+    check("admin can edit a catalogue entry",
+          status == 200 and cat_entry.get("name") == "Smoke Cat Renamed",
+          str(cat_entry)[:160])
+    status, _, _ = jreq("DELETE", "/admin/mcp/catalogue/smoke-cat", admin=True)
+    _, _, catalogue2 = jreq("GET", "/admin/mcp/catalogue", admin=True)
+    check("admin can remove a catalogue entry",
+          status == 200 and all(e.get("slug") != "smoke-cat" for e in catalogue2),
+          str(status))
+
     status, _, _ = jreq("DELETE", f"/admin/mcp/servers/{mcp_created['id']}", admin=True)
     check("an mcp server can be removed", status == 200, str(status))
     status, _, gone = jreq("POST", "/mcp", {

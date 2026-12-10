@@ -1,0 +1,12 @@
+{
+  "slug": "posthog",
+  "name": "PostHog",
+  "category": "observability",
+  "docs": "https://posthog.com/docs/model-context-protocol/faq",
+  "url": "https://mcp.posthog.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "PostHog personal API key (MCP Server preset, phx_…)",
+  "notes": "The MCP Server preset scopes the key to one project. Features, experiments, errors and HogQL queries.",
+  "toolAllowlist": ""
+}

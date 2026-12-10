@@ -258,6 +258,35 @@ of secrets was considered and rejected for the same reason: it would make the
 gateway depend on Infisical's availability to boot, for secrets it already
 stores encrypted.
 
+### Running the gateway through Infisical (Dokploy / Docker)
+
+The gateway image bakes in a checksum-pinned Infisical CLI (see `Dockerfile`)
+and starts through `docker-entrypoint.sh`. With **no** Infisical variables set
+it boots plain `java -jar` exactly as before. When a machine identity is
+configured, the entrypoint exchanges its credentials for a short-lived access
+token (`infisical login --method=universal-auth --silent --plain`) and runs the
+gateway via `infisical run`, so the secrets you stored in the `path-gateway`
+project (prod environment) arrive as ordinary environment variables —
+`GATEWAY_MASTER_KEY`, `GATEWAY_ADMIN_TOKEN`, `DB_PASSWORD`, GitHub OAuth — and
+override the static compose values of the same name. Set real values in
+Infisical from the machine that currently holds them, e.g.
+`infisical secrets set GATEWAY_MASTER_KEY="$(printenv GATEWAY_MASTER_KEY)" … --env=prod --project-slug=path-gateway`
+(command substitution keeps values out of shell history and chat transcripts).
+
+Variables (Dokploy → gateway service → Environment, or your compose `.env`):
+
+| Variable | Meaning |
+|---|---|
+| `INFISICAL_MACHINE_IDENTITY_CLIENT_ID` / `_CLIENT_SECRET` | Universal Auth credentials of the `path-gateway-prod` machine identity (Viewer role, secrets-read only) — generate the client secret in Infisical and store it **only** here, never in git or chat |
+| `INFISICAL_TOKEN` | Alternative: a pre-minted access/service token instead of client credentials |
+| `INFISICAL_PROJECT_ID` | Project UUID from the Infisical project URL (required when a token/credentials are set) |
+| `INFISICAL_ENV` | Environment slug to inject (default `prod`) |
+| `INFISICAL_DOMAIN` | Instance base URL (default `https://eu.infisical.com`) |
+
+The token is minted fresh at every container start, so rotating the client
+secret or the injected values takes effect on the next redeploy; no gateway
+code change is involved.
+
 ## Ports and endpoints
 
 | Path | Notes |

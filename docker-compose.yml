@@ -29,6 +29,16 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
+      # Optional Infisical injection (see docker-entrypoint.sh): when the
+      # machine-identity credentials (or a token) are set in the Dokploy env,
+      # the entrypoint logs in and runs the gateway via `infisical run`.
+      # Leave blank for plain env-based boot, as today.
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-https://eu.infisical.com}
+      INFISICAL_PROJECT_ID: ${INFISICAL_PROJECT_ID:-}
+      INFISICAL_ENV: ${INFISICAL_ENV:-prod}
+      INFISICAL_TOKEN: ${INFISICAL_TOKEN:-}
+      INFISICAL_MACHINE_IDENTITY_CLIENT_ID: ${INFISICAL_MACHINE_IDENTITY_CLIENT_ID:-}
+      INFISICAL_MACHINE_IDENTITY_CLIENT_SECRET: ${INFISICAL_MACHINE_IDENTITY_CLIENT_SECRET:-}
     volumes:
       - gateway-data:/app/data
 

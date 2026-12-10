@@ -1,0 +1,12 @@
+{
+  "slug": "tavily",
+  "name": "Tavily",
+  "category": "search",
+  "docs": "https://docs.tavily.com/documentation/mcp",
+  "url": "https://mcp.tavily.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Tavily API key (tvly-…)",
+  "notes": "Search, extract, crawl and research. The key travels as a bearer header here, never in the URL.",
+  "toolAllowlist": ""
+}

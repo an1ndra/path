@@ -436,7 +436,8 @@ and holds its credential; clients reach it with their existing `sk-gw-...` key.
 | POST | `/mcp/{slug}` | One server with its own tool names |
 | GET | `/mcp` | `405`: no server-to-client stream (sampling, elicitation) |
 | DELETE | `/mcp` | Session termination, a no-op |
-| GET | `/admin/mcp/catalogue` | The servers shipped with the jar, with `installed` |
+| GET | `/admin/mcp/catalogue` | The catalogue templates (database-backed, seeded from the jar), with `installed` |
+| POST/PATCH/DELETE | `/admin/mcp/catalogue[/{slug}]` | Add, edit or remove a template without a redeploy |
 | GET/POST | `/admin/mcp/servers` | List, install (`{"catalogue_slug":"github","token":"…"}`) |
 | PATCH/DELETE | `/admin/mcp/servers/{id}` | Edit, remove |
 | POST | `/admin/mcp/servers/{id}/rotate` | Replace the stored token |

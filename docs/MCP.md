@@ -43,10 +43,25 @@ claude mcp add --transport http path https://gateway.example.com/mcp \
 
 ## Admin
 
-The console's MCP page lists the shipped catalogue (GitHub, GitLab, Cloudflare observability
-and bindings, Sentry, Linear, Notion, Stripe, Vercel, Neon) with an Install button. Installing
-asks only for the token: the endpoint, transport and auth mode come from
+The console's MCP page lists the shipped catalogue — GitHub, GitLab, Cloudflare
+observability and bindings, Sentry, Linear, Notion, Stripe, Vercel, Neon, Firecrawl, Exa,
+Tavily, Context7, Supabase, PostHog — with an Install button. Installing asks only for the
+token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.
+
+Leaving the token blank installs the server **disabled**: connect the whole catalogue first,
+then paste each credential as it arrives (Rotate checks "enable this server" to turn it on).
+An enabled server never installs without a credential — it would only fail every call.
+
+Only hosted Streamable HTTP servers belong in the catalogue. A local stdio package has no
+endpoint for a gateway to reach, and the legacy HTTP+SSE transport is refused below.
+
+The catalogue is a database table (`mcp_catalogue`), seeded from the JSON files shipped in
+the jar on first use. From then on the rows are the catalogue: an admin can add a template,
+correct a vendor's endpoint, or remove one from the console's Catalogue panel (or
+`POST`/`PATCH`/`DELETE /admin/mcp/catalogue`) without a redeploy. Seeding never overwrites a
+row an admin has edited. Installing copies the template's fields onto the server, so editing
+a template does not silently change a connected server.
 
 ```bash
 A='X-Admin-Token: ...'
@@ -110,6 +125,7 @@ read-only tools without handing them a PAT, and keep `create_issue` for yourself
   discovery step that is not worth carrying for servers vendors have already migrated.
 - **Static credentials.** Vendors that only offer OAuth (dynamic client registration, RFC
   8707 resource indicators) need a later release; the catalogue marks what accepts a token.
+  Servers installed ahead of their token stay disabled until one is rotated in.
 - **Tools only.** `resources/*` and `prompts/*` answer `-32601`.
 - **Sessions are per process.** A second replica initialises its own upstream session. A
   server that forgets sessions is handled by re-initialising once on `404`.

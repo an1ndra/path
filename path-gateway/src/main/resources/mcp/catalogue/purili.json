@@ -1,0 +1,12 @@
+{
+  "slug": "purili",
+  "name": "Purili Search",
+  "category": "search",
+  "docs": "https://puri.li/developer/mcp",
+  "url": "https://puri.li/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Free web search over Purili's own index: ranked results and stored page context, read-only.",
+  "toolAllowlist": ""
+}

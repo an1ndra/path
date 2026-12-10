@@ -39,6 +39,9 @@ flowchart LR
 - **Keys, budgets and limits** — `sk-gw-...` keys with lifetime/daily/monthly budgets,
   per-key model allowlists, RPM and in-flight caps; projects and scoped admin tokens for
   teams.
+- **MCP gateway** — connect remote MCP servers (GitHub, GitLab, Cloudflare, Sentry,
+  Linear) once and hold their tokens server-side; clients use one `sk-gw-...` key, with
+  per-key tool allowlists and a call log. See [MCP.md](docs/MCP.md).
 - **Cache-aware metering** — prompt, completion, cached and reasoning tokens, itemised
   cost, TTFT and throughput per call.
 - **Operable** — Flyway migrations, health/readiness, Prometheus metrics, tracing,
@@ -134,6 +137,7 @@ print(client.chat.completions.create(
 | [Architecture](docs/ARCHITECTURE.md) | Request flow, providers, routing, what is metered |
 | [Configuration](docs/CONFIGURATION.md) | Every environment variable, timeouts, credentials, Postgres |
 | [Operations](docs/OPERATIONS.md) | Admin API, metrics, tracing, migrations, alerts, load testing |
+| [MCP gateway](docs/MCP.md) | Remote MCP servers, credential control, allowlists, limits |
 | [Limits](docs/LIMITS.md) | Design decisions and known gaps |
 | [Testing](docs/TESTING.md) | Unit tests, the 99-check smoke suite, the mock upstream |
 | [Why Path](docs/WHY-PATH.md) | Honest comparison and a 60-second demo |

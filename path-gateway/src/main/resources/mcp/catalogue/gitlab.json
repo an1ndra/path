@@ -1,0 +1,12 @@
+{
+  "slug": "gitlab",
+  "name": "GitLab",
+  "category": "source control",
+  "docs": "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/",
+  "url": "https://gitlab.com/api/v4/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Personal access token (api)",
+  "notes": "Self-managed GitLab uses https://<host>/api/v4/mcp — edit the URL after installing.",
+  "toolAllowlist": ""
+}

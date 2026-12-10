@@ -1,0 +1,12 @@
+{
+  "slug": "vercel",
+  "name": "Vercel",
+  "category": "hosting",
+  "docs": "https://vercel.com/docs/mcp",
+  "url": "https://mcp.vercel.com",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Vercel access token",
+  "notes": "Projects, deployments and logs for the teams the token belongs to.",
+  "toolAllowlist": ""
+}

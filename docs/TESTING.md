@@ -25,6 +25,9 @@
 | `PostgresReservationTest` | real Postgres: every migration applies, Hibernate validates, concurrent reservations cannot overshoot |
 | `ValkeySharedStateTest` | real Valkey: shared circuit state and probe ownership, OPEN expiry, permit leases, shared RPM counter |
 | `SemanticIndexTest` / `SemanticCacheServiceTest` | LSH recall and pruning, exact re-ranking, snapshot reuse within the TTL |
+| `McpGatewayServiceTest` | MCP handshake, namespaced discovery, all three allowlists, credential injection, error shapes |
+| `McpAdminServiceTest` | catalogue install, credential hint, rotation, https/link-local URL rules |
+| `McpPolicyTest` / `McpCatalogueServiceTest` | allowlist matching, shipped catalogue shape |
 
 The Postgres and Valkey suites use Testcontainers and are skipped when no container
 runtime is available (`@Testcontainers(disabledWithoutDocker = true)`); CI's Docker

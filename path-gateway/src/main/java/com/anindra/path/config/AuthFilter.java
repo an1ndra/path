@@ -55,7 +55,8 @@ public class AuthFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
-        return !path.startsWith("/v1") && !path.startsWith("/admin") && !path.startsWith("/actuator");
+        return !path.startsWith("/v1") && !path.startsWith("/admin")
+                && !path.startsWith("/actuator") && !path.startsWith("/mcp");
     }
 
     @Override
@@ -74,7 +75,7 @@ public class AuthFilter extends OncePerRequestFilter {
             // spend valid credentials. The actuator stays out of this: blocking it would
             // break the orchestrator's health probe.
             String ruleScope = path.startsWith("/admin") ? "admin"
-                    : path.startsWith("/v1") ? "api" : null;
+                    : path.startsWith("/v1") || path.startsWith("/mcp") ? "api" : null;
             if (ruleScope != null) {
                 String address = clientAddress(request);
                 request.setAttribute(CLIENT_IP_ATTR, address);

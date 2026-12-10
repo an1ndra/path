@@ -1,0 +1,12 @@
+{
+  "slug": "neon",
+  "name": "Neon",
+  "category": "database",
+  "docs": "https://neon.com/docs/ai/neon-mcp-server",
+  "url": "https://mcp.neon.tech/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Neon API key",
+  "notes": "Create branches and run queries. Treat a write-capable database token as production access.",
+  "toolAllowlist": ""
+}

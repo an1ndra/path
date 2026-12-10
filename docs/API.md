@@ -425,6 +425,30 @@ credential cannot be read, and Azure lists its model catalogue rather than deplo
 names. A provider that refuses the listing answers `502 models_fetch_failed`, never
 `401` — otherwise a wrong provider key would look like a signed-out console.
 
+### MCP gateway
+
+Path can front remote MCP servers as well as model providers. The admin connects a server
+and holds its credential; clients reach it with their existing `sk-gw-...` key.
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/mcp` | Aggregate endpoint: every server the key may use, tools namespaced `slug__tool` |
+| POST | `/mcp/{slug}` | One server with its own tool names |
+| GET | `/mcp` | `405`: no server-to-client stream (sampling, elicitation) |
+| DELETE | `/mcp` | Session termination, a no-op |
+| GET | `/admin/mcp/catalogue` | The servers shipped with the jar, with `installed` |
+| GET/POST | `/admin/mcp/servers` | List, install (`{"catalogue_slug":"github","token":"…"}`) |
+| PATCH/DELETE | `/admin/mcp/servers/{id}` | Edit, remove |
+| POST | `/admin/mcp/servers/{id}/rotate` | Replace the stored token |
+| POST | `/admin/mcp/servers/{id}/probe` | Initialise and list tools against the live server |
+| GET | `/admin/mcp/tools` | Every tool of every enabled server, with `exposed` |
+| GET | `/admin/mcp/calls?server=&limit=&page=` | One row per `tools/call` |
+
+Three allowlists decide visibility, all comma-separated with a trailing `*` wildcard and all
+checked before any upstream call: `tool_allowlist` on the server, `allowed_mcp_servers` and
+`allowed_mcp_tools` on the client key. Responses never echo a credential — only
+`credential_hint` (the last four characters). See [MCP.md](MCP.md).
+
 ### Reporting
 
 | Method | Path | Purpose |

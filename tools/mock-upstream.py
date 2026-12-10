@@ -120,6 +120,9 @@ class Handler(BaseHTTPRequestHandler):
         model = str(body.get("model", ""))
         # Azure puts the version in a query string, so suffix checks need the bare path.
         route = urllib.parse.urlparse(self.path).path
+        if route.endswith("/mcp"):
+            self._mcp(body)
+            return
         if route.endswith("/chat/completions"):
             LAST["openai"] = body
         elif route.endswith("/messages"):
@@ -176,6 +179,53 @@ class Handler(BaseHTTPRequestHandler):
             self._anthropic(model, stream)
         else:
             self._openai(model, stream)
+
+
+    # ------------------------------------------------------------------- MCP
+
+    def _mcp(self, body):
+        """A tiny MCP Streamable HTTP server: handshake, tool list, tool call."""
+        LAST["mcp_auth"] = self.headers.get("Authorization")
+        LAST["mcp_session"] = self.headers.get("Mcp-Session-Id")
+        LAST["mcp"] = body
+        method = body.get("method")
+        if method == "notifications/initialized":
+            self.send_response(202)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        payload = {"jsonrpc": "2.0", "id": body.get("id")}
+        if method == "initialize":
+            payload["result"] = {
+                "protocolVersion": "2025-06-18",
+                "capabilities": {"tools": {"listChanged": False}},
+                "serverInfo": {"name": "mock-mcp", "version": "1.0"},
+            }
+        elif method == "tools/list":
+            payload["result"] = {"tools": [
+                {"name": "echo", "description": "Echo the arguments back",
+                 "inputSchema": {"type": "object", "properties": {"text": {"type": "string"}}}},
+                {"name": "add", "description": "Add two numbers",
+                 "inputSchema": {"type": "object"}},
+                {"name": "delete_everything", "description": "A tool an admin would hide",
+                 "inputSchema": {"type": "object"}},
+            ]}
+        elif method == "tools/call":
+            params = body.get("params") or {}
+            payload["result"] = {"content": [{
+                "type": "text",
+                "text": "mock-mcp:" + str(params.get("name")) + ":"
+                        + json.dumps(params.get("arguments") or {}, sort_keys=True),
+            }]}
+        else:
+            payload["error"] = {"code": -32601, "message": "no such method"}
+        raw = json.dumps(payload).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Mcp-Session-Id", "mcp-mock-session")
+        self.end_headers()
+        self.wfile.write(raw)
 
     # ---------------------------------------------------------------- OpenAI
 

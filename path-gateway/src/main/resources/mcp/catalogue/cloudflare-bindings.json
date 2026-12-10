@@ -1,0 +1,12 @@
+{
+  "slug": "cloudflare-bindings",
+  "name": "Cloudflare Bindings",
+  "category": "infrastructure",
+  "docs": "https://developers.cloudflare.com/agents/model-context-protocol/",
+  "url": "https://bindings.mcp.cloudflare.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Cloudflare API token (Workers KV/Storage/D1/Vectorize)",
+  "notes": "Workers KV, R2, D1 and Vectorize. Give the token only the scopes you want reachable: every scope is a tool.",
+  "toolAllowlist": ""
+}

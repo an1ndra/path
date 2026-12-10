@@ -18,6 +18,7 @@ public class AdminController {
     private final AdminReportingService reporting;
     private final ModelSyncService modelSync;
     private final ProviderModelsService providerModels;
+    private final McpAdminService mcp;
     private final ProviderProbeService probes;
     private final AuditService audit;
     private final PromptLogService promptLogs;
@@ -457,5 +458,69 @@ public class AdminController {
     @PostMapping("/models/sync")
     public Map<String, Object> syncModels() {
         return modelSync.sync();
+    }
+
+    // ------------------------------------------------------------------- mcp
+
+    @GetMapping("/mcp/catalogue")
+    public List<Map<String, Object>> mcpCatalogue() {
+        return mcp.catalogue();
+    }
+
+    @GetMapping("/mcp/servers")
+    public List<Map<String, Object>> mcpServers() {
+        return mcp.list();
+    }
+
+    @PostMapping("/mcp/servers")
+    public Map<String, Object> createMcpServer(@RequestBody McpAdminService.ServerInput in) {
+        var result = mcp.create(in);
+        audit.record("mcp_server.create", String.valueOf(result.get("id")), in);
+        return result;
+    }
+
+    @PatchMapping("/mcp/servers/{id}")
+    public Map<String, Object> updateMcpServer(@PathVariable Long id,
+                                               @RequestBody McpAdminService.ServerInput in) {
+        var result = mcp.update(id, in);
+        audit.record("mcp_server.update", String.valueOf(id), in);
+        return result;
+    }
+
+    @DeleteMapping("/mcp/servers/{id}")
+    public Map<String, Object> deleteMcpServer(@PathVariable Long id) {
+        mcp.delete(id);
+        audit.record("mcp_server.delete", "mcp_server:" + id, null);
+        return Map.of("deleted", true, "id", id);
+    }
+
+    @PostMapping("/mcp/servers/{id}/rotate")
+    public Map<String, Object> rotateMcpToken(@PathVariable Long id,
+                                              @RequestBody McpTokenInput in) {
+        var result = mcp.rotate(id, in.token());
+        audit.record("mcp_server.rotate", String.valueOf(id), in);
+        return result;
+    }
+
+    @PostMapping("/mcp/servers/{id}/probe")
+    public Map<String, Object> probeMcpServer(@PathVariable Long id) {
+        return mcp.probe(id);
+    }
+
+    /** Every tool of every enabled server, with whether the server's allowlist exposes it. */
+    @GetMapping("/mcp/tools")
+    public List<Map<String, Object>> mcpTools() {
+        return mcp.tools();
+    }
+
+    @GetMapping("/mcp/calls")
+    public Map<String, Object> mcpCalls(@RequestParam(required = false) String server,
+                                        @RequestParam(defaultValue = "100") int limit,
+                                        @RequestParam(defaultValue = "0") int page) {
+        return mcp.callRows(server, limit, page);
+    }
+
+    /** A credential on its way in. Never echoed; the audit trail masks the field by name. */
+    public record McpTokenInput(String token) {
     }
 }

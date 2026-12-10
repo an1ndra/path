@@ -1,0 +1,12 @@
+{
+  "slug": "cloudflare-observability",
+  "name": "Cloudflare Observability",
+  "category": "infrastructure",
+  "docs": "https://developers.cloudflare.com/agents/model-context-protocol/",
+  "url": "https://observability.mcp.cloudflare.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Cloudflare API token (Account Analytics Read)",
+  "notes": "Read-only logs, analytics and errors for the account the token belongs to.",
+  "toolAllowlist": ""
+}

@@ -71,6 +71,14 @@ public class ClientKey {
     @Column(length = 1024)
     private String allowedModels;
 
+    /** Comma-separated MCP server slugs or globs (`github`, `cloudflare-*`); blank = all. */
+    @Column(length = 1024)
+    private String allowedMcpServers;
+
+    /** Comma-separated tool names or globs (`github__list_issues`, `github__*`); blank = all. */
+    @Column(length = 2048)
+    private String allowedMcpTools;
+
     /** Comma-separated IPs/CIDRs; blank means any address. */
     @Column(length = 1024)
     private String allowedIps;

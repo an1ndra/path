@@ -374,6 +374,79 @@ def main():
     status, _, _ = jreq("GET", f"/admin/providers/{providers['openai']['id']}/models")
     check("provider model list needs the admin token", status == 401, str(status))
 
+    # ----------------------------------------------------------- mcp gateway
+    mcp_base = MOCK.rsplit("/v1", 1)[0]
+    status, _, mcp_created = jreq("POST", "/admin/mcp/servers", {
+        "slug": "mock-mcp", "name": "Mock MCP", "url": mcp_base + "/mcp",
+        "transport": "streamable_http", "auth_type": "bearer", "token": "mcp-secret"}, admin=True)
+    check("admin can install an MCP server",
+          status == 200 and mcp_created.get("slug") == "mock-mcp",
+          str(status) + str(mcp_created)[:160])
+    check("the MCP token is never echoed", "mcp-secret" not in json.dumps(mcp_created),
+          str(mcp_created)[:160])
+    check("the MCP token is only hinted", mcp_created.get("credential_hint") == "****cret",
+          str(mcp_created.get("credential_hint")))
+
+    status, _, mcp_probe = jreq("POST", f"/admin/mcp/servers/{mcp_created['id']}/probe", admin=True)
+    check("mcp probe initialises and lists tools",
+          status == 200 and mcp_probe.get("ok") is True and mcp_probe.get("tool_count", 0) >= 3,
+          str(mcp_probe)[:200])
+
+    status, _, mcp_init = jreq("POST", "/mcp", {
+        "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}, key=key)
+    check("mcp initialize answers the protocol",
+          status == 200 and mcp_init.get("result", {}).get("protocolVersion"),
+          str(mcp_init)[:160])
+
+    status, _, _ = jreq("POST", "/mcp", {
+        "jsonrpc": "2.0", "method": "notifications/initialized"}, key=key)
+    check("mcp notification is accepted with 202", status == 202, str(status))
+
+    status, _, mcp_list = jreq("POST", "/mcp", {
+        "jsonrpc": "2.0", "id": 2, "method": "tools/list"}, key=key)
+    mcp_names = [t["name"] for t in mcp_list.get("result", {}).get("tools", [])]
+    check("mcp tools are namespaced by server",
+          "mock-mcp__echo" in mcp_names, str(mcp_names))
+
+    status, _, mcp_call = jreq("POST", "/mcp", {
+        "jsonrpc": "2.0", "id": 3, "method": "tools/call",
+        "params": {"name": "mock-mcp__echo", "arguments": {"text": "hi"}}}, key=key)
+    mcp_text = (mcp_call.get("result", {}).get("content") or [{}])[0].get("text", "")
+    check("mcp tool call is routed", mcp_text.startswith("mock-mcp:echo"), str(mcp_call)[:160])
+    check("mcp call carries the stored credential",
+          last_payload().get("mcp_auth") == "Bearer mcp-secret",
+          str(last_payload().get("mcp_auth")))
+
+    # A key allowlist is enforced before any upstream call.
+    status, _, scoped = jreq("POST", "/admin/keys", {
+        "name": "mcp-scoped", "allowed_mcp_tools": "mock-mcp__add"}, admin=True)
+    scoped_key = scoped.get("key")
+    status, _, scoped_list = jreq("POST", "/mcp", {
+        "jsonrpc": "2.0", "id": 2, "method": "tools/list"}, key=scoped_key)
+    scoped_names = [t["name"] for t in scoped_list.get("result", {}).get("tools", [])]
+    check("an mcp tool allowlist hides the rest",
+          scoped_names == ["mock-mcp__add"], str(scoped_names))
+
+    status, _, denied = jreq("POST", "/mcp", {
+        "jsonrpc": "2.0", "id": 4, "method": "tools/call",
+        "params": {"name": "mock-mcp__echo", "arguments": {}}}, key=scoped_key)
+    check("a denied tool is refused without calling upstream",
+          denied.get("error", {}).get("code") == -32602, str(denied)[:160])
+
+    status, _, admin_tools = jreq("GET", "/admin/mcp/tools", admin=True)
+    check("admin sees every mcp tool",
+          isinstance(admin_tools, list) and any(r.get("qualified") == "mock-mcp__echo"
+                                                for r in admin_tools),
+          str(admin_tools)[:200])
+
+    status, _, _ = jreq("DELETE", f"/admin/mcp/servers/{mcp_created['id']}", admin=True)
+    check("an mcp server can be removed", status == 200, str(status))
+    status, _, gone = jreq("POST", "/mcp", {
+        "jsonrpc": "2.0", "id": 5, "method": "tools/list"}, key=key)
+    gone_names = [t["name"] for t in gone.get("result", {}).get("tools", [])]
+    check("a removed server disappears from the aggregate",
+          "mock-mcp__echo" not in gone_names, str(gone_names))
+
     # ------------------------------------------------------------- usage export
     status, _, raw_csv = req("GET", "/admin/usage/export?window=30d&limit=100", admin=True)
     csv_text = raw_csv.decode()

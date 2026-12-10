@@ -1,0 +1,12 @@
+{
+  "slug": "sentry",
+  "name": "Sentry",
+  "category": "observability",
+  "docs": "https://docs.sentry.io/product/sentry-mcp/",
+  "url": "https://mcp.sentry.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Sentry auth token (org:read, project:read, event:read)",
+  "notes": "Issues, traces and releases for the organisations the token can see.",
+  "toolAllowlist": ""
+}

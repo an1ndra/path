@@ -77,6 +77,8 @@ public class AdminService {
                            @JsonAlias("rpmLimit") Integer rpmLimit,
                            @JsonAlias("maxConcurrentRequests") Integer maxConcurrentRequests,
                            @JsonAlias("allowedModels") String allowedModels,
+                           @JsonAlias("allowedMcpServers") String allowedMcpServers,
+                           @JsonAlias("allowedMcpTools") String allowedMcpTools,
                            @JsonAlias("allowedIps") String allowedIps,
                            @JsonAlias("projectId") Long projectId,
                            Boolean enabled) {
@@ -477,6 +479,8 @@ public class AdminService {
         created.key().setMonthlyLimitUsd(in.monthlyLimitUsd());
         created.key().setMaxOutputTokens(in.maxOutputTokens());
         created.key().setAllowedModels(in.allowedModels());
+        created.key().setAllowedMcpServers(in.allowedMcpServers());
+        created.key().setAllowedMcpTools(in.allowedMcpTools());
         created.key().setAllowedIps(in.allowedIps());
         created.key().setEndUserDailyLimitUsd(in.endUserDailyLimitUsd());
         created.key().setProjectId(in.projectId());
@@ -523,6 +527,12 @@ public class AdminService {
         }
         if (in.allowedModels() != null) {
             key.setAllowedModels(in.allowedModels());
+        }
+        if (in.allowedMcpServers() != null) {
+            key.setAllowedMcpServers(in.allowedMcpServers());
+        }
+        if (in.allowedMcpTools() != null) {
+            key.setAllowedMcpTools(in.allowedMcpTools());
         }
         if (in.allowedIps() != null) {
             key.setAllowedIps(in.allowedIps());
@@ -575,6 +585,8 @@ public class AdminService {
         view.put("end_user_daily_limit_usd", k.getEndUserDailyLimitUsd());
         view.put("max_output_tokens", k.getMaxOutputTokens());
         view.put("allowed_models", k.getAllowedModels());
+        view.put("allowed_mcp_servers", k.getAllowedMcpServers());
+        view.put("allowed_mcp_tools", k.getAllowedMcpTools());
         view.put("allowed_ips", k.getAllowedIps());
         view.put("project_id", k.getProjectId());
         view.put("credit_limit_usd", k.getCreditLimitUsd());

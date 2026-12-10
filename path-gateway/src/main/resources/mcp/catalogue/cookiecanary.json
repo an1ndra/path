@@ -1,0 +1,12 @@
+{
+  "slug": "cookiecanary",
+  "name": "CookieCanary",
+  "category": "security",
+  "docs": "https://cookiecanary.com",
+  "url": "https://cookiecanary.com/mcp/free",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Website privacy/consent scanner. Catalogue entry uses only the documented no-account /mcp/free endpoint (risk score/top issues); the full /mcp editor/PR features require email sign-in and are excluded.",
+  "toolAllowlist": ""
+}

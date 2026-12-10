@@ -1,0 +1,12 @@
+{
+  "slug": "cookierisk-quickscan",
+  "name": "CookieRisk Quickscan",
+  "category": "security",
+  "docs": "https://cookierisk.eu/developers/mcp",
+  "url": "https://cookierisk.eu/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Website cookie/tracking-before-consent scanner; official developer docs state add the remote server with no authentication (Streamable HTTP).",
+  "toolAllowlist": ""
+}

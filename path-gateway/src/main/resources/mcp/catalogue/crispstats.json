@@ -1,0 +1,12 @@
+{
+  "slug": "crispstats",
+  "name": "CrispStats",
+  "category": "analytics",
+  "docs": "https://docs.crispstats.com/ai/connect-ai-assistants",
+  "url": "https://crispstats.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CrispStats secret API key (cs_sk_…)",
+  "notes": "Privacy-first web analytics (visitors, funnels, web vitals, errors) with a documented static Bearer secret key for one workspace; a read-only key only reads. Browser sign-in is the alternative.",
+  "toolAllowlist": ""
+}

@@ -119,7 +119,10 @@ class McpCatalogueServiceTest {
                         "clonvo", "cloudswap", "cloudhike", "cloudbrowser-ai",
                         "cloudbrowser-tv", "cobalt", "compare-ai-cost", "compute-screener",
                         "computefirst", "condux", "cloudquell", "cloudfix", "compatlab",
-                        "codexguild");
+                        "codexguild", "context-dev", "cronitor", "cra-switch",
+                        "cookiecanary", "cooper-email", "convertfilefast", "convertlyft",
+                        "contioreach-docs", "contismo", "cron-doctor",
+                        "cookierisk-quickscan", "crispstats", "crawlcheck");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);

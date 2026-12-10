@@ -1,0 +1,12 @@
+{
+  "slug": "cooper-email",
+  "name": "Cooper Email",
+  "category": "email",
+  "docs": "https://cooperemail.com/docs/mcp",
+  "url": "https://cooperemail.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Cooper API key (coop_live_…)",
+  "notes": "Email API for agents (create/send/receive/search inboxes). A manual Authorization: Bearer coop_live_ key still works for scripts/clients with header config; the OAuth account path is the alternative, not required.",
+  "toolAllowlist": ""
+}

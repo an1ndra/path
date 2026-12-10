@@ -1,0 +1,12 @@
+{
+  "slug": "contismo",
+  "name": "Contismo",
+  "category": "data",
+  "docs": "https://contismo.com/docs/reference/mcp",
+  "url": "https://mcp.contismo.com",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Contismo MCP API key (mcp_…)",
+  "notes": "Headless CMS content-model MCP with documented manual MCP API key Bearer authentication for clients not using OAuth. The X-Environment header is optional (falls back to the default/master environment), so no second required header; GraphQL keys are rejected.",
+  "toolAllowlist": ""
+}

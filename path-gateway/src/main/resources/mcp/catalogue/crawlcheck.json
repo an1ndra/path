@@ -1,0 +1,12 @@
+{
+  "slug": "crawlcheck",
+  "name": "CrawlCheck",
+  "category": "security",
+  "docs": "https://crawlcheck.io/.well-known/mcp/server-card.json",
+  "url": "https://crawlcheck.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "AI-crawler/site verification and safety checker. The official server-card documents streamable-http transport at this endpoint with authentication type none (no key for any listed tool).",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "contioreach-docs",
+  "name": "ContioReach Docs",
+  "category": "documentation",
+  "docs": "https://contioreach.com/docs/mcp",
+  "url": "https://mcp.contioreach.com/docs",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Coding-assistant documentation search MCP; official docs state Authentication: None, free, no API key. Public read-only documentation server over Streamable HTTP.",
+  "toolAllowlist": ""
+}

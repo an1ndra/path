@@ -1,0 +1,12 @@
+{
+  "slug": "planetscale",
+  "name": "PlanetScale",
+  "category": "database",
+  "docs": "https://planetscale.com/docs/connect/mcp-service-token",
+  "url": "https://mcp.pscale.dev/mcp/planetscale",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "PlanetScale service token secret (pscale_tkn_…)",
+  "notes": "Paste the token secret only, not the id:secret pair. Service-token docs explicitly support the bearer secret for CI/headless clients instead of OAuth; permissions live on the token.",
+  "toolAllowlist": ""
+}

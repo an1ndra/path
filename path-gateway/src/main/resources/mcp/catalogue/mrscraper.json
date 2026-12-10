@@ -1,0 +1,12 @@
+{
+  "slug": "mrscraper",
+  "name": "MrScraper",
+  "category": "web scraping",
+  "docs": "https://docs.mrscraper.com/docs/getting-started/mcp-server",
+  "url": "https://mcp.mrscraper.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "MrScraper API key",
+  "notes": "Scraping/search API. OAuth 2.1 is primary on the hosted endpoint, but an API-key bearer fallback is explicitly documented for clients that cannot complete OAuth; calls consume account quota.",
+  "toolAllowlist": ""
+}

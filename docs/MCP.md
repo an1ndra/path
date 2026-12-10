@@ -49,7 +49,10 @@ Stripe, Vercel, Neon, Firecrawl, Exa, Tavily, Context7, Supabase, PostHog, Atlas
 (Rovo), Parallel Search, Slack, Airtable, Apify, Terraform (HCP), n8n, Hugging
 Face, GitBook, Pinecone Assistant, Dovetail, Fireflies, Eraser, Mixpanel,
 Statsig, PagerDuty, Datadog, New Relic, FullStory, Postman, Raindrop.io,
-Discord Docs, Intercom, Monday.com, Wrike and Coda — with an Install
+Discord Docs, Intercom, Monday.com, Wrike, Coda, Resend, RentCast, Twilio Docs,
+Squish, Sazabi, WarpSearch, Statable, SocialAPIs, Rumoro, Apollo GraphOS,
+OpenRouter, PlanetScale, Netlify, Geoapify, HasData, MDN, Monte Carlo,
+GTmetrix, MrScraper, Live Web Data, Mage, incident.io and Instatus — with an Install
 button. Installing asks only for the
 token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.

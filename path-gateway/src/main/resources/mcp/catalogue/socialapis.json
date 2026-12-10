@@ -1,0 +1,12 @@
+{
+  "slug": "socialapis",
+  "name": "SocialAPIs",
+  "category": "data",
+  "docs": "https://docs.socialapis.io/ai-agents/mcp",
+  "url": "https://mcp.socialapis.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "SocialAPIs API key",
+  "notes": "Read-only structured Facebook/Instagram data: pages, posts, groups, Ads Library, Marketplace, profiles and reels. Initialize may answer publicly; tools require the key. Free tier available.",
+  "toolAllowlist": ""
+}

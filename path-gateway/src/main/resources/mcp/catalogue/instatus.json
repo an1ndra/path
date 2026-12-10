@@ -1,0 +1,12 @@
+{
+  "slug": "instatus",
+  "name": "Instatus",
+  "category": "observability",
+  "docs": "https://instatus.com/help/mcp",
+  "url": "https://mcp.instatus.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Instatus API key (inst_sk_…)",
+  "notes": "Status-page/uptime monitoring MCP. OAuth browser sign-in is primary; the hosted server also accepts a static bearer API key for assistants that cannot sign in (CI/scripts).",
+  "toolAllowlist": ""
+}

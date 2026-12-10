@@ -1,0 +1,12 @@
+{
+  "slug": "monte-carlo",
+  "name": "Monte Carlo",
+  "category": "data",
+  "docs": "https://docs.getmontecarlo.com/docs/mcp-server",
+  "url": "https://mcp.getmontecarlo.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Monte Carlo MCP server key (KEY_ID:KEY_SECRET)",
+  "notes": "Data observability MCP. Must be an MCP-server-type scoped key (not a standard API key), sent as one bearer composite KEY_ID:KEY_SECRET for service accounts/CI per official docs.",
+  "toolAllowlist": ""
+}

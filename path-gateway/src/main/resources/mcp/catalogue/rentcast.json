@@ -1,0 +1,13 @@
+{
+  "slug": "rentcast",
+  "name": "RentCast API",
+  "category": "data",
+  "docs": "https://developers.rentcast.io/reference/ai-tools",
+  "url": "https://developers.rentcast.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-Api-Key",
+  "tokenLabel": "RentCast API key",
+  "notes": "US property, rental, listings and market data. Docs and tools are public without a key; configuring the key in the X-Api-Key header enables live API requests.",
+  "toolAllowlist": ""
+}

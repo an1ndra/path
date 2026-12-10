@@ -1,0 +1,13 @@
+{
+  "slug": "graphos",
+  "name": "Apollo GraphOS",
+  "category": "development",
+  "docs": "https://www.apollographql.com/docs/graphos/platform/graphos-mcp-server/install",
+  "url": "https://mcp.apollographql.com",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "x-api-key",
+  "tokenLabel": "GraphOS API key (personal or graph API key)",
+  "notes": "Docs tools need no auth; graph tools accept the key in the x-api-key header. Apollo docs explicitly allow the header instead of OAuth for headless/CI clients.",
+  "toolAllowlist": ""
+}

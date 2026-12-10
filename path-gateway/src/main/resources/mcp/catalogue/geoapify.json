@@ -1,0 +1,13 @@
+{
+  "slug": "geoapify",
+  "name": "Geoapify",
+  "category": "data",
+  "docs": "https://apidocs.geoapify.com/docs/mcp",
+  "url": "https://api.geoapify.com/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "x-api-key",
+  "tokenLabel": "Geoapify API key",
+  "notes": "Official geospatial data API; docs recommend the x-api-key header and state no OAuth. Use the header form, not the ?apiKey= query parameter.",
+  "toolAllowlist": ""
+}

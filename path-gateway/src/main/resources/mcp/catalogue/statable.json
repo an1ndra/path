@@ -1,0 +1,12 @@
+{
+  "slug": "statable",
+  "name": "Statable",
+  "category": "analytics",
+  "docs": "https://statable.com/docs/integrations/mcp",
+  "url": "https://mcp.statable.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Statable API key (stbl_…)",
+  "notes": "Cookieless EU web analytics: visitors, sources, goals, funnels and live traffic. API keys are accepted on the same hosted endpoint as bearer tokens, as a documented alternative to OAuth.",
+  "toolAllowlist": ""
+}

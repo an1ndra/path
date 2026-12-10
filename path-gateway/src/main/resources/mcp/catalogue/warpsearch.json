@@ -1,0 +1,12 @@
+{
+  "slug": "warpsearch",
+  "name": "WarpSearch",
+  "category": "search",
+  "docs": "https://warpsearch.io/docs/agents",
+  "url": "https://api.warpsearch.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "WarpSearch API key (ws_…)",
+  "notes": "Serverless hybrid keyword/vector search: collections and indexing. Planning/register tools work anonymously; a bearer API key unlocks the full toolset.",
+  "toolAllowlist": ""
+}

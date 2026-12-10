@@ -1,0 +1,12 @@
+{
+  "slug": "resend",
+  "name": "Resend",
+  "category": "email",
+  "docs": "https://github.com/resend/mcp-send-email",
+  "url": "https://mcp.resend.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Resend API key (re_…)",
+  "notes": "Developer email API: send and schedule email, contacts, broadcasts, domains, webhooks, usage and logs. The hosted endpoint accepts a static API key as bearer for headless/CI use.",
+  "toolAllowlist": ""
+}

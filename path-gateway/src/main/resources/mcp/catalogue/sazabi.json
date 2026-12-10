@@ -1,0 +1,13 @@
+{
+  "slug": "sazabi",
+  "name": "Sazabi",
+  "category": "observability",
+  "docs": "https://docs.sazabi.com/fix/connect-coding-agent",
+  "url": "https://mcp.sazabi.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-Sazabi-Secret-Key",
+  "tokenLabel": "Sazabi secret key",
+  "notes": "Production log search, issue detection and dashboards for coding agents. Secret keys are org/project scoped (Settings > Secret keys) and are the documented alternative to OAuth for headless setups.",
+  "toolAllowlist": ""
+}

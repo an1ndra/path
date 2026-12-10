@@ -1,0 +1,12 @@
+{
+  "slug": "openrouter",
+  "name": "OpenRouter",
+  "category": "ai",
+  "docs": "https://openrouter.ai/mcp",
+  "url": "https://mcp.openrouter.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "OpenRouter API key",
+  "notes": "OAuth PKCE (which mints a dedicated key) is primary, but the official MCP page documents a static bearer API key for clients without OAuth.",
+  "toolAllowlist": ""
+}

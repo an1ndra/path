@@ -82,7 +82,12 @@ class McpCatalogueServiceTest {
                         "terraform", "n8n", "huggingface", "gitbook", "pinecone",
                         "dovetail", "fireflies", "eraser", "mixpanel", "statsig",
                         "pagerduty", "datadog", "new-relic", "fullstory", "postman",
-                        "raindrop", "discord-docs", "intercom", "monday", "wrike", "coda");
+                        "raindrop", "discord-docs", "intercom", "monday", "wrike", "coda",
+                        "resend", "rentcast", "twilio-docs", "squish", "sazabi",
+                        "warpsearch", "statable", "socialapis", "rumoro", "graphos",
+                        "openrouter", "planetscale", "netlify", "geoapify", "hasdata",
+                        "mdn", "monte-carlo", "gtmetrix", "mrscraper", "live-web-data",
+                        "mage", "incident-io", "instatus");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);

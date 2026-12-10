@@ -97,7 +97,12 @@ class McpCatalogueServiceTest {
                         "aldena", "alpnai", "amzdownloader", "anam", "ankra",
                         "answerline", "ai-website-security", "aivane", "agentstack",
                         "aient-security-advisories", "ai-compute-radar", "ai-deprecations",
-                        "aipaygen", "airgallery", "ai-rate-card");
+                        "aipaygen", "airgallery", "ai-rate-card", "anylocale",
+                        "apibanana", "apexly", "apipick", "api-stable", "api-status-check",
+                        "apiverve", "apiwatch", "apizone", "apkcube", "apyhub",
+                        "aperiodic", "arkham", "artifactdeploy", "assemblyai",
+                        "aw3-host", "audioscrape", "audexum", "assembli",
+                        "astro-agents", "autopay-synairo");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);

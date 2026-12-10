@@ -1,0 +1,12 @@
+{
+  "slug": "api-status-check",
+  "name": "API Status Check",
+  "category": "observability",
+  "docs": "https://apistatuscheck.com/mcp",
+  "url": "https://apistatuscheck.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Probes 280+ API/cloud services at call time: lists down/degraded services and uptime history. Public and unauthenticated, read-only.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "assemblyai",
+  "name": "AssemblyAI",
+  "category": "ai",
+  "docs": "https://www.assemblyai.com/docs/mcp-server",
+  "url": "https://mcp.assemblyai.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AssemblyAI API key (ASSEMBLYAI_API_KEY)",
+  "notes": "Speech-to-text/TTS AI API. Send the AssemblyAI API key as bearer per official docs; an OAuth consent flow is also offered but not required.",
+  "toolAllowlist": ""
+}

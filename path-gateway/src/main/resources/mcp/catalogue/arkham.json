@@ -1,0 +1,12 @@
+{
+  "slug": "arkham",
+  "name": "Arkham",
+  "category": "data",
+  "docs": "https://arkm.com/api/docs/add-ons/mcp",
+  "url": "https://mcp.arkm.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Arkham API key (ARKHAM_API_KEY)",
+  "notes": "Blockchain-intelligence data API (entities/labels/balances/transfers/tokens/Polymarket via the Arkham Intel API). Bearer API-key alternative to OAuth sign-in is documented.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "api-stable",
+  "name": "API Stable",
+  "category": "ai",
+  "docs": "https://docs.apistable.ai/mcp-guide",
+  "url": "https://apistable.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "API Stable API key (APISTABLE_API_KEY)",
+  "notes": "Image, video, music and language model APIs through the vendor's own keys. Single bearer token required; OAuth explicitly not supported.",
+  "toolAllowlist": ""
+}

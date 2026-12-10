@@ -1,0 +1,12 @@
+{
+  "slug": "apipick",
+  "name": "apipick",
+  "category": "search",
+  "docs": "https://www.apipick.com/mcp",
+  "url": "https://www.apipick.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "apipick API key",
+  "notes": "Web/news search, cited answers, URL extraction, and SEC/patent/clinical-trial search. Header bearer form preferred over the query-parameter form.",
+  "toolAllowlist": ""
+}

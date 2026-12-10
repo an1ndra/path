@@ -1,0 +1,12 @@
+{
+  "slug": "audexum",
+  "name": "Audexum",
+  "category": "ai",
+  "docs": "https://audexum.com/integrations/mcp",
+  "url": "https://audexum.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Audexum API key (sk_live_…)",
+  "notes": "TTS/transcription/YouTube-transcript AI API. Any header-capable client can send the developer-page API key as Authorization: Bearer with no browser step; browser Approve/OAuth is the alternative.",
+  "toolAllowlist": ""
+}

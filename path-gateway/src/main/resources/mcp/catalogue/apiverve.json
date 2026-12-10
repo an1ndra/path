@@ -1,0 +1,13 @@
+{
+  "slug": "apiverve",
+  "name": "APIVerve",
+  "category": "data",
+  "docs": "https://apiverve.com/mcp",
+  "url": "https://api.apiverve.com/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "x-api-key",
+  "tokenLabel": "APIVerve API key",
+  "notes": "~370 vendor utility APIs (email/phone validation, IP/DNS/WHOIS/SSL, screenshots, PDFs, SEC/stock data) under one key in the x-api-key header.",
+  "toolAllowlist": ""
+}

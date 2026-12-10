@@ -1,0 +1,12 @@
+{
+  "slug": "artifactdeploy",
+  "name": "ArtifactDeploy",
+  "category": "infrastructure",
+  "docs": "https://artifactdeploy.com/docs",
+  "url": "https://mcp.artifactdeploy.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "ArtifactDeploy API key (sk-ad…)",
+  "notes": "Deploy built artifacts to live preview links with custom domains, forms and visit stats. Bearer API key alternative to OAuth is documented.",
+  "toolAllowlist": ""
+}

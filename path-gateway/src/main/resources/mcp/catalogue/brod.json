@@ -1,0 +1,12 @@
+{
+  "slug": "brod",
+  "name": "Brod",
+  "category": "infrastructure",
+  "docs": "https://brod.sh/llms.txt",
+  "url": "https://brod.sh/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Brod token (brod_…)",
+  "notes": "App-hosting/runtime MCP on the vendor domain with a documented Bearer token alternative to OAuth 2.1 browser sign-in. Tokens are created on the workspace connections page (shown once) and work for the REST API too.",
+  "toolAllowlist": ""
+}

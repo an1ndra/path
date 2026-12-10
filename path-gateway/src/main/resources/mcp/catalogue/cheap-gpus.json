@@ -1,0 +1,12 @@
+{
+  "slug": "cheap-gpus",
+  "name": "Cheap GPUs",
+  "category": "data",
+  "docs": "https://cheap-gpus.com/mcp",
+  "url": "https://cheap-gpus.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "GPU/LLM-inference price data API on the vendor domain, explicitly no authentication: read-only GPU rental/inference pricing, history and forecasts.",
+  "toolAllowlist": ""
+}

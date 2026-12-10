@@ -1,0 +1,12 @@
+{
+  "slug": "browser-use",
+  "name": "Browser Use",
+  "category": "web scraping",
+  "docs": "https://docs.browser-use.com/cloud/guides/mcp-server",
+  "url": "https://api.browser-use.com/v3/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Browser Use API key",
+  "notes": "Cloud browser tasks on the vendor domain with documented Authorization: Bearer API key. A legacy x-browser-use-api-key header is also supported per docs; standard Bearer recommended.",
+  "toolAllowlist": ""
+}

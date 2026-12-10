@@ -1,0 +1,12 @@
+{
+  "slug": "certlocker",
+  "name": "CertLocker",
+  "category": "security",
+  "docs": "https://certlocker.io/features/mcp/",
+  "url": "https://trust.certlocker.io/rest/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CertLocker MCP token",
+  "notes": "TLS certificate/secrets/infra-access platform; official MCP feature page documents a Bearer MCP token. Scoped agent tokens have a maximum TTL of 90 days, so rotation is required.",
+  "toolAllowlist": ""
+}

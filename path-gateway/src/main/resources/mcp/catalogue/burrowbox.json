@@ -1,0 +1,12 @@
+{
+  "slug": "burrowbox",
+  "name": "Burrowbox",
+  "category": "infrastructure",
+  "docs": "https://burrowbox.dev/docs/mcp",
+  "url": "https://burrowbox.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Burrowbox API key",
+  "notes": "Persistent Linux machine/cloud computer platform MCP. OAuth is offered for some clients, but a Bearer API key is documented for claude mcp add --header and other clients.",
+  "toolAllowlist": ""
+}

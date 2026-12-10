@@ -1,0 +1,12 @@
+{
+  "slug": "bugotter",
+  "name": "BugOtter",
+  "category": "observability",
+  "docs": "https://bugotter.com/mcp",
+  "url": "https://bugotter.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "BugOtter token (BUGOTTER_TOKEN)",
+  "notes": "Error/uptime monitoring MCP. Create the token in Settings → Agent access (shown once, optionally app-scoped/read-only); Bearer token mode is documented for CI/clients without OAuth sign-in, OAuth is primary for interactive clients.",
+  "toolAllowlist": ""
+}

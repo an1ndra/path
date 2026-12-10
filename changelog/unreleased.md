@@ -5,7 +5,7 @@ Notes for the next release. Nothing is published from this file; copy it to
 
 ## Added
 
-- One hundred thirty-seven MCP catalogue templates: Atlassian (Rovo), the unified Cloudflare
+- One hundred sixty MCP catalogue templates: Atlassian (Rovo), the unified Cloudflare
   API (Code Mode) server, Parallel Search, Slack, Airtable, Apify, Terraform
   (HCP), n8n, Hugging Face, GitBook, Pinecone Assistant, Dovetail, Fireflies,
   Eraser, Mixpanel, Statsig, PagerDuty, Datadog, New Relic, FullStory and
@@ -28,7 +28,11 @@ Notes for the next release. Nothing is published from this file; copy it to
   Verification, BoxCompute, Boring API, Bot403, Bowmark, brapi, Blinkbox,
   Baizhi Agent Toolkit, Baizhi Cloud Browser, Bastrio, Beamfar Website
   Monitoring, BeatAPI, BenchLeader, Betterloop, Betterlytics, Bewary,
-  bharatlas and Bastion Helix Agent Lens.
+  bharatlas, Bastion Helix Agent Lens, Buddy, Browser Use, Browser.lol,
+  Burrowbox, Brod, BRONTIR Research, breachedvia, Briefpanel, BugOtter,
+  BuddyGeo, CadParam, Bugsly, Capgo, Calotype, CaptureKit, CardScope Link
+  Preview, Cekura, CertLocker, Cheap GPUs, CheckLeaked, checkmymcp, CheckRSS
+  and Carbon Forge.
   Each accepts a static credential Path can hold (service-account key,
   API token or PAT, or a single raw header); OAuth-only servers from the same
   directory (Asana, Canva, Figma, HubSpot, Mercury, Railway) are deliberately

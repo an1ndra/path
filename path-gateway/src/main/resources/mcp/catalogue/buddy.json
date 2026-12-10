@@ -1,0 +1,12 @@
+{
+  "slug": "buddy",
+  "name": "Buddy",
+  "category": "infrastructure",
+  "docs": "https://buddy.works/docs/ai-agents/mcp",
+  "url": "https://mcp.buddy.works/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Buddy personal access token",
+  "notes": "CI/CD platform remote MCP. Interactive OAuth and bdy CLI modes are also documented, but the headless Bearer personal-access-token mode for CI/custom agents qualifies for Path. US endpoint shown; EU/Asia regional endpoints also documented.",
+  "toolAllowlist": ""
+}

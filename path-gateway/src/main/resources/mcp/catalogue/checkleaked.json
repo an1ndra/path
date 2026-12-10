@@ -1,0 +1,12 @@
+{
+  "slug": "checkleaked",
+  "name": "CheckLeaked",
+  "category": "security",
+  "docs": "https://checkleaked.cc/developers#dev-mcp",
+  "url": "https://mcp.checkleaked.cc/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CheckLeaked API key",
+  "notes": "Security/breach-data API. The REST API uses an api-key header, but the official MCP developer docs explicitly specify Authorization: Bearer for the MCP endpoint.",
+  "toolAllowlist": ""
+}

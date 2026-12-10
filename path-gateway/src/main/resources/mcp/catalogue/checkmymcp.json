@@ -1,0 +1,12 @@
+{
+  "slug": "checkmymcp",
+  "name": "checkmymcp",
+  "category": "security",
+  "docs": "https://checkmymcp.com/claude/",
+  "url": "https://checkmymcp.com/mcp/",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "MCP security scanner (tool-poisoning detection) on the vendor domain; docs state no sign-in and no key. Read-only scan/get-checks/pricing tools.",
+  "toolAllowlist": ""
+}

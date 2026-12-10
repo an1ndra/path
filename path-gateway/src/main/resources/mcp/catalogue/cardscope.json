@@ -1,0 +1,12 @@
+{
+  "slug": "cardscope",
+  "name": "CardScope Link Preview",
+  "category": "development",
+  "docs": "https://cardscope.dev/docs/mcp",
+  "url": "https://cardscope.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CardScope API key (cs_live_…)",
+  "notes": "Developer tool checking Open Graph/Twitter-card rendering. Key is optional at the vendor (20 anonymous calls/day/IP, 300/month with free key; invalid keys rejected) — Path needs a credential to enable a server, so paste the free key to turn this on.",
+  "toolAllowlist": ""
+}

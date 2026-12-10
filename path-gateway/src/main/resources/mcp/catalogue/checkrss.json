@@ -1,0 +1,12 @@
+{
+  "slug": "checkrss",
+  "name": "CheckRSS",
+  "category": "data",
+  "docs": "https://checkrss.com/mcp",
+  "url": "https://checkrss.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "RSS/Atom validation and feed-discovery data API on the vendor domain, free with no account: read-only feed checking/discovery/latest items (~30 req/min fair-use limit).",
+  "toolAllowlist": ""
+}

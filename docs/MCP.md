@@ -67,7 +67,11 @@ BitBusca, Bitquery, Bitview, Blooio, Bootify, Bot-Hosting.net, BounceLayer
 Email Verification, BoxCompute, Boring API, Bot403, Bowmark, brapi, Blinkbox,
 Baizhi Agent Toolkit, Baizhi Cloud Browser, Bastrio, Beamfar Website
 Monitoring, BeatAPI, BenchLeader, Betterloop, Betterlytics, Bewary,
-bharatlas and Bastion Helix Agent Lens — with an Install
+bharatlas, Bastion Helix Agent Lens, Buddy, Browser Use, Browser.lol,
+Burrowbox, Brod, BRONTIR Research, breachedvia, Briefpanel, BugOtter,
+BuddyGeo, CadParam, Bugsly, Capgo, Calotype, CaptureKit, CardScope Link
+Preview, Cekura, CertLocker, Cheap GPUs, CheckLeaked, checkmymcp, CheckRSS
+and Carbon Forge — with an Install
 button. Installing asks only for the
 token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.

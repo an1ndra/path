@@ -1,0 +1,13 @@
+{
+  "slug": "browser-lol",
+  "name": "Browser.lol",
+  "category": "web scraping",
+  "docs": "https://browser.lol/en/docs/mcp",
+  "url": "https://api.browser.lol/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "x-api-key",
+  "tokenLabel": "Browser.lol API key",
+  "notes": "Cloud browser MCP: automation/API clients use an API key in the Authorization or x-api-key header instead of OAuth sign-in (keys in URL not accepted). Path sends the raw key in x-api-key.",
+  "toolAllowlist": ""
+}

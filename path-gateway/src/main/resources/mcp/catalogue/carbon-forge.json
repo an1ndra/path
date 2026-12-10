@@ -1,0 +1,12 @@
+{
+  "slug": "carbon-forge",
+  "name": "Carbon Forge",
+  "category": "source control",
+  "docs": "https://carbonforge.dev/docs/p/guides/mcp-tokens",
+  "url": "https://carbonforge.dev/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Carbon Forge MCP/API token",
+  "notes": "Version-control/source-record platform on the vendor domain. Official MCP-token docs describe Authorization: Bearer token auth (anonymous read-only public access is also documented); token lifetime is not stated in the accessible docs.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "briefpanel",
+  "name": "Briefpanel",
+  "category": "observability",
+  "docs": "https://briefpanel.com/mcp",
+  "url": "https://actions.briefpanel.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Briefpanel API key",
+  "notes": "Web-page monitoring MCP on the vendor subdomain with documented Bearer API key and prepaid credits (pay-as-you-go page checks with free starting credits).",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "calotype",
+  "name": "Calotype",
+  "category": "web scraping",
+  "docs": "https://calotype.dev/",
+  "url": "https://calotype.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Calotype API key (cal_…)",
+  "notes": "Vendor-hosted screenshot MCP/REST API with documented Bearer key (100 free/month; an agent can self-mint a key via POST /v1/keys). Unauthenticated initialize answers within the free allowance.",
+  "toolAllowlist": ""
+}

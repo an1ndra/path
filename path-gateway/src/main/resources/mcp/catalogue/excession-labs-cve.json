@@ -1,0 +1,12 @@
+{
+  "slug": "excession-labs-cve",
+  "name": "Excession Labs CVE intelligence",
+  "category": "security",
+  "docs": "https://excessionlabs.ai/cve-intelligence/",
+  "url": "https://excessionlabs.ai/mcp/cve",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "CVE search with KEV/EPSS on the documented public read-only /mcp/cve sub-endpoint, no auth documented. The main /mcp endpoint has an agent-key action and is not catalogued here.",
+  "toolAllowlist": ""
+}

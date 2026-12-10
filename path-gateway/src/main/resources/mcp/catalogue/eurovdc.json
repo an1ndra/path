@@ -1,0 +1,12 @@
+{
+  "slug": "eurovdc",
+  "name": "EuroVDC",
+  "category": "data",
+  "docs": "https://www.eurovdc.eu/agents.md",
+  "url": "https://www.eurovdc.eu/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Hosting/domain catalog, WHOIS and server recommendations with a public tier requiring no key. An optional partner Bearer evdc_ key raises rate limits; a ?lang=en variant is also documented but the bare endpoint probes live.",
+  "toolAllowlist": ""
+}

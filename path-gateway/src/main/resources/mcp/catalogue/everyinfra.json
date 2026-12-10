@@ -1,0 +1,12 @@
+{
+  "slug": "everyinfra",
+  "name": "EveryInfra",
+  "category": "data",
+  "docs": "https://everyinfra.com/agents.md",
+  "url": "https://api.everyinfra.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "EveryInfra API key",
+  "notes": "Structured public data, search and CAPTCHA APIs with a documented Bearer API key on a prepaid balance. /mcp/all is also documented with the same key; this template uses the /mcp data surface.",
+  "toolAllowlist": ""
+}

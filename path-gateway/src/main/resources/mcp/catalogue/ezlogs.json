@@ -1,0 +1,12 @@
+{
+  "slug": "ezlogs",
+  "name": "EZLogs",
+  "category": "observability",
+  "docs": "https://ezlogs.io/mcp/",
+  "url": "https://app.ezlogs.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "EZLogs API key (reads)",
+  "notes": "Read-only app activity-log observability. OAuth sign-in is primary for interactive clients; an API-key Bearer (reads) is documented for scheduled/CI unattended clients.",
+  "toolAllowlist": ""
+}

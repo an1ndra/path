@@ -85,8 +85,11 @@ Do0p, Distributed Risk, Detent, DialogBrain, Didit, Dev Facts Check,
 Docspout, DeepScout, DomainCanary, Dot — AI Data Analyst, DrawSQL,
 DroidDesk MCP, Dynamic Document API, Easy Email Verification, Earnstile,
 Dotmira, DOKIVO Document Tools, Elma, EggAPI, ET Ducky, Etherscan, EQVPS,
-Ephemeral, Enoki, EmpirioLabs, Enrichr Web Capture, Emailit, EInvoiceEngine
-and Eikino — with an Install
+Ephemeral, Enoki, EmpirioLabs, Enrichr Web Capture, Emailit, EInvoiceEngine, Eikino, EventSend,
+everydata.io, EveryInfra, Excession Labs CVE intelligence, EZLogs, EzStat,
+Faable — Deploy & Auth, fal (documentation MCP), FastAF, Fastero, FastGPU,
+ExtensionDash, Evidence (evidence.so), EuroVDC, FASHN and Everything Fonts
+— with an Install
 button. Installing asks only for the
 token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.

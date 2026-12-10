@@ -1,0 +1,12 @@
+{
+  "slug": "fastaf",
+  "name": "FastAF",
+  "category": "web scraping",
+  "docs": "https://fastaf.co/docs",
+  "url": "https://api.fastaf.co/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "FastAF API key",
+  "notes": "Web search/scraping/maps/shopping data APIs with a documented Bearer API key on prepaid credits. A separate x402 per-call wallet surface is documented and excluded.",
+  "toolAllowlist": ""
+}

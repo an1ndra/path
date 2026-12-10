@@ -1,0 +1,12 @@
+{
+  "slug": "fashn",
+  "name": "FASHN",
+  "category": "ai",
+  "docs": "https://docs.fashn.ai/getting-started/mcp-server",
+  "url": "https://api.fashn.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "FASHN API key",
+  "notes": "Developer AI fashion image/video generation API with prepaid org credits and a documented Bearer API key alternative to OAuth (OAuth sign-in excluded in favour of the documented API-key Bearer).",
+  "toolAllowlist": ""
+}

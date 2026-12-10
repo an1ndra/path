@@ -1,0 +1,12 @@
+{
+  "slug": "fastero",
+  "name": "Fastero",
+  "category": "data",
+  "docs": "https://fastero.com/docs/connect-claude-mcp",
+  "url": "https://api.fastero.com/api/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Fastero AI Agent Access key (fst_pat_…)",
+  "notes": "Database SQL/dashboards/notebooks platform with a documented Bearer personal access key on a fixed endpoint. Keys are per-workspace and expire in 30/60/90 days max (not hours); OAuth and per-org URL variants are excluded.",
+  "toolAllowlist": ""
+}

@@ -132,7 +132,11 @@ class McpCatalogueServiceTest {
                         "dynamic-document-api", "easy-email-verification", "earnstile",
                         "dotmira", "dokivo", "elma", "eggapi", "et-ducky",
                         "etherscan", "eqvps", "ephemeral", "enoki", "empiriolabs",
-                        "enrichr", "emailit", "einvoiceengine", "eikino");
+                        "enrichr", "emailit", "einvoiceengine", "eikino", "eventsend",
+                        "everydata", "everyinfra", "excession-labs-cve", "ezlogs",
+                        "ezstat", "faable", "fal-docs", "fastaf", "fastero", "fastgpu",
+                        "extensiondash", "evidence-so", "eurovdc", "fashn",
+                        "everything-fonts");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);

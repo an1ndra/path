@@ -1,0 +1,12 @@
+{
+  "slug": "cleantranscript",
+  "name": "CleanTranscript",
+  "category": "media",
+  "docs": "https://cleantranscript.com/mcp",
+  "url": "https://cleantranscript.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "YouTube transcripts with timestamps and in-transcript search. Free tier is rate-limited per network.",
+  "toolAllowlist": ""
+}

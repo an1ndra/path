@@ -1,0 +1,12 @@
+{
+  "slug": "firecrawl",
+  "name": "Firecrawl",
+  "category": "web scraping",
+  "docs": "https://docs.firecrawl.dev/mcp-server",
+  "url": "https://mcp.firecrawl.dev/v2/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Firecrawl API key (fc-…)",
+  "notes": "Without a key the hosted endpoint exposes search, scrape and parse at a free rate limit; a key unlocks the full surface.",
+  "toolAllowlist": ""
+}

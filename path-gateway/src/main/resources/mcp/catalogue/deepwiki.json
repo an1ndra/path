@@ -1,0 +1,12 @@
+{
+  "slug": "deepwiki",
+  "name": "DeepWiki",
+  "category": "documentation",
+  "docs": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+  "url": "https://mcp.deepwiki.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Free, no authentication. Reads documentation for public GitHub repositories indexed by DeepWiki only.",
+  "toolAllowlist": ""
+}

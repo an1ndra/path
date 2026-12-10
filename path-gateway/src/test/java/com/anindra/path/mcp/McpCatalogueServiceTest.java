@@ -1,30 +1,83 @@
 package com.anindra.path.mcp;
 
+import com.anindra.path.api.ApiException;
 import com.anindra.path.domain.McpAuthType;
+import com.anindra.path.domain.McpCatalogue;
 import com.anindra.path.domain.McpTransport;
+import com.anindra.path.repo.McpCatalogueRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 /**
- * The catalogue is data, so the test guards the shape the admin API relies on: every entry
- * is installable (absolute URL, valid slug, an auth mode it can actually satisfy) and the
- * keys the console reads are present.
+ * The catalogue is database-backed: the JSON files shipped in the jar are the seed, and
+ * once a row exists the database wins. These tests pin that behaviour, plus the admin CRUD
+ * the console relies on.
  */
 class McpCatalogueServiceTest {
 
-    private final McpCatalogueService catalogue = new McpCatalogueService(new ObjectMapper());
+    private final ObjectMapper mapper = new ObjectMapper();
+    private McpCatalogueRepository repo;
+    private McpCatalogueService catalogue;
+    private final Map<String, McpCatalogue> rows = new HashMap<>();
+
+    @BeforeEach
+    void setUp() {
+        repo = mock(McpCatalogueRepository.class);
+        when(repo.existsBySlug(any())).thenAnswer(invocation -> {
+            String slug = invocation.getArgument(0);
+            synchronized (rows) {
+                return rows.containsKey(slug);
+            }
+        });
+        when(repo.save(any())).thenAnswer(invocation -> {
+            McpCatalogue row = invocation.getArgument(0);
+            synchronized (rows) {
+                rows.put(row.getSlug(), row);
+            }
+            return row;
+        });
+        when(repo.findAllByOrderByNameAsc()).thenAnswer(invocation -> {
+            synchronized (rows) {
+                return rows.values().stream()
+                        .sorted((a, b) -> a.getName().compareToIgnoreCase(b.getName()))
+                        .toList();
+            }
+        });
+        when(repo.findBySlug(any())).thenAnswer(invocation -> {
+            String slug = invocation.getArgument(0);
+            synchronized (rows) {
+                return Optional.ofNullable(rows.get(slug));
+            }
+        });
+        org.mockito.Mockito.doAnswer(invocation -> {
+            McpCatalogue row = invocation.getArgument(0);
+            synchronized (rows) {
+                rows.remove(row.getSlug());
+            }
+            return null;
+        }).when(repo).delete(any());
+        catalogue = new McpCatalogueService(repo, mapper);
+    }
 
     @Test
-    void shipsTheCommonVendors() {
+    void seedsTheShippedCatalogueIntoTheDatabase() {
         List<McpCatalogueEntry> entries = catalogue.entries();
 
-        assertThat(entries).isNotEmpty();
         assertThat(entries).extracting(McpCatalogueEntry::slug)
-                .contains("github", "gitlab", "sentry", "linear");
+                .contains("github", "gitlab", "sentry", "linear", "firecrawl", "exa",
+                        "tavily", "context7", "supabase", "posthog");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);
@@ -32,6 +85,9 @@ class McpCatalogueServiceTest {
             assertThat(entry.name()).isNotBlank();
             assertThat(McpSlugs.isValid(entry.slug())).isTrue();
         });
+        synchronized (rows) {
+            assertThat(rows).containsKey("github");
+        }
     }
 
     @Test
@@ -47,5 +103,66 @@ class McpCatalogueServiceTest {
     void findsBySlugAndMissesUnknownOnes() {
         assertThat(catalogue.find("github")).isPresent();
         assertThat(catalogue.find("nope")).isEmpty();
+    }
+
+    @Test
+    void seedingNeverOverwritesAnEditedRow() {
+        McpCatalogue edited = new McpCatalogue("github", "GitHub (self-hosted)", "https://ghe.example.com/mcp");
+        synchronized (rows) {
+            rows.put("github", edited);
+        }
+        // A fresh service still holds the jar seeds as data, but the DB row must win.
+        McpCatalogueService fresh = new McpCatalogueService(repo, mapper);
+
+        assertThat(fresh.find("github")).hasValueSatisfying(entry -> {
+            assertThat(entry.name()).isEqualTo("GitHub (self-hosted)");
+            assertThat(entry.url()).isEqualTo("https://ghe.example.com/mcp");
+        });
+    }
+
+    @Test
+    void adminCanAddEditAndRemoveEntries() {
+        McpCatalogueService.Input input = new McpCatalogueService.Input(
+                "acme", "Acme", "tools", null, "https://mcp.acme.example/mcp",
+                McpTransport.STREAMABLE_HTTP, McpAuthType.HEADER, "X-Acme-Key",
+                "Acme key", null, "list_*");
+
+        McpCatalogueEntry created = catalogue.create(input);
+        assertThat(created.slug()).isEqualTo("acme");
+        assertThat(created.header()).isEqualTo("X-Acme-Key");
+        assertThat(catalogue.find("acme")).isPresent();
+
+        McpCatalogueService.Input renamed = new McpCatalogueService.Input(
+                "acme", "Acme Renamed", "tools", null, "https://mcp.acme.example/v2",
+                McpTransport.STREAMABLE_HTTP, McpAuthType.HEADER, "X-Acme-Key",
+                "Acme key", null, null);
+        assertThat(catalogue.update("acme", renamed).name()).isEqualTo("Acme Renamed");
+
+        catalogue.delete("acme");
+        assertThat(catalogue.find("acme")).isEmpty();
+    }
+
+    @Test
+    void aDuplicateSlugIsAConflict() {
+        McpCatalogueService.Input input = new McpCatalogueService.Input(
+                "github", "GitHub 2", null, null, "https://example.com/mcp",
+                McpTransport.STREAMABLE_HTTP, McpAuthType.BEARER, null, null, null, null);
+
+        assertThatThrownBy(() -> catalogue.create(input))
+                .isInstanceOfSatisfying(ApiException.class,
+                        e -> assertThat(e.status()).isEqualTo(409));
+    }
+
+    @Test
+    void plaintextHttpToARemoteHostIsRejected() {
+        McpCatalogueService.Input input = new McpCatalogueService.Input(
+                "plain", "Plain", null, null, "http://example.com/mcp",
+                McpTransport.STREAMABLE_HTTP, McpAuthType.BEARER, null, null, null, null);
+
+        assertThatThrownBy(() -> catalogue.create(input))
+                .isInstanceOfSatisfying(ApiException.class, e -> {
+                    assertThat(e.status()).isEqualTo(400);
+                    assertThat(e.param()).isEqualTo("url");
+                });
     }
 }

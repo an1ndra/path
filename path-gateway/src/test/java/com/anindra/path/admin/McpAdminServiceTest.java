@@ -45,9 +45,17 @@ class McpAdminServiceTest {
         props.setMasterKey(Base64.getEncoder().encodeToString(new byte[32]));
         cipher = new SecretCipher(props);
         McpUpstreamClient upstream = new McpUpstreamClient(mapper, cipher, new McpSessionStore());
+        com.anindra.path.repo.McpCatalogueRepository catalogueRepo =
+                mock(com.anindra.path.repo.McpCatalogueRepository.class);
+        when(catalogueRepo.existsBySlug(any())).thenReturn(true);
+        com.anindra.path.domain.McpCatalogue githubRow = new com.anindra.path.domain.McpCatalogue(
+                "github", "GitHub", "https://api.githubcopilot.com/mcp");
+        when(catalogueRepo.findAllByOrderByNameAsc())
+                .thenReturn(java.util.List.of(githubRow));
+        when(catalogueRepo.findBySlug("github")).thenReturn(Optional.of(githubRow));
         admin = new McpAdminService(servers, mock(McpCallRepository.class),
-                new McpCatalogueService(mapper), upstream, mock(McpGatewayService.class),
-                cipher, mapper);
+                new McpCatalogueService(catalogueRepo, mapper), upstream,
+                mock(McpGatewayService.class), cipher, mapper);
     }
 
     private static McpAdminService.ServerInput install(String catalogueSlug, String token) {
@@ -75,6 +83,18 @@ class McpAdminServiceTest {
                     assertThat(e.status()).isEqualTo(400);
                     assertThat(e.param()).isEqualTo("token");
                 });
+    }
+
+    @Test
+    void aDisabledServerMayBeInstalledAheadOfItsToken() {
+        McpAdminService.ServerInput input = new McpAdminService.ServerInput("github", null, null,
+                null, null, null, null, null, null, null, null, null, null, false);
+
+        Map<String, Object> view = admin.create(input);
+
+        assertThat(view.get("slug")).isEqualTo("github");
+        assertThat(view.get("enabled")).isEqualTo(false);
+        assertThat(view.get("credential_configured")).isEqualTo(false);
     }
 
     @Test

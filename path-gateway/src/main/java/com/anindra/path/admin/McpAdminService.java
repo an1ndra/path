@@ -60,7 +60,9 @@ public class McpAdminService {
 
     // ------------------------------------------------------------- catalogue
 
-    /** The shipped catalogue with an {@code installed} flag, for the console's install grid. */
+    // ------------------------------------------------------------- catalogue
+
+    /** The catalogue with an {@code installed} flag, for the console's install grid. */
     public List<Map<String, Object>> catalogue() {
         List<String> installed = servers.findAllByOrderBySlugAsc().stream()
                 .map(McpServer::getSlug).toList();
@@ -82,6 +84,36 @@ public class McpAdminService {
             out.add(row);
         }
         return out;
+    }
+
+    /** Adds a template to the database catalogue; the console's grid picks it up at once. */
+    public Map<String, Object> createCatalogue(McpCatalogueService.Input in) {
+        return catalogueView(catalogue.create(in));
+    }
+
+    public Map<String, Object> updateCatalogue(String slug, McpCatalogueService.Input in) {
+        return catalogueView(catalogue.update(slug, in));
+    }
+
+    public void deleteCatalogue(String slug) {
+        catalogue.delete(slug);
+    }
+
+    private Map<String, Object> catalogueView(McpCatalogueEntry entry) {
+        Map<String, Object> row = new LinkedHashMap<>();
+        row.put("slug", entry.slug());
+        row.put("name", entry.name());
+        row.put("category", entry.category());
+        row.put("docs", entry.docs());
+        row.put("url", entry.url());
+        row.put("transport", entry.transport().name().toLowerCase());
+        row.put("auth_type", entry.auth().name().toLowerCase());
+        row.put("auth_header", entry.header());
+        row.put("token_label", entry.tokenLabel());
+        row.put("notes", entry.notes());
+        row.put("tool_allowlist", entry.toolAllowlist());
+        row.put("installed", servers.findBySlug(entry.slug()).isPresent());
+        return row;
     }
 
     // --------------------------------------------------------------- servers
@@ -133,10 +165,14 @@ public class McpAdminService {
         server.setEnabled(in.enabled() == null || in.enabled());
         if (in.token() != null && !in.token().isBlank()) {
             server.setCredentialCipher(cipher.encrypt(in.token().trim()));
-        } else if (server.getAuthType() != McpAuthType.NONE) {
+        } else if (server.getAuthType() != McpAuthType.NONE && server.isEnabled()) {
+            // A disabled server may be installed ahead of its token — the catalogue can be
+            // connected in one pass and credentials filled in later — but an enabled one
+            // without a credential would only fail every call.
             throw ApiException.badRequest(
                     "A token is required for authType " + server.getAuthType().name().toLowerCase()
-                            + ".", "token");
+                            + " on an enabled server (or install it disabled and rotate later).",
+                    "token");
         }
         servers.save(server);
         gateway.invalidate(server.getId());

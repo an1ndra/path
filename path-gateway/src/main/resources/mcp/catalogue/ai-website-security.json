@@ -1,0 +1,13 @@
+{
+  "slug": "ai-website-security",
+  "name": "AI Website Security",
+  "category": "security",
+  "docs": "https://aiwebsitesecurity.com/en/assistants",
+  "url": "https://scan.aiwebsitesecurity.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "x-access-key",
+  "tokenLabel": "Access key (pass_…)",
+  "notes": "Website security scanner (TLS, headers, mixed content, DNS). Vendor example sends the key in a single x-access-key header; a paid pass key is checked per call.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "amzdownloader",
+  "name": "AMZ Downloader",
+  "category": "web scraping",
+  "docs": "https://amzdownloader.com/docs/mcp-guide",
+  "url": "https://amzdownloader.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AMZ Downloader API key",
+  "notes": "Amazon scraping/extraction API. Docs configure Authorization: Bearer with the account API key; no OAuth required.",
+  "toolAllowlist": ""
+}

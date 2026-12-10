@@ -1,0 +1,12 @@
+{
+  "slug": "aisense",
+  "name": "AI SENSE",
+  "category": "tools",
+  "docs": "https://aisense.no/free-public-mcp-server",
+  "url": "https://aisenseapi.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Free public tools (hashing, encoding, webhook, queue and utilities) with no API key, OAuth or account. Some workflow tools use per-resource tokens passed as tool arguments after creation.",
+  "toolAllowlist": ""
+}

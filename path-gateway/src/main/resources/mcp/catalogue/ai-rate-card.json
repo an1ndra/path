@@ -1,0 +1,12 @@
+{
+  "slug": "ai-rate-card",
+  "name": "AI Rate Card",
+  "category": "data",
+  "docs": "https://airatecard.com/en/docs",
+  "url": "https://airatecard.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "AI model pricing data MCP on the vendor domain; works without a key (guest limit 60/min, optional personal key only raises limits). Do not use the OAuth /mcp/account variant.",
+  "toolAllowlist": ""
+}

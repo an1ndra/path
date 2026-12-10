@@ -1,0 +1,12 @@
+{
+  "slug": "answerline",
+  "name": "AnswerLine",
+  "category": "search",
+  "docs": "https://answerline.dev/docs/mcp/",
+  "url": "https://mcp.answerline.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AnswerLine API key",
+  "notes": "AI-answer/search data API as JSON. Use POST with Authorization: Bearer <key> (documented); a URL-path key form also exists but is not used by Path.",
+  "toolAllowlist": ""
+}

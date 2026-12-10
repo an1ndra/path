@@ -1,0 +1,12 @@
+{
+  "slug": "aipaygen",
+  "name": "AIPayGen",
+  "category": "tools",
+  "docs": "https://aipaygen.com/docs",
+  "url": "https://mcp.aipaygen.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AIPayGen prepaid API key (apg_…)",
+  "notes": "Search/scraping/dev-utility tool APIs. Each tool charges the key's prepaid credit balance (free key via POST /v1/keys); an x402 wallet path exists but is not required. Smaller toolsets at /mcp/dev and /mcp/web share the same key.",
+  "toolAllowlist": ""
+}

@@ -56,7 +56,10 @@ GTmetrix, MrScraper, Live Web Data, Mage, incident.io, Instatus, 100www,
 2Captcha, 2extract, 500Toolbox, A2Z Tools, AceRDP, Accsly VPS, 1lookup.dev,
 3GPP Scout, 99tests, ADITUS, aft.page, AgentiSend, Agent Cost Hub, Africa
 Compliance Data, Aether Layer EU VAT, ADV MCP, Agent Bayes, Aevia LCA
-Modeler, AgentGlass and AgentRender — with an Install
+Modeler, AgentGlass, AgentRender, AI SENSE, AIssue, AISend, AIS Trail, Alf,
+Allscreenshots, Aldena, ALPNAI, AMZ Downloader, Anam, Ankra, AnswerLine, AI
+Website Security, AIVane, AgentStack, Aient Security Advisories, AI Compute
+Radar, AI Deprecations, AIPayGen, AirGallery and AI Rate Card — with an Install
 button. Installing asks only for the
 token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.

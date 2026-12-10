@@ -1,0 +1,12 @@
+{
+  "slug": "aistrail",
+  "name": "AIS Trail",
+  "category": "data",
+  "docs": "https://aistrail.com/docs/mcp/",
+  "url": "https://api.aistrail.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AIS Trail API key (ap_live_…)",
+  "notes": "Vessel/AIS data API for developers. Live tools need no key; archive tools (vessel_track, port_calls, events, lookup) use the bearer key.",
+  "toolAllowlist": ""
+}

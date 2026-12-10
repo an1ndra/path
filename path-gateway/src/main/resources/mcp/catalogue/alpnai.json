@@ -1,0 +1,12 @@
+{
+  "slug": "alpnai",
+  "name": "ALPNAI",
+  "category": "observability",
+  "docs": "https://alpnai.com/en/docs/mcp",
+  "url": "https://alpnai.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "ALPNAI agent key",
+  "notes": "Agent observability/cost/latency/quality audit API; audit tools use the bearer key. Exclude the purchase_* tools (mandate + x402 payment flow) via the tool allowlist.",
+  "toolAllowlist": ""
+}

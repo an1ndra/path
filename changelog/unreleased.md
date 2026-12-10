@@ -5,7 +5,7 @@ Notes for the next release. Nothing is published from this file; copy it to
 
 ## Added
 
-- Seventy-one MCP catalogue templates: Atlassian (Rovo), the unified Cloudflare
+- Ninety-two MCP catalogue templates: Atlassian (Rovo), the unified Cloudflare
   API (Code Mode) server, Parallel Search, Slack, Airtable, Apify, Terraform
   (HCP), n8n, Hugging Face, GitBook, Pinecone Assistant, Dovetail, Fireflies,
   Eraser, Mixpanel, Statsig, PagerDuty, Datadog, New Relic, FullStory and
@@ -16,7 +16,11 @@ Notes for the next release. Nothing is published from this file; copy it to
   Mage, incident.io, Instatus, 100www, 2Captcha, 2extract, 500Toolbox,
   A2Z Tools, AceRDP, Accsly VPS, 1lookup.dev, 3GPP Scout, 99tests, ADITUS,
   aft.page, AgentiSend, Agent Cost Hub, Africa Compliance Data, Aether Layer
-  EU VAT, ADV MCP, Agent Bayes, Aevia LCA Modeler, AgentGlass and AgentRender.
+  EU VAT, ADV MCP, Agent Bayes, Aevia LCA Modeler, AgentGlass, AgentRender,
+  AI SENSE, AIssue, AISend, AIS Trail, Alf, Allscreenshots, Aldena, ALPNAI,
+  AMZ Downloader, Anam, Ankra, AnswerLine, AI Website Security, AIVane,
+  AgentStack, Aient Security Advisories, AI Compute Radar, AI Deprecations,
+  AIPayGen, AirGallery and AI Rate Card.
   Each accepts a static credential Path can hold (service-account key,
   API token or PAT, or a single raw header); OAuth-only servers from the same
   directory (Asana, Canva, Figma, HubSpot, Mercury, Railway) are deliberately

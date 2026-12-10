@@ -1,0 +1,12 @@
+{
+  "slug": "aient-security-advisories",
+  "name": "Aient Security Advisories",
+  "category": "security",
+  "docs": "https://aient.ai/api/v1/advisories/attribution.html",
+  "url": "https://aient.ai/mcp/advisories",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Vendor-hosted vulnerability advisory lookup (CVE/GHSA/OSV and more) with free no-key access documented. Normalised CC-BY-4.0 contributions with upstream licence noted per record.",
+  "toolAllowlist": ""
+}

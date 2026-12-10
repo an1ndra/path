@@ -92,7 +92,12 @@ class McpCatalogueServiceTest {
                         "1lookup", "3gpp-scout", "99tests", "aditus", "aft-page",
                         "agentisend", "agent-cost-hub", "africa-compliance-data",
                         "aether-layer-eu-vat", "advmcp", "agent-bayes",
-                        "aevia-lca-modeler", "agent-glass", "agent-render");
+                        "aevia-lca-modeler", "agent-glass", "agent-render", "aisense",
+                        "aissue", "aisend", "aistrail", "runalf", "allscreenshots",
+                        "aldena", "alpnai", "amzdownloader", "anam", "ankra",
+                        "answerline", "ai-website-security", "aivane", "agentstack",
+                        "aient-security-advisories", "ai-compute-radar", "ai-deprecations",
+                        "aipaygen", "airgallery", "ai-rate-card");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);

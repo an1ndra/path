@@ -1,0 +1,12 @@
+{
+  "slug": "allscreenshots",
+  "name": "Allscreenshots",
+  "category": "web scraping",
+  "docs": "https://docs.allscreenshots.com/tools/mcp",
+  "url": "https://mcp.allscreenshots.com/mcp/v1",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Allscreenshots API key",
+  "notes": "Screenshot/scraping developer API. Docs accept Authorization: Bearer or a single X-API-Key header — Path uses bearer; send only one credential header per connection.",
+  "toolAllowlist": ""
+}

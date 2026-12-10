@@ -442,6 +442,7 @@ and holds its credential; clients reach it with their existing `sk-gw-...` key.
 | PATCH/DELETE | `/admin/mcp/servers/{id}` | Edit, remove |
 | POST | `/admin/mcp/servers/{id}/rotate` | Replace the stored token |
 | POST | `/admin/mcp/servers/{id}/probe` | Initialise and list tools against the live server |
+| POST | `/admin/mcp` | Path itself as an MCP server: admin tools (providers, routes, keys, MCP servers, stats) over JSON-RPC; write tools need the `write` scope |
 | GET | `/admin/mcp/tools` | Every tool of every enabled server, with `exposed` |
 | GET | `/admin/mcp/calls?server=&limit=&page=` | One row per `tools/call` |
 

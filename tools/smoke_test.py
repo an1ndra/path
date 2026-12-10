@@ -490,6 +490,45 @@ def main():
           and any(r.get("server") == "mock-mcp" for r in mcp_stats.get("by_server", [])),
           str(status) + str(mcp_stats)[:220])
 
+    # Path itself as an MCP server (admin tools over /admin/mcp)
+    status, _, pm_init = jreq("POST", "/admin/mcp", {
+        "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}, admin=True)
+    check("path-as-mcp initialize answers as path-admin",
+          status == 200 and pm_init.get("result", {}).get("serverInfo", {}).get("name") == "path-admin",
+          str(status) + str(pm_init)[:160])
+    status, _, pm_list = jreq("POST", "/admin/mcp", {
+        "jsonrpc": "2.0", "id": 2, "method": "tools/list"}, admin=True)
+    pm_names = [t["name"] for t in pm_list.get("result", {}).get("tools", [])]
+    check("path-as-mcp lists admin tools",
+          "path__create_provider" in pm_names and "path__stats" in pm_names
+          and "path__install_mcp_server" in pm_names, str(pm_names)[:200])
+    status, _, pm_created = jreq("POST", "/admin/mcp", {
+        "jsonrpc": "2.0", "id": 3, "method": "tools/call",
+        "params": {"name": "path__create_provider", "arguments": {
+            "slug": "mcp-probe-prov", "type": "openai", "base_url": MOCK, "api_key": "mock-secret"}}}, admin=True)
+    pm_struct = pm_created.get("result", {}).get("structuredContent", {})
+    check("path-as-mcp creates a provider",
+          status == 200 and pm_struct.get("slug") == "mcp-probe-prov",
+          str(status) + str(pm_created)[:200])
+    status, _, pm_probe = jreq("POST", "/admin/mcp", {
+        "jsonrpc": "2.0", "id": 4, "method": "tools/call",
+        "params": {"name": "path__probe_provider", "arguments": {"providerId": pm_struct.get("id")}}}, admin=True)
+    check("path-as-mcp probes the new provider",
+          pm_probe.get("result", {}).get("structuredContent", {}).get("ok") is True,
+          str(pm_probe)[:200])
+    status, _, pm_refused = jreq("POST", "/admin/mcp", {
+        "jsonrpc": "2.0", "id": 5, "method": "tools/call",
+        "params": {"name": "path__delete_provider", "arguments": {"id": pm_struct.get("id")}}}, admin=True)
+    check("path-as-mcp deletes demand confirm",
+          pm_refused.get("result", {}).get("isError") is True, str(pm_refused)[:160])
+    status, _, pm_deleted = jreq("POST", "/admin/mcp", {
+        "jsonrpc": "2.0", "id": 6, "method": "tools/call",
+        "params": {"name": "path__delete_provider",
+                   "arguments": {"id": pm_struct.get("id"), "confirm": True}}}, admin=True)
+    check("path-as-mcp deletes with confirm",
+          pm_deleted.get("result", {}).get("structuredContent", {}).get("deleted") is True,
+          str(pm_deleted)[:160])
+
     status, _, _ = jreq("DELETE", f"/admin/mcp/servers/{mcp_created['id']}", admin=True)
     check("an mcp server can be removed", status == 200, str(status))
     status, _, gone = jreq("POST", "/mcp", {

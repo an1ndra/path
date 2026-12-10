@@ -1,0 +1,12 @@
+{
+  "slug": "dovetail",
+  "name": "Dovetail",
+  "category": "research",
+  "docs": "https://developers.dovetail.com/docs/mcp",
+  "url": "https://dovetail.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Dovetail API token (api.…)",
+  "notes": "Hosted endpoint also accepts OAuth/CIMD, but a personal API token as bearer works for clients with custom headers. Tokens expire after 30 days and carry scoped permissions — mint the narrowest token that fits.",
+  "toolAllowlist": ""
+}

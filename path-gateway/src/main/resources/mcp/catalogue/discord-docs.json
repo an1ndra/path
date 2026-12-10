@@ -1,0 +1,12 @@
+{
+  "slug": "discord-docs",
+  "name": "Discord Docs",
+  "category": "documentation",
+  "docs": "https://docs.discord.com/developers/change-log",
+  "url": "https://docs.discord.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Official developer-documentation search and retrieval only. This is NOT a Discord workspace MCP — it cannot read guilds, channels or messages.",
+  "toolAllowlist": ""
+}

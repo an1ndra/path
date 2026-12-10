@@ -1,0 +1,12 @@
+{
+  "slug": "wrike",
+  "name": "Wrike",
+  "category": "project management",
+  "docs": "https://developers.wrike.com/docs/mcp-legacy-authentication-pat",
+  "url": "https://mcp.wrike.com/v2",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Wrike permanent access token",
+  "notes": "A permanent access token inherits the issuing user's permissions; docs support sending it in the Authorization header for headless use.",
+  "toolAllowlist": ""
+}

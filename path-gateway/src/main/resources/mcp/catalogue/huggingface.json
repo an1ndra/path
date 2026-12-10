@@ -1,0 +1,12 @@
+{
+  "slug": "huggingface",
+  "name": "Hugging Face",
+  "category": "ai",
+  "docs": "https://github.com/huggingface/hf-mcp-server",
+  "url": "https://huggingface.co/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Hugging Face access token (hf_…)",
+  "notes": "Anonymous callers get read-only discovery; the token's scopes gate write tools, Jobs/Sandbox and the Spaces selected in MCP settings. A read-only token is enough for search-only agents.",
+  "toolAllowlist": ""
+}

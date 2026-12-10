@@ -1,0 +1,12 @@
+{
+  "slug": "gitbook",
+  "name": "GitBook",
+  "category": "documentation",
+  "docs": "https://gitbook.com/docs/docs-as-code/gitbook-mcp",
+  "url": "https://mcp.gitbook.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "GitBook personal access token",
+  "notes": "Streamable HTTP endpoint; a personal access token acts on the GitBook API as its owner. Use a read-only token unless agents must edit documentation, and scope it to the sites they may reach.",
+  "toolAllowlist": ""
+}

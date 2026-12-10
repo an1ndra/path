@@ -1,0 +1,12 @@
+{
+  "slug": "fullstory",
+  "name": "FullStory",
+  "category": "analytics",
+  "docs": "https://developer.fullstory.com/mcp/authentication",
+  "url": "https://api.fullstory.com/mcp/fullstory",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "FullStory API key",
+  "notes": "API-key-as-bearer is documented for gateways and shared services. Regional hosts exist (api.na1 / api.eu1.fullstory.com) and the org's MCP/StoryAI features must be enabled.",
+  "toolAllowlist": ""
+}

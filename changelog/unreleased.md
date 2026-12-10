@@ -5,12 +5,15 @@ Notes for the next release. Nothing is published from this file; copy it to
 
 ## Added
 
-- Eight MCP catalogue templates: Atlassian (Rovo), the unified Cloudflare API
-  (Code Mode) server, Parallel Search, Slack, Airtable, Apify, Terraform (HCP)
-  and n8n. Each accepts a static credential Path can hold (service-account key,
-  API token or PAT); OAuth-only servers from the same directory (Asana, Canva,
-  Figma, HubSpot, Mercury, Railway) are deliberately not listed until Path
-  supports OAuth.
+- Twenty-seven MCP catalogue templates: Atlassian (Rovo), the unified Cloudflare
+  API (Code Mode) server, Parallel Search, Slack, Airtable, Apify, Terraform
+  (HCP), n8n, Hugging Face, GitBook, Pinecone Assistant, Dovetail, Fireflies,
+  Eraser, Mixpanel, Statsig, PagerDuty, Datadog, New Relic, FullStory and
+  Postman, Raindrop.io, Discord Docs, Intercom, Monday.com, Wrike and Coda.
+  Each accepts a static credential Path can hold (service-account key,
+  API token or PAT, or a single raw header); OAuth-only servers from the same
+  directory (Asana, Canva, Figma, HubSpot, Mercury, Railway) are deliberately
+  not listed until Path supports OAuth.
 
 ## Changed
 

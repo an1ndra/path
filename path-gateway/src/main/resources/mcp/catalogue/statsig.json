@@ -1,0 +1,13 @@
+{
+  "slug": "statsig",
+  "name": "Statsig",
+  "category": "analytics",
+  "docs": "https://docs.statsig.com/integrations/mcp/manual-setup",
+  "url": "https://api.statsig.com/v3/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "statsig-api-key",
+  "tokenLabel": "Statsig console API key (console-…)",
+  "notes": "The raw console key goes in the statsig-api-key header. Read-only keys can only read; write keys can make changes — mint the narrowest key that fits.",
+  "toolAllowlist": ""
+}

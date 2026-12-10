@@ -46,7 +46,11 @@ claude mcp add --transport http path https://gateway.example.com/mcp \
 The console's MCP page lists the shipped catalogue — GitHub, GitLab, Cloudflare
 observability, bindings and the unified Cloudflare API server, Sentry, Linear, Notion,
 Stripe, Vercel, Neon, Firecrawl, Exa, Tavily, Context7, Supabase, PostHog, Atlassian
-(Rovo), Parallel Search, Slack, Airtable, Apify, Terraform (HCP) and n8n — with an Install button. Installing asks only for the
+(Rovo), Parallel Search, Slack, Airtable, Apify, Terraform (HCP), n8n, Hugging
+Face, GitBook, Pinecone Assistant, Dovetail, Fireflies, Eraser, Mixpanel,
+Statsig, PagerDuty, Datadog, New Relic, FullStory, Postman, Raindrop.io,
+Discord Docs, Intercom, Monday.com, Wrike and Coda — with an Install
+button. Installing asks only for the
 token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.
 

@@ -79,6 +79,17 @@ services:
       # An empty catalogue stays empty: providers and routes come from the console, not
       # from the example rows the seeder would otherwise insert on first boot.
       GATEWAY_SEED_DEFAULTS: ${GATEWAY_SEED_DEFAULTS:-false}
+      # Optional Infisical injection (see docker-entrypoint.sh): when the
+      # machine-identity credentials are set in the Dokploy env, the entrypoint
+      # logs in and runs the gateway via `infisical run`, so boot secrets
+      # (GATEWAY_MASTER_KEY, GATEWAY_ADMIN_TOKEN, DB_PASSWORD, GitHub OAuth)
+      # come from the path-gateway Infisical project. Blank = plain boot.
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-https://eu.infisical.com}
+      INFISICAL_PROJECT_ID: ${INFISICAL_PROJECT_ID:-}
+      INFISICAL_ENV: ${INFISICAL_ENV:-prod}
+      INFISICAL_TOKEN: ${INFISICAL_TOKEN:-}
+      INFISICAL_MACHINE_IDENTITY_CLIENT_ID: ${INFISICAL_MACHINE_IDENTITY_CLIENT_ID:-}
+      INFISICAL_MACHINE_IDENTITY_CLIENT_SECRET: ${INFISICAL_MACHINE_IDENTITY_CLIENT_SECRET:-}
     # Provider keys are added through the console (Settings → Providers) or as
     # OPENAI_API_KEY / ANTHROPIC_API_KEY / GROQ_API_KEY / GEMINI_API_KEY.
     ports:

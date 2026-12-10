@@ -31,6 +31,9 @@ public class BackupRun {
     @Column(length = 512)
     private String objectKey;
 
+    @Column(length = 255)
+    private String bucket;
+
     private Long sizeBytes;
 
     private Integer tableCount;

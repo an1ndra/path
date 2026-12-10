@@ -206,6 +206,7 @@ public class S3BackupService {
         out.put("finished_at", r.getFinishedAt() == null ? null : r.getFinishedAt().toString());
         out.put("status", r.getStatus());
         out.put("object_key", r.getObjectKey());
+        out.put("bucket", r.getBucket());
         out.put("size_bytes", r.getSizeBytes());
         out.put("table_count", r.getTableCount());
         out.put("row_count", r.getRowCount());
@@ -230,6 +231,7 @@ public class S3BackupService {
                 throw ApiException.badRequest(
                         "No backup bucket is configured. Set an endpoint and bucket first.", "backup");
             }
+            run.setBucket(resolved.bucket());
             Snapshot snapshot = snapshot();
             String key = prefixOf(resolved) + "path-backup-" + STAMP.format(run.getStartedAt()) + ".zip";
             putObject(resolved, key, snapshot.zip(), "application/zip");

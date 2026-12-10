@@ -1,0 +1,12 @@
+{
+  "slug": "parallel",
+  "name": "Parallel Search",
+  "category": "search",
+  "docs": "https://docs.parallel.ai/search/search-mcp",
+  "url": "https://mcp.parallel.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Parallel API key",
+  "notes": "Web search, fetch, decisions and verticals. The key is optional at the vendor (anonymous works at lower limits) but raises limits and unlocks web_research; Path needs a credential to enable a server, so paste a key to turn this on.",
+  "toolAllowlist": ""
+}

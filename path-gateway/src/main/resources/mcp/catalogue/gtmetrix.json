@@ -1,0 +1,12 @@
+{
+  "slug": "gtmetrix",
+  "name": "GTmetrix",
+  "category": "performance",
+  "docs": "https://gtmetrix.com/blog/how-to-set-up-the-gtmetrix-mcp/",
+  "url": "https://gtmetrix.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "GTmetrix API key",
+  "notes": "Page-performance testing MCP. OAuth is recommended, but vendor docs support an API key via the Authorization bearer header in manual JSON/TOML configuration.",
+  "toolAllowlist": ""
+}

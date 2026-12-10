@@ -1,0 +1,12 @@
+{
+  "slug": "eqvps",
+  "name": "EQVPS",
+  "category": "infrastructure",
+  "docs": "https://eqvps.com/en/docs/mcp",
+  "url": "https://mcp.eqvps.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "EQVPS agent API token",
+  "notes": "VPS/cloud hosting MCP with a documented Authorization: Bearer token (tokens also generatable in account Settings API tokens for agents). list_plans works tokenless for discovery; other tools need the token. Prepaid balance.",
+  "toolAllowlist": ""
+}

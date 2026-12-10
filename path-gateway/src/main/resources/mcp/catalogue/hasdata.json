@@ -1,0 +1,13 @@
+{
+  "slug": "hasdata",
+  "name": "HasData",
+  "category": "web scraping",
+  "docs": "https://docs.hasdata.com/mcp-server",
+  "url": "https://mcp.hasdata.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "x-api-key",
+  "tokenLabel": "HasData API key",
+  "notes": "Web scraping/search data API. Initialize answers anonymously, but tool calls require the key in the x-api-key header and are billed in credits like the REST API.",
+  "toolAllowlist": ""
+}

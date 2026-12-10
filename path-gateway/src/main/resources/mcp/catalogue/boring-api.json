@@ -1,0 +1,12 @@
+{
+  "slug": "boring-api",
+  "name": "Boring API",
+  "category": "data",
+  "docs": "https://api.relaex-engineers.de/connect",
+  "url": "https://api.relaex-engineers.de/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Deterministic table/PDF/product-feed data-processing API with no authentication documented. Read-only, no sign-up.",
+  "toolAllowlist": ""
+}

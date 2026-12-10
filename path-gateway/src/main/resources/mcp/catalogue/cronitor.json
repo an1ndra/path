@@ -1,0 +1,12 @@
+{
+  "slug": "cronitor",
+  "name": "Cronitor",
+  "category": "observability",
+  "docs": "https://cronitor.io/docs/mcp-server",
+  "url": "https://cronitor.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Cronitor SDK Integration API key",
+  "notes": "Job/uptime/status-page monitoring vendor. OAuth is recommended for interactive clients; the existing SDK Integration API key is the documented manual/headless Bearer fallback for clients that can supply a Bearer token.",
+  "toolAllowlist": ""
+}

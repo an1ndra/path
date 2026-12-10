@@ -1,0 +1,12 @@
+{
+  "slug": "demisignal",
+  "name": "DemiSignal",
+  "category": "data",
+  "docs": "https://demisignal.com/tools/mcp-server",
+  "url": "https://demisignal.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Vendor-hosted endpoint with documented no-account/no-key public use. An optional Authorization: Bearer dsk_... API key is documented for a per-key allowance.",
+  "toolAllowlist": ""
+}

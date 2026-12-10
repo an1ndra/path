@@ -1,0 +1,12 @@
+{
+  "slug": "everything-fonts",
+  "name": "Everything Fonts",
+  "category": "tools",
+  "docs": "https://everythingfonts.com/api/mcp",
+  "url": "https://everythingfonts.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Everything Fonts API key",
+  "notes": "Font conversion/subsetting/@font-face/inspection developer tools on an API plan allowance with a documented Bearer API key. x402 time-boxed (24h-7d) passes and OAuth are excluded.",
+  "toolAllowlist": ""
+}

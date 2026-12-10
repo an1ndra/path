@@ -1,0 +1,12 @@
+{
+  "slug": "aissue",
+  "name": "AIssue",
+  "category": "security",
+  "docs": "https://aissue.dev/setup/",
+  "url": "https://aissue.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AIssue token (AISSUE_TOKEN)",
+  "notes": "Error monitoring and dependency vulnerability scanning. The bearer token unlocks account data; free scan tools work without a token.",
+  "toolAllowlist": ""
+}

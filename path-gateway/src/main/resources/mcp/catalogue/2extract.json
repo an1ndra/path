@@ -1,0 +1,12 @@
+{
+  "slug": "2extract",
+  "name": "2extract",
+  "category": "network",
+  "docs": "https://docs.2extract.com/ai/mcp-server/overview",
+  "url": "https://mcp.2extract.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "2extract API key (2xt_…, scoped)",
+  "notes": "Create and manage residential/mobile proxies. Same keys as the REST API, but MCP scopes are independent (proxies:read/write, geo:read, stats:read, balance:read).",
+  "toolAllowlist": ""
+}

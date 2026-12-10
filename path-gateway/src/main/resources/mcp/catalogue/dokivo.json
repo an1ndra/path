@@ -1,0 +1,12 @@
+{
+  "slug": "dokivo",
+  "name": "DOKIVO Document Tools",
+  "category": "tools",
+  "docs": "https://dokivo.ru/mcp/",
+  "url": "https://dokivo.ru/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "DOKIVO API key (dki_…)",
+  "notes": "Document-processing API with a documented Bearer API key and prepaid credits. Catalogue tools are public, but file operations require the key; keys are issued for 30/90 days.",
+  "toolAllowlist": ""
+}

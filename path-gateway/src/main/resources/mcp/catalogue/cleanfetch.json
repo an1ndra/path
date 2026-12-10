@@ -1,0 +1,13 @@
+{
+  "slug": "cleanfetch",
+  "name": "CleanFetch",
+  "category": "data",
+  "docs": "https://cleanfetch.dev/docs/mcp",
+  "url": "https://api.cleanfetch.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "x-api-key",
+  "tokenLabel": "CleanFetch API key",
+  "notes": "Public-web data API with prepaid credits. Initialize/tools-list are open for discovery; credit-bearing tools need the key in the x-api-key header (same billing as REST).",
+  "toolAllowlist": ""
+}

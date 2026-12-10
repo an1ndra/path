@@ -1,0 +1,12 @@
+{
+  "slug": "autopay-synairo",
+  "name": "AutoPay by Synairo",
+  "category": "data",
+  "docs": "https://api.synairo.com",
+  "url": "https://api.synairo.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Synairo prepaid credit-pack key (ak_live_…)",
+  "notes": "Pay-per-call search/fetch/security/DNS/CVE/package-check data toolbox. Use only the prepaid bearer credit-pack key documented alongside x402; the x402 X-PAYMENT wallet path is not Path-compatible.",
+  "toolAllowlist": ""
+}

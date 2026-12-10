@@ -1,0 +1,12 @@
+{
+  "slug": "cloudbrowser-tv",
+  "name": "Cloudbrowser.tv",
+  "category": "web scraping",
+  "docs": "https://cloudbrowser.tv/docs/mcp",
+  "url": "https://cloudbrowser.tv/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Cloudbrowser.tv personal MCP API token",
+  "notes": "Persistent cloud Chrome/Playwright platform. Docs: create an API token and configure Authorization: Bearer <token> with browsers:read/operate scopes.",
+  "toolAllowlist": ""
+}

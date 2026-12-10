@@ -1,0 +1,12 @@
+{
+  "slug": "cloudhike",
+  "name": "CloudHike",
+  "category": "infrastructure",
+  "docs": "https://cloudhike.dev/docs/mcp",
+  "url": "https://cloudhike.dev/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CloudHike workspace API key (icu_…)",
+  "notes": "Postgres/Redis/storage/auth backend platform MCP with a documented workspace Bearer API key (single header, revocable/rotatable in the dashboard).",
+  "toolAllowlist": ""
+}

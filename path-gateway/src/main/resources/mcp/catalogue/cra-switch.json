@@ -1,0 +1,12 @@
+{
+  "slug": "cra-switch",
+  "name": "CRA-Switch",
+  "category": "security",
+  "docs": "https://craswitch.dev/docs/mcp",
+  "url": "https://mcp.craswitch.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Security/compliance CVE triage (CISA KEV/ENISA EUVD/OSV) with documented zero-auth free Tier A tools (triage and statutory deadlines) that work out of the box. Paid Tier B workspace/ENISA draft tools require OAuth 2.1 PKCE and are excluded.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "anam",
+  "name": "Anam",
+  "category": "ai",
+  "docs": "https://anam.ai/docs/resources/mcp",
+  "url": "https://lab.anam.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Anam API key",
+  "notes": "Real-time AI avatar platform API. Agents that run without a browser can send the Anam API key as Authorization: Bearer instead of OAuth sign-in; AI apps must be enabled for the org.",
+  "toolAllowlist": ""
+}

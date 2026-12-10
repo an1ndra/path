@@ -1,0 +1,12 @@
+{
+  "slug": "assembli",
+  "name": "Assembli",
+  "category": "development",
+  "docs": "https://assembli.design/agents.md",
+  "url": "https://www.assembli.design/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Assembli API key (ASSEMBLI_API_KEY)",
+  "notes": "React/Tailwind/shadcn component library for coding agents. The open endpoint answers initialize/search anonymously; the bearer key unlocks get_component source. Main /mcp uses OAuth PKCE but docs say API keys work too.",
+  "toolAllowlist": ""
+}

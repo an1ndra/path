@@ -1,0 +1,12 @@
+{
+  "slug": "cron-doctor",
+  "name": "CronDoctor",
+  "category": "development",
+  "docs": "https://crondoctor.site/mcp-server/",
+  "url": "https://crondoctor.site/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Cron schedule checker/explainer; the official page documents a free no-account remote MCP endpoint (no account/key documented).",
+  "toolAllowlist": ""
+}

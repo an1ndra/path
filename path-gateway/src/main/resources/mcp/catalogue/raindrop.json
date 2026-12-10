@@ -1,0 +1,12 @@
+{
+  "slug": "raindrop",
+  "name": "Raindrop.io",
+  "category": "bookmarks",
+  "docs": "https://help.raindrop.io/integrations/mcp",
+  "url": "https://api.raindrop.io/rest/v2/ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Raindrop API test token",
+  "notes": "Beta MCP. The test token grants full account access — treat it as a password. Full access is Pro-gated (the free plan lacks text/semantic search).",
+  "toolAllowlist": ""
+}

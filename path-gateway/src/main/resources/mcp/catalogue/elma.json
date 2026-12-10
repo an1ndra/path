@@ -1,0 +1,12 @@
+{
+  "slug": "elma",
+  "name": "Elma",
+  "category": "email",
+  "docs": "https://elma.sh/docs",
+  "url": "https://api.elma.sh/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Elma secret/test API key (sk_…)",
+  "notes": "Transactional email/campaigns on SES. Docs state there is no separate MCP token — the project API key as Bearer is the MCP credential (same key as REST); a test key is recommended for agent contacts.",
+  "toolAllowlist": ""
+}

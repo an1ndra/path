@@ -1,0 +1,12 @@
+{
+  "slug": "apyhub",
+  "name": "ApyHub EU",
+  "category": "data",
+  "docs": "https://apyhub.com/mcp",
+  "url": "https://mcp.eu.apyhub.com",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "ApyHub API key",
+  "notes": "Vendor utility APIs (document reading, verification, conversion, live data). Docs state send Authorization: Bearer <api key> for server-to-server use instead of browser sign-in. EU endpoint.",
+  "toolAllowlist": ""
+}

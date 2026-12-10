@@ -1,0 +1,12 @@
+{
+  "slug": "anylocale",
+  "name": "anylocale",
+  "category": "development",
+  "docs": "https://anylocale.com/mcp",
+  "url": "https://anylocale.com/api/loc/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AnyLocale token (ANYLOCALE_TOKEN)",
+  "notes": "Localization for iOS/Android apps (.xcstrings/strings.xml). Cursor/VS Code/headless clients send Authorization: Bearer $ANYLOCALE_TOKEN as the documented static alternative to OAuth.",
+  "toolAllowlist": ""
+}

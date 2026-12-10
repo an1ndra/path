@@ -1,0 +1,12 @@
+{
+  "slug": "casco-cve",
+  "name": "CVE Intelligence by Casco",
+  "category": "security",
+  "docs": "https://casco.com/cve/agents",
+  "url": "https://casco.com/cve/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Vendor-hosted CVE/dependency vulnerability MCP on casco.com with documented no-auth Streamable HTTP access (docs: no signup, OAuth or API key).",
+  "toolAllowlist": ""
+}

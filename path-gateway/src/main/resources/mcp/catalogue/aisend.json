@@ -1,0 +1,12 @@
+{
+  "slug": "aisend",
+  "name": "AISend",
+  "category": "email",
+  "docs": "https://aisend.app/mcp",
+  "url": "https://api.aisend.app/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AISend API key (re_…)",
+  "notes": "Transactional email developer API. Static bearer key documented for the hosted MCP despite OAuth also being offered; OAuth-created keys expire in 90 days, so use an owner-created key.",
+  "toolAllowlist": ""
+}

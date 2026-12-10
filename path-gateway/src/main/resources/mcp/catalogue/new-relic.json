@@ -1,0 +1,13 @@
+{
+  "slug": "new-relic",
+  "name": "New Relic",
+  "category": "observability",
+  "docs": "https://knowledge.newrelic.com/s/article/Configuring-User-API-Key-Authentication-for-the-New-Relic-MCP-Server",
+  "url": "https://mcp.newrelic.com/mcp/",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "api-key",
+  "tokenLabel": "New Relic user API key (NRAK-…)",
+  "notes": "The raw key goes in the api-key header and the org's API Keys feature toggle must be on. Some tools are OAuth-only and unavailable with an API key; EU/JP regional endpoints exist.",
+  "toolAllowlist": ""
+}

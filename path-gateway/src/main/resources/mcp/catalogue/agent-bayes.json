@@ -1,0 +1,12 @@
+{
+  "slug": "agent-bayes",
+  "name": "Agent Bayes",
+  "category": "search",
+  "docs": "https://agentbayes.com/mcp",
+  "url": "https://api.agentbayes.com/mcp/",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Agent Bayes API key (sk-…)",
+  "notes": "Academic research/search platform: semantic search over indexed papers and libraries. Docs give X-API-Key examples and state the same key also works as Authorization: Bearer.",
+  "toolAllowlist": ""
+}

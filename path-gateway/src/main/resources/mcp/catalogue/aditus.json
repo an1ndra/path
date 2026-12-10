@@ -1,0 +1,12 @@
+{
+  "slug": "aditus",
+  "name": "ADITUS",
+  "category": "documentation",
+  "docs": "https://developers.aditus.com/mcp",
+  "url": "https://developers.aditus.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Read-only ADITUS API documentation MCP (search/list/get endpoint tools). Explicitly no account and no key required.",
+  "toolAllowlist": ""
+}

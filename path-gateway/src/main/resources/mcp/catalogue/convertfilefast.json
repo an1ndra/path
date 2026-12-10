@@ -1,0 +1,12 @@
+{
+  "slug": "convertfilefast",
+  "name": "ConvertFileFast",
+  "category": "tools",
+  "docs": "https://www.convertfilefast.com/en/use-case/mcp-server",
+  "url": "https://mcp.convertfilefast.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "ConvertFileFast API key",
+  "notes": "Hosted file/document conversion API. Official docs document Authorization: Bearer forwarding — the hosted MCP forwards the key to the API and does not persist it.",
+  "toolAllowlist": ""
+}

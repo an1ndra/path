@@ -1,0 +1,12 @@
+{
+  "slug": "fal-docs",
+  "name": "fal (documentation MCP)",
+  "category": "documentation",
+  "docs": "https://fal.ai/docs/documentation/setting-up/mcp",
+  "url": "https://fal.ai/docs/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Catalogue entry covers only the official documented no-auth documentation search sub-endpoint. The main generation relay at mcp.fal.ai/mcp-relay is browser OAuth only and is excluded.",
+  "toolAllowlist": ""
+}

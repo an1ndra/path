@@ -1,0 +1,12 @@
+{
+  "slug": "extensiondash",
+  "name": "ExtensionDash",
+  "category": "data",
+  "docs": "https://extensiondash.com/llms.txt",
+  "url": "https://extensiondash.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "ExtensionDash per-user bearer token",
+  "notes": "Chrome/Firefox extension catalog, keyword ranks and store metrics with a documented per-user Bearer token. Public catalog research works unauthenticated; the OAuth alternative is excluded.",
+  "toolAllowlist": ""
+}

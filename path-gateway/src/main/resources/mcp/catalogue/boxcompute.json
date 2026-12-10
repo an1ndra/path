@@ -1,0 +1,12 @@
+{
+  "slug": "boxcompute",
+  "name": "BoxCompute",
+  "category": "infrastructure",
+  "docs": "https://boxcompute.ai/docs/mcp/",
+  "url": "https://mcp.boxcompute.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "BoxCompute API key (BOXCOMPUTE_API_KEY)",
+  "notes": "Linux VM cloud tooling. Every client can authenticate with a BoxCompute API key in the Authorization header per official docs (browser sign-in creates a named key); https://api.boxcompute.ai/mcp is the API-key-only equivalent endpoint.",
+  "toolAllowlist": ""
+}

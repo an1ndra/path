@@ -1,0 +1,13 @@
+{
+  "slug": "buddygeo",
+  "name": "BuddyGeo",
+  "category": "data",
+  "docs": "https://www.buddygeo.com/docs/mcp-server",
+  "url": "https://www.buddygeo.com/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-API-Key",
+  "tokenLabel": "BuddyGeo API key (bg_live_…)",
+  "notes": "Geocoding/routing data API MCP. Official docs Option 2 sends the key in X-API-Key (or Authorization: Bearer bg_...) for headless/CI; OAuth 2.1 is the interactive alternative.",
+  "toolAllowlist": ""
+}

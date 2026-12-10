@@ -1,0 +1,12 @@
+{
+  "slug": "compatlab",
+  "name": "CompatLab",
+  "category": "development",
+  "docs": "https://compatlab.me/articles/mcp-npm-compatibility-ai-agents",
+  "url": "https://compatlab.me/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "npm Node/Bun/Deno compatibility evidence for developers: two read-only tools over recorded reports, hosted connection needs no account/API key and no local package.",
+  "toolAllowlist": ""
+}

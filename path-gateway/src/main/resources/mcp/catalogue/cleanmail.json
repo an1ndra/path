@@ -1,0 +1,13 @@
+{
+  "slug": "cleanmail",
+  "name": "CleanMail",
+  "category": "data",
+  "docs": "https://cleanmail.dev/docs.html",
+  "url": "https://cleanmail.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-API-Key",
+  "tokenLabel": "CleanMail API key",
+  "notes": "Email-verification developer API (verify_email/check_domain). Tool list is open unauthenticated; calls need the key in X-API-Key (Authorization: Bearer also accepted per MCP docs).",
+  "toolAllowlist": ""
+}

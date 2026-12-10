@@ -1,0 +1,13 @@
+{
+  "slug": "pagerduty",
+  "name": "PagerDuty",
+  "category": "observability",
+  "docs": "https://docs.pagerduty.com/developer/mcp-tooling-remote-server",
+  "url": "https://mcp.pagerduty.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "Authorization",
+  "tokenLabel": "PagerDuty API token — paste the full value: Token token=<token>",
+  "notes": "Path sends raw header values, so store the complete 'Token token=…' string. EU endpoint: https://mcp.eu.pagerduty.com/mcp. OAuth/CIMD is the alternative documented path.",
+  "toolAllowlist": ""
+}

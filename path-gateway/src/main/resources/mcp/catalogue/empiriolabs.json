@@ -1,0 +1,12 @@
+{
+  "slug": "empiriolabs",
+  "name": "EmpirioLabs",
+  "category": "ai",
+  "docs": "https://docs.empiriolabs.ai/mcp",
+  "url": "https://mcp.empiriolabs.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "EmpirioLabs API key (sk-empiriolabs-…)",
+  "notes": "AI/ML platform API aggregating models, GPU Cloud and hosted agents from the vendor itself; prepaid credits. Docs state any active API key sent as Bearer gets every tool without sign-in (OAuth is alternative only).",
+  "toolAllowlist": ""
+}

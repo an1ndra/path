@@ -1,0 +1,12 @@
+{
+  "slug": "slack",
+  "name": "Slack",
+  "category": "communication",
+  "docs": "https://docs.slack.dev/ai/slack-mcp-server/",
+  "url": "https://mcp.slack.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Slack user OAuth token (xoxp-…) from an MCP-enabled app",
+  "notes": "Search and read channels, post messages. Create a Slack app with MCP enabled and the user token scopes you want; the token acts as that user, and bot tokens (xoxb-) are rejected by Slack's MCP server.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "netlify",
+  "name": "Netlify",
+  "category": "infrastructure",
+  "docs": "https://netlify.com/auth.md",
+  "url": "https://mcp.netlify.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Netlify personal access token",
+  "notes": "OAuth 2.1/PKCE is primary; the hosted MCP also accepts a personal access token directly as its bearer credential (documented fallback for scripts/CI). SAML SSO teams may need the token granted to that team.",
+  "toolAllowlist": ""
+}

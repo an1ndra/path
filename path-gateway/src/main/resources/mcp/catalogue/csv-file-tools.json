@@ -1,0 +1,12 @@
+{
+  "slug": "csv-file-tools",
+  "name": "CSV File Tools",
+  "category": "tools",
+  "docs": "https://csvfile.tools/mcp",
+  "url": "https://csvfile.tools/api/csv/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Portable CSV MCP endpoint with documented no account/API key access. A separate governed Loam connector at /api/mcp uses OAuth and is not this endpoint.",
+  "toolAllowlist": ""
+}

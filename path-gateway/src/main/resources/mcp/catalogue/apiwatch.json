@@ -1,0 +1,12 @@
+{
+  "slug": "apiwatch",
+  "name": "apiwatch",
+  "category": "data",
+  "docs": "https://apiwatch.reignventures.co/mcp-server",
+  "url": "https://apiwatch.reignventures.co/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Reports published API/model retirement, breaking-change and deprecation dates with migration guidance. Free, no account or key, read-only.",
+  "toolAllowlist": ""
+}

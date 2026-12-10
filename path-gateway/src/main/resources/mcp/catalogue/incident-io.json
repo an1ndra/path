@@ -1,0 +1,12 @@
+{
+  "slug": "incident-io",
+  "name": "incident.io",
+  "category": "observability",
+  "docs": "https://docs.incident.io/ai/remote-mcp",
+  "url": "https://mcp.incident.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "incident.io API key",
+  "notes": "Incident/on-call MCP. Enable it in Settings > MCP first; use a scoped service-actor API key (not per-user OAuth) — keys do not expire until deleted, per official docs for automated systems.",
+  "toolAllowlist": ""
+}

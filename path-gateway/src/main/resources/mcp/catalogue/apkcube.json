@@ -1,0 +1,12 @@
+{
+  "slug": "apkcube",
+  "name": "APKCube",
+  "category": "security",
+  "docs": "https://apkcube.com/docs/mcp",
+  "url": "https://apkcube.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "APKCube API key (akc_…)",
+  "notes": "Android APK search, security scans, permissions and signing history. Initialize/tools-list are unauthenticated; tools/call needs the bearer credential. OAuth is the browser flow; akc_ bearer keys are documented in place of access tokens.",
+  "toolAllowlist": ""
+}

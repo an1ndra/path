@@ -1,0 +1,12 @@
+{
+  "slug": "codexguild",
+  "name": "CodexGuild",
+  "category": "security",
+  "docs": "https://codexguild.com/docs/mcp",
+  "url": "https://api.codexguild.com/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CodexGuild API key (CODEXGUILD_API_KEY)",
+  "notes": "Coding-agent freshness/security/package-guard tooling on the vendor domain; the remote endpoint section documents header Authorization: Bearer <agent key>.",
+  "toolAllowlist": ""
+}

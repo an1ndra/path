@@ -1,0 +1,12 @@
+{
+  "slug": "intercom",
+  "name": "Intercom",
+  "category": "customer support",
+  "docs": "https://developers.intercom.com/docs/guides/mcp",
+  "url": "https://mcp.intercom.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Intercom API access token",
+  "notes": "Documented for US-hosted workspaces. The bearer token needs read conversations and read users/companies permissions — grant the minimum the agent needs.",
+  "toolAllowlist": ""
+}

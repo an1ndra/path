@@ -1,0 +1,12 @@
+{
+  "slug": "monday",
+  "name": "Monday.com",
+  "category": "project management",
+  "docs": "https://developer.monday.com/api-reference/docs/mcp-api-token",
+  "url": "https://mcp.monday.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Monday personal API token",
+  "notes": "Docs explicitly offer the personal API token for clients that only support static bearer tokens. It mirrors the issuing user's permissions.",
+  "toolAllowlist": ""
+}

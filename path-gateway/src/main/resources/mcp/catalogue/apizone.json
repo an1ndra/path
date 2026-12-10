@@ -1,0 +1,12 @@
+{
+  "slug": "apizone",
+  "name": "APIzone",
+  "category": "observability",
+  "docs": "https://apizone.io/mcp",
+  "url": "https://apizone.io/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Live uptime/latency/incidents for 294 third-party APIs probed independently by the vendor. No API key; read-only status monitoring.",
+  "toolAllowlist": ""
+}

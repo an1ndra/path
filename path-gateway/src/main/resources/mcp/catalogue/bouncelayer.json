@@ -1,0 +1,13 @@
+{
+  "slug": "bouncelayer",
+  "name": "BounceLayer Email Verification",
+  "category": "data",
+  "docs": "https://bouncelayer.com/docs/mcp",
+  "url": "https://api.bouncelayer.com/mcp/",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-API-Key",
+  "tokenLabel": "BounceLayer API key (bl_live_…)",
+  "notes": "Email-verification data API documented with a single X-API-Key header credential. Initialize answers without a key; tools require it.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "ai-deprecations",
+  "name": "AI Deprecations",
+  "category": "data",
+  "docs": "https://aideprecations.com/developers/",
+  "url": "https://aideprecations.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Model deprecation calendar with a documented no-auth MCP endpoint on the vendor domain (use aideprecations.com/mcp; older listings point at mirror hosts).",
+  "toolAllowlist": ""
+}

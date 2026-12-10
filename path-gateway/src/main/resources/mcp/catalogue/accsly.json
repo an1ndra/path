@@ -1,0 +1,12 @@
+{
+  "slug": "accsly",
+  "name": "Accsly VPS",
+  "category": "data",
+  "docs": "https://accsly.io/llms.txt",
+  "url": "https://accsly.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Read-only VPS/GPU price-comparison MCP. Explicitly no authentication (Streamable HTTP server card).",
+  "toolAllowlist": ""
+}

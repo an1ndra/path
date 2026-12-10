@@ -1,0 +1,12 @@
+{
+  "slug": "cloudswap",
+  "name": "CloudSwap",
+  "category": "data",
+  "docs": "https://cloudswap.ai/docs",
+  "url": "https://cloudswap.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Cheapest cloud/GPU compute pricing data API: quote_job/list_providers work unauthenticated; an optional Bearer cs_live_ key raises rate limits and enables prepaid run_job.",
+  "toolAllowlist": ""
+}

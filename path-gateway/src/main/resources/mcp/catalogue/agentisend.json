@@ -1,0 +1,12 @@
+{
+  "slug": "agentisend",
+  "name": "AgentiSend",
+  "category": "email",
+  "docs": "https://agentisend.com/docs/guides/mcp",
+  "url": "https://api.agentisend.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AgentiSend API key (as_…)",
+  "notes": "Transactional email API. Bearer API key or OAuth 2.1 reach the same tools per official docs; examples use Authorization: Bearer with Claude Code, Cursor, Codex and OpenCode.",
+  "toolAllowlist": ""
+}

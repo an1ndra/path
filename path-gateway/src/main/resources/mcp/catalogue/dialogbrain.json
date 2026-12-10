@@ -1,0 +1,13 @@
+{
+  "slug": "dialogbrain",
+  "name": "DialogBrain",
+  "category": "communication",
+  "docs": "https://dialogbrain.com/help/mcp",
+  "url": "https://api.dialogbrain.com/mcp/",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-API-Key",
+  "tokenLabel": "DialogBrain API key",
+  "notes": "Communications platform API on the vendor domain. The OAuth-preferred surface is excluded; the X-API-Key header path for API-key clients is explicitly documented. The query-string token form is not used.",
+  "toolAllowlist": ""
+}

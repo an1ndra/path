@@ -1,0 +1,12 @@
+{
+  "slug": "etherscan",
+  "name": "Etherscan",
+  "category": "data",
+  "docs": "https://docs.etherscan.io/build-with-ai/mcp",
+  "url": "https://mcp.etherscan.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Etherscan API key",
+  "notes": "Blockchain data API across 60+ EVM chains (all 22 tools with a key). A keyless sub-endpoint at mcp-keyless.etherscan.io/mcp exists (17 tools, rate-limited) as a fallback.",
+  "toolAllowlist": ""
+}

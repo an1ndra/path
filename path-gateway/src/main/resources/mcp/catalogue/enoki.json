@@ -1,0 +1,12 @@
+{
+  "slug": "enoki",
+  "name": "Enoki",
+  "category": "security",
+  "docs": "https://docs.enokilabs.ai/connect-your-agent",
+  "url": "https://mcp.enokilabs.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Enoki workspace API key (egk_…)",
+  "notes": "AI agent/MCP security testing platform. A header-capable client sends the workspace API key as Bearer instead of browser sign-in; the key needs read+write (plus test:run to start assessments).",
+  "toolAllowlist": ""
+}

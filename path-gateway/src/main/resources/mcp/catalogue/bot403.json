@@ -1,0 +1,12 @@
+{
+  "slug": "bot403",
+  "name": "Bot403",
+  "category": "security",
+  "docs": "https://bot403.com/docs/mcp",
+  "url": "https://bot403.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Bot403 account API key (sk_live_…)",
+  "notes": "Bot-shield developer tooling. Docs use the account API key (30/90/365-day expiry options) as Authorization: Bearer for non-OAuth clients — the per-site BOT403_SECRET_KEY does not work on MCP.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "faable",
+  "name": "Faable — Deploy & Auth",
+  "category": "infrastructure",
+  "docs": "https://faable.com/docs/cli#with-an-api-key-instead",
+  "url": "https://mcp.faable.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Faable API key",
+  "notes": "Deploy/logs/Auth management per project with a documented Bearer API key alternative to OAuth. An optional ?mode=write query is documented for writes with an API key; the default endpoint works for read/deploy.",
+  "toolAllowlist": ""
+}

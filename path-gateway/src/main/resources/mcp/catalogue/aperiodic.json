@@ -1,0 +1,13 @@
+{
+  "slug": "aperiodic",
+  "name": "Aperiodic",
+  "category": "data",
+  "docs": "https://aperiodic.io/mcp",
+  "url": "https://aperiodic.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-API-KEY",
+  "tokenLabel": "Aperiodic API key",
+  "notes": "Developer market-data API: order-flow/liquidity metrics and raw trades/quotes returned as schemas, stats and signed Parquet handles for agent code. Free preview needs no key.",
+  "toolAllowlist": ""
+}

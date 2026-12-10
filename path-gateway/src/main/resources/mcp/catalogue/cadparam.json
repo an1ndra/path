@@ -1,0 +1,12 @@
+{
+  "slug": "cadparam",
+  "name": "CadParam",
+  "category": "development",
+  "docs": "https://cadparam.com/docs/mcp",
+  "url": "https://cadparam.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CadParam personal token (cp_live_…)",
+  "notes": "Parametric CAD developer API MCP. Bearer tokens are issued in the MCP section after sign-in and documented for Claude Code/Cursor/Codex; OAuth 2.1 is also supported for ChatGPT/Claude connectors.",
+  "toolAllowlist": ""
+}

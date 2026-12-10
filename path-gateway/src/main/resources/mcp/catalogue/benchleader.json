@@ -1,0 +1,12 @@
+{
+  "slug": "benchleader",
+  "name": "BenchLeader",
+  "category": "data",
+  "docs": "https://www.benchleader.com/mcp",
+  "url": "https://www.benchleader.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Read-only LLM leaderboard/benchmark data MCP (model ranks/scores/prices/speed and benchmark metadata); stateless Streamable HTTP, no auth.",
+  "toolAllowlist": ""
+}

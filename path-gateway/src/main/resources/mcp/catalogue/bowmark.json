@@ -1,0 +1,12 @@
+{
+  "slug": "bowmark",
+  "name": "Bowmark",
+  "category": "web scraping",
+  "docs": "https://bowmark.ai/docs/installation",
+  "url": "https://api.bowmark.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Bowmark API key (BOWMARK_API_KEY)",
+  "notes": "Web-scraping/typed website-function data API with documented Authorization: Bearer API key. Initialize answers without a key; OAuth variants exist for Claude/ChatGPT apps.",
+  "toolAllowlist": ""
+}

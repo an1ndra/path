@@ -1,0 +1,12 @@
+{
+  "slug": "docspeed",
+  "name": "Docs...",
+  "category": "data",
+  "docs": "https://api.docspeed.ai/agent-tools/",
+  "url": "https://api.docspeed.ai/mcp/",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Docs... API key (DOCSPEED_API_KEY)",
+  "notes": "Document extraction API on api.docspeed.ai. Docs document a Bearer API key transport for terminal clients (Codex/Claude Code); the hosted Claude OAuth PKCE surface is excluded.",
+  "toolAllowlist": ""
+}

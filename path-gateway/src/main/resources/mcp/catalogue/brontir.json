@@ -1,0 +1,12 @@
+{
+  "slug": "brontir",
+  "name": "BRONTIR Research",
+  "category": "search",
+  "docs": "https://brontir.com/docs",
+  "url": "https://brontir.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "BRONTIR API key (nai_…)",
+  "notes": "Web research/search/scraping data API with structured extraction; non-OAuth clients authenticate with a Bearer API key per docs. The same server is also at research.brontir.com/api/mcp.",
+  "toolAllowlist": ""
+}

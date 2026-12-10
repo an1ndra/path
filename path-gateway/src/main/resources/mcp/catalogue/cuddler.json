@@ -1,0 +1,12 @@
+{
+  "slug": "cuddler",
+  "name": "Cuddler Platform API",
+  "category": "ai",
+  "docs": "https://platform.cuddler.ai/docs/mcp",
+  "url": "https://api.cuddler.ai/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Cuddler API key (cud_sk_live_…)",
+  "notes": "AI media-generation platform API. Docs state Authorization: Bearer <API key> with no OAuth; test keys are also supported.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "atlassian",
+  "name": "Atlassian (Rovo MCP)",
+  "category": "collaboration",
+  "docs": "https://developer.atlassian.com/cloud/rovo-mcp/guides/authentication-and-authorization/",
+  "url": "https://mcp.atlassian.com/v2/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Atlassian service account API key",
+  "notes": "Jira, Confluence, Bitbucket and more via one endpoint. Needs an admin-created service account key with read:me/read:account plus the product scopes, and API-token auth enabled by an org admin. Personal API tokens use Basic auth, which Path does not send.",
+  "toolAllowlist": ""
+}

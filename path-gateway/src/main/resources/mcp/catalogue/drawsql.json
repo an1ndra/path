@@ -1,0 +1,12 @@
+{
+  "slug": "drawsql",
+  "name": "DrawSQL",
+  "category": "development",
+  "docs": "https://drawsql.app/docs/mcp",
+  "url": "https://drawsql.app/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "DrawSQL API token",
+  "notes": "Database schema visualization/diagramming. Anonymous visualize_schema works with no account; an optional Bearer API token unlocks team diagrams (without a token only visualize_schema is available, and Path needs a credential to enable a server).",
+  "toolAllowlist": ""
+}

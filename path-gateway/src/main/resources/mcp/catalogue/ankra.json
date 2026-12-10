@@ -1,0 +1,12 @@
+{
+  "slug": "ankra",
+  "name": "Ankra",
+  "category": "infrastructure",
+  "docs": "https://ankra.ai/kubernetes-mcp-server",
+  "url": "https://platform.ankra.app/api/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Ankra token (mcp:read or mcp:write scoped)",
+  "notes": "Hosted Kubernetes/cloud operations platform. Create a scoped ankra token, then send Authorization: Bearer <token> per official docs; OAuth is also offered.",
+  "toolAllowlist": ""
+}

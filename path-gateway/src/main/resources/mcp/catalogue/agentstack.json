@@ -1,0 +1,13 @@
+{
+  "slug": "agentstack",
+  "name": "AgentStack",
+  "category": "infrastructure",
+  "docs": "https://agentstack.tech/mcp-docs",
+  "url": "https://agentstack.tech/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-API-Key",
+  "tokenLabel": "AgentStack API key (user or project key)",
+  "notes": "Cloud backend platform (hosting, data, auth, RAG, scheduler). Official docs document X-API-Key or Authorization: Bearer for the operator MCP; project_id is a tool-context parameter, not a required header. OAuth/device-code is also offered but not required.",
+  "toolAllowlist": ""
+}

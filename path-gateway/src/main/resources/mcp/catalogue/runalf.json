@@ -1,0 +1,12 @@
+{
+  "slug": "runalf",
+  "name": "Alf",
+  "category": "infrastructure",
+  "docs": "https://runalf.com/docs/agents",
+  "url": "https://api.runalf.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Alf agent token (sat_…)",
+  "notes": "Cloud hosting/deployment platform. A static bearer service token is documented for CI/scripts and other clients; the OAuth browser flow is also offered but not required.",
+  "toolAllowlist": ""
+}

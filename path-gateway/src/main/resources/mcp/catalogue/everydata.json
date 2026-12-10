@@ -1,0 +1,12 @@
+{
+  "slug": "everydata",
+  "name": "everydata.io",
+  "category": "data",
+  "docs": "https://everydata.io/docs/mcp",
+  "url": "https://api.everydata.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "everydata API key",
+  "notes": "Live web/e-commerce/YouTube/finance data API with a prepaid/free-plan Bearer API key. An x-api-key header is also documented; Bearer preferred. OAuth alternative excluded.",
+  "toolAllowlist": ""
+}

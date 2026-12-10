@@ -1,0 +1,12 @@
+{
+  "slug": "mage",
+  "name": "Mage",
+  "category": "ai",
+  "docs": "https://docs.mage.space/api/mcp",
+  "url": "https://mcp.mage.space/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Mage API key (mage_sk_…)",
+  "notes": "AI media-generation platform API. Docs show connecting with an API key as bearer instead of browser OAuth sign-in; generations are paid in Gems and the key requires an account with a successful payment.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "bugsly",
+  "name": "Bugsly",
+  "category": "observability",
+  "docs": "https://bugsly.dev/mcp",
+  "url": "https://bugsly.dev/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Bugsly agent token (bgs_…)",
+  "notes": "Error-tracking MCP. Generate the token in Settings → AI Agent/MCP (shown once, default 90-day expiry, revocable); Bearer is documented for Cursor/VS Code/other clients while OAuth 2.1 PKCE covers Claude/ChatGPT/Gemini.",
+  "toolAllowlist": ""
+}

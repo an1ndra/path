@@ -1,0 +1,12 @@
+{
+  "slug": "compute-screener",
+  "name": "Compute Screener",
+  "category": "data",
+  "docs": "https://computescreener.com/connect",
+  "url": "https://computescreener.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "GPU and AI token pricing data API. Vendor docs state free read-only access with no sign-in/no authentication (choose no authentication in clients).",
+  "toolAllowlist": ""
+}

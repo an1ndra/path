@@ -1,0 +1,12 @@
+{
+  "slug": "postman",
+  "name": "Postman",
+  "category": "development",
+  "docs": "https://learning.postman.com/docs/reference/postman-api/postman-mcp-server/postman-mcp-remote-server",
+  "url": "https://mcp.postman.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Postman API key",
+  "notes": "The US remote server also accepts a static API key as bearer (OAuth is the default); the EU server is API-key only. /mcp is the default minimal toolset.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "mixpanel",
+  "name": "Mixpanel",
+  "category": "analytics",
+  "docs": "https://docs.mixpanel.com/docs/mcp",
+  "url": "https://mcp.mixpanel.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Basic <base64(service-account username:secret)>",
+  "notes": "Service-account auth (beta): Path sends the token as a bearer, so paste the full value 'Basic <base64(username:secret)>' — the wire header becomes 'Authorization: Bearer Basic …', which is what Mixpanel expects. OAuth is the default alternative; EU/IN regional URLs exist.",
+  "toolAllowlist": ""
+}

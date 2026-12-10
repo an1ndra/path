@@ -1,0 +1,12 @@
+{
+  "slug": "aldena",
+  "name": "Aldena",
+  "category": "ai",
+  "docs": "https://docs.aldena.ai/mcp/other-clients",
+  "url": "https://mcp.aldena.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Aldena API key (ald_…)",
+  "notes": "Cloud coding-agent/project platform. Docs document Authorization: Bearer on every request as the alternative to OAuth sign-in.",
+  "toolAllowlist": ""
+}

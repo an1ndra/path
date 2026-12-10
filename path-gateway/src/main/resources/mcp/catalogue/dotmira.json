@@ -1,0 +1,12 @@
+{
+  "slug": "dotmira",
+  "name": "Dotmira",
+  "category": "tools",
+  "docs": "https://dotmira.com/en/developers",
+  "url": "https://dotmira.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Dotmira personal token (dtm_…)",
+  "notes": "Official vendor endpoint with a documented personal Bearer token alternative to OAuth 2.1 (OAuth surface excluded).",
+  "toolAllowlist": ""
+}

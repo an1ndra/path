@@ -1,0 +1,12 @@
+{
+  "slug": "ai-compute-radar",
+  "name": "AI Compute Radar",
+  "category": "data",
+  "docs": "https://aicomputeradar.dev/developers",
+  "url": "https://aicomputeradar.dev/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Read-only GPU/model-fit and rental-price data API on the vendor domain, no authentication. CC BY 4.0, rate-limited at 60 requests/minute per client.",
+  "toolAllowlist": ""
+}

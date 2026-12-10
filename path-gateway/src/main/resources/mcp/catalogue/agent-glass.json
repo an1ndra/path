@@ -1,0 +1,12 @@
+{
+  "slug": "agent-glass",
+  "name": "AgentGlass",
+  "category": "security",
+  "docs": "https://agentglass.net/connect",
+  "url": "https://agentglass.net/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Prompt-injection URL scanner (single tool scan_job_page: hidden text/comments/metadata aimed at AI agents). Vendor connect page documents direct use with no credential; the tool scans any public URL.",
+  "toolAllowlist": ""
+}

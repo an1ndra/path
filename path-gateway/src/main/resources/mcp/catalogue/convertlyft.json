@@ -1,0 +1,12 @@
+{
+  "slug": "convertlyft",
+  "name": "Convertlyft",
+  "category": "analytics",
+  "docs": "https://convertlyft.com/developers",
+  "url": "https://mcp.convertlyft.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Convertlyft personal access token (CONVERTLYFT_TOKEN)",
+  "notes": "Web analytics/observability (funnels, replays, errors, speed) with a documented personal-access-token Bearer for non-browser clients (create the token on the Developer page after sign-in; default read-only posture documented).",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "apexly",
+  "name": "Apexly",
+  "category": "infrastructure",
+  "docs": "https://docs.apexly.dev/guides/mcp",
+  "url": "https://mcp.apexly.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Apexly API key (sk_live_/sk_test_)",
+  "notes": "Manage your SaaS customers' custom domains (add/check/diagnose/remove). Discovery works without a key; every tool call needs the Apexly API key as bearer.",
+  "toolAllowlist": ""
+}

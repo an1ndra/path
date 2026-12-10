@@ -1,0 +1,12 @@
+{
+  "slug": "distributed-risk",
+  "name": "Distributed Risk",
+  "category": "security",
+  "docs": "https://www.distributedrisk.com/agents",
+  "url": "https://www.distributedrisk.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Read-only security data tools (CISA KEV search, CVE lookup, dependency checks, screening lists) with a documented no-key public endpoint.",
+  "toolAllowlist": ""
+}

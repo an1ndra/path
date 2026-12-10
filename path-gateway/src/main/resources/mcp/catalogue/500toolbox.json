@@ -1,0 +1,12 @@
+{
+  "slug": "500toolbox",
+  "name": "500Toolbox",
+  "category": "network",
+  "docs": "https://www.500toolbox.com/api/guides/mcp-setup",
+  "url": "https://api.500toolbox.com/api/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "500Toolbox API key (tb_live_…)",
+  "notes": "DNS/SSL/HTTP/document tools on the static-key endpoint. Use /api/v1/mcp with the bearer key, not the separate OAuth /api/v1/mcp/connect connector flow.",
+  "toolAllowlist": ""
+}

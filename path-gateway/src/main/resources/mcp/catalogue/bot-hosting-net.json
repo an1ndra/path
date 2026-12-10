@@ -1,0 +1,12 @@
+{
+  "slug": "bot-hosting-net",
+  "name": "Bot-Hosting.net",
+  "category": "infrastructure",
+  "docs": "https://bot-hosting.net/mcp",
+  "url": "https://bot-hosting.net/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Bot-Hosting API key (bhk_…)",
+  "notes": "Discord bot/app hosting (deployments, files, logs, shell, env vars). Clients without OAuth send a scoped bhk_ API key as Bearer per the official MCP page; OAuth 2.1 is primary for apps.",
+  "toolAllowlist": ""
+}

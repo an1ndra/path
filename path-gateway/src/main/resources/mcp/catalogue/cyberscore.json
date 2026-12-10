@@ -1,0 +1,12 @@
+{
+  "slug": "cyberscore",
+  "name": "CyberScore",
+  "category": "security",
+  "docs": "https://www.cyberscorelab.com/ai",
+  "url": "https://www.cyberscorelab.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Domain security checking tooling on the vendor domain with documented no sign-in/no API key access: read-only public domain security checks and exploited-vulnerability list.",
+  "toolAllowlist": ""
+}

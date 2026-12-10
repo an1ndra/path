@@ -1,0 +1,12 @@
+{
+  "slug": "betterloop",
+  "name": "Betterloop",
+  "category": "analytics",
+  "docs": "https://betterloopai.com/docs/mcp",
+  "url": "https://betterloopai.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Betterloop API key (blk_…)",
+  "notes": "UX/error analytics MCP with a static bearer API key: read-only insights, metrics, grouped JS errors and web-vitals for coding agents; stateless per-request key.",
+  "toolAllowlist": ""
+}

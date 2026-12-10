@@ -1,0 +1,12 @@
+{
+  "slug": "eventsend",
+  "name": "EventSend",
+  "category": "analytics",
+  "docs": "https://eventsend.io/docs/mcp",
+  "url": "https://eventsend.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "EventSend MCP key (mcp_…)",
+  "notes": "Read-only product-event search, timelines and delivery health. Per-org MCP keys are documented for local clients with a static Bearer key; the OAuth connector alternative is excluded.",
+  "toolAllowlist": ""
+}

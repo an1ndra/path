@@ -1,0 +1,12 @@
+{
+  "slug": "docspout",
+  "name": "Docspout",
+  "category": "development",
+  "docs": "https://docspout.com/docs#mcp",
+  "url": "https://docspout.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Docspout API key (sk_test_/sk_live_…)",
+  "notes": "PDF generation developer API. Vendor homepage/docs state a Bearer API key for Cursor/Claude Code/CI; the one-click OAuth 2.1 surface for Claude.ai/ChatGPT is excluded.",
+  "toolAllowlist": ""
+}

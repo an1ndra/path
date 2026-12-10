@@ -1,0 +1,12 @@
+{
+  "slug": "n8n",
+  "name": "n8n",
+  "category": "automation",
+  "docs": "https://docs.n8n.io/advanced-ai/accessing-n8n-mcp-server/",
+  "url": "https://your-instance.app.n8n.cloud/mcp-server/http",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "n8n personal MCP access token",
+  "notes": "Instance-level MCP: replace the host with your own instance URL (Settings > Instance-level MCP > Connect a client) and paste the personal MCP access token. The token acts as you across workflows and executions — rotate it if exposed.",
+  "toolAllowlist": ""
+}

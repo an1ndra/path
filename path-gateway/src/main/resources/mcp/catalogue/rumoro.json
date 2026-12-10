@@ -1,0 +1,12 @@
+{
+  "slug": "rumoro",
+  "name": "Rumoro",
+  "category": "search",
+  "docs": "https://docs.rumoro.dev/mcp",
+  "url": "https://mcp.rumoro.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Rumoro API key (ref_…)",
+  "notes": "Social mention search across Reddit/X/Hacker News/GitHub and more, with analytics and triage. Keys are read/write scoped; initialize and tools/list are public, tools/call requires the credential.",
+  "toolAllowlist": ""
+}

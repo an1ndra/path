@@ -1,0 +1,12 @@
+{
+  "slug": "aw3-host",
+  "name": "AW3 Host",
+  "category": "infrastructure",
+  "docs": "https://aw3.host/mcp",
+  "url": "https://app.aw3.host/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AW3 API token (AW3_TOKEN)",
+  "notes": "Multi-cloud deployment/DevOps MCP (deploy, rollback, logs, cost, CI/CD, observability). Role-scoped dashboard API token (viewer/developer) sent as bearer, explicitly documented.",
+  "toolAllowlist": ""
+}

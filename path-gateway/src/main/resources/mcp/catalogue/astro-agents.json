@@ -1,0 +1,13 @@
+{
+  "slug": "astro-agents",
+  "name": "Astro Agents",
+  "category": "data",
+  "docs": "https://astro-agent.dev/docs",
+  "url": "https://astro-agent.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-Credits-Token",
+  "tokenLabel": "Astro Agents key (ASTRO_AGENTS_KEY)",
+  "notes": "Astronomical data/computation API (NASA/JPL DE440) for developers/researchers. Initialize is open; paid routes need a free/monthly key or prepaid credits token in X-Credits-Token. Do not use the alternative x402/MPP per-call wallet path.",
+  "toolAllowlist": ""
+}

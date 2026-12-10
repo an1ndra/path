@@ -1,0 +1,12 @@
+{
+  "slug": "mdn",
+  "name": "MDN Web Docs",
+  "category": "documentation",
+  "docs": "https://developer.mozilla.org/en-US/mcp",
+  "url": "https://mcp.mdn.mozilla.net/",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Mozilla-hosted remote MCP for web platform docs and browser compatibility data. Explicitly experimental and may be withdrawn; Mozilla stores query data during the experiment.",
+  "toolAllowlist": ""
+}

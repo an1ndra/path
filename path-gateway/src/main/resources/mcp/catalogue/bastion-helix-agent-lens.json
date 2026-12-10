@@ -1,0 +1,12 @@
+{
+  "slug": "bastion-helix-agent-lens",
+  "name": "Bastion Helix Agent Lens",
+  "category": "web scraping",
+  "docs": "https://bastionhelix.com/lens/docs",
+  "url": "https://lens.bastionhelix.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Bastion Helix API key (bhk_…)",
+  "notes": "Web-reading/security MCP: preflight/site tools are free without a key (also at /mcp/free); paid read/extract/screenshot tools are billed in prepaid credits. Docs note an x402 path is built but not yet switched on.",
+  "toolAllowlist": ""
+}

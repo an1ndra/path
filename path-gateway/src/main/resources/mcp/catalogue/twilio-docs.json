@@ -1,0 +1,12 @@
+{
+  "slug": "twilio-docs",
+  "name": "Twilio Docs",
+  "category": "documentation",
+  "docs": "https://www.twilio.com/docs/ai/mcp",
+  "url": "https://mcp.twilio.com/docs",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Read-only search over Twilio API specs and schemas for coding agents. No authentication and no API execution — documentation only, not a Twilio account connection.",
+  "toolAllowlist": ""
+}

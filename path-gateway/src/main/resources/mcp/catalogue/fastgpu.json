@@ -1,0 +1,12 @@
+{
+  "slug": "fastgpu",
+  "name": "FastGPU",
+  "category": "data",
+  "docs": "https://fastgpu.co/docs",
+  "url": "https://fastgpu.co/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Live GPU rental price/matching tools with documented free MCP config and no header/key. Keyed REST history and x402/MPP pay-per-call surfaces are excluded.",
+  "toolAllowlist": ""
+}

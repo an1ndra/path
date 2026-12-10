@@ -1,0 +1,12 @@
+{
+  "slug": "emailit",
+  "name": "Emailit",
+  "category": "email",
+  "docs": "https://emailit.com/docs/mcp/",
+  "url": "https://api.emailit.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Emailit API key",
+  "notes": "Transactional email API. Docs explicitly provide an API-key-as-Bearer path for servers/scripts/headless agents despite OAuth being primary for chat apps; the key is workspace-scoped and the server exposes only tools its scope allows.",
+  "toolAllowlist": ""
+}

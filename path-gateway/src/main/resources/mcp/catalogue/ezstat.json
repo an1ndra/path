@@ -1,0 +1,12 @@
+{
+  "slug": "ezstat",
+  "name": "EzStat",
+  "category": "observability",
+  "docs": "https://ezstat.dev/mcp",
+  "url": "https://mcp.ezstat.dev",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "EzStat API key",
+  "notes": "Hosted metrics/StatsD-compatible service. Docs state point the client at https://mcp.ezstat.dev (no /mcp path) with the Bearer API key.",
+  "toolAllowlist": ""
+}

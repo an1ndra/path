@@ -1,0 +1,12 @@
+{
+  "slug": "ephemeral",
+  "name": "Ephemeral",
+  "category": "infrastructure",
+  "docs": "https://ephemer.al/en/docs/mcp",
+  "url": "https://app.ephemer.al/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Ephemeral API key",
+  "notes": "Sandboxed AI agent runs/workflows. OAuth tokens expire in 1 hour, but a static member/admin API key as bearer is documented for HTTP clients.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "didit",
+  "name": "Didit",
+  "category": "security",
+  "docs": "https://docs.didit.me/integration/mcp/overview",
+  "url": "https://mcp.didit.me/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Didit application API key",
+  "notes": "Identity verification platform API. Official docs document the application API key sent as x-api-key or Authorization: Bearer for headless agents (key scoped to one application); the OAuth 2.1 user sign-in surface is excluded.",
+  "toolAllowlist": ""
+}

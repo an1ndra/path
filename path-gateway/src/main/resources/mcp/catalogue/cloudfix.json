@@ -1,0 +1,12 @@
+{
+  "slug": "cloudfix",
+  "name": "CloudFix",
+  "category": "infrastructure",
+  "docs": "https://cloudfix.com/cloudfix-mcp-server/",
+  "url": "https://mcp.app.cloudfix.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CloudFix Reader API token (cft_…)",
+  "notes": "AWS cost optimization/EC2 pricing technical API with a documented Reader Bearer token (generated in MCP Settings, shown once, revocable; all tools read-only).",
+  "toolAllowlist": ""
+}

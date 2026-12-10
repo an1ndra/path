@@ -1,0 +1,13 @@
+{
+  "slug": "cekura",
+  "name": "Cekura",
+  "category": "ai",
+  "docs": "https://docs.cekura.ai/mcp/mcp-only.md",
+  "url": "https://api.cekura.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-CEKURA-API-KEY",
+  "tokenLabel": "Cekura API key",
+  "notes": "AI-agent testing/observability platform. Manual setup docs document the static X-CEKURA-API-KEY header for clients that cannot do OAuth; US endpoint default, IN/EU regional endpoints exist. Create the key in dashboard Settings > API Keys.",
+  "toolAllowlist": ""
+}

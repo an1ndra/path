@@ -1,0 +1,12 @@
+{
+  "slug": "condux",
+  "name": "Condux",
+  "category": "observability",
+  "docs": "https://condux.ai/integrations/mcp/",
+  "url": "https://app.condux.ai/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Condux MCP project token (condux_mcp_…)",
+  "notes": "Production error/issue debugging MCP on the vendor domain with a documented project-scoped Bearer MCP token (minted in the project MCP tab; read-only unless triage is granted).",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "clearbounce",
+  "name": "ClearBounce",
+  "category": "data",
+  "docs": "https://clearbounce.net/mcp-server",
+  "url": "https://clearbounce.net/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-API-Key",
+  "tokenLabel": "ClearBounce API key",
+  "notes": "Email-verification API with prepaid credits. OAuth is offered for Claude/ChatGPT, but the official page documents Claude Code/developer use via --header \"X-API-Key: YOUR_API_KEY\" and any Streamable HTTP client with that header.",
+  "toolAllowlist": ""
+}

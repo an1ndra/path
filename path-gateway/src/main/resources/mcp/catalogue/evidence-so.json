@@ -1,0 +1,12 @@
+{
+  "slug": "evidence-so",
+  "name": "Evidence (evidence.so)",
+  "category": "data",
+  "docs": "https://evidence.so/setup.md",
+  "url": "https://mcp.evidence.so/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Evidence API key (dmk_…)",
+  "notes": "Official/licensed public datasets with cost-guarded read-only SQL. OAuth 2.1 PKCE is primary; an API-key Bearer fallback is explicitly documented for non-OAuth clients.",
+  "toolAllowlist": ""
+}

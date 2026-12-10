@@ -1,0 +1,12 @@
+{
+  "slug": "et-ducky",
+  "name": "ET Ducky",
+  "category": "observability",
+  "docs": "https://etducky.com/documentation/api",
+  "url": "https://etducky.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "ET Ducky organization API token (etd_api_…)",
+  "notes": "Read-only endpoint/fleet monitoring (Windows/Linux agents, alerts). Docs state the fixed endpoint works with the token deciding the organization and OAuth is not offered; initialize/tools/list are open, tools/call needs the Bearer token.",
+  "toolAllowlist": ""
+}

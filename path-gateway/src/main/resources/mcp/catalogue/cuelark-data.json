@@ -1,0 +1,12 @@
+{
+  "slug": "cuelark-data",
+  "name": "Cuelark Data",
+  "category": "data",
+  "docs": "https://data.cuelark.com/mcp",
+  "url": "https://data.cuelark.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Public-data API (earthquakes, airports, time/ZIP/country) with documented free no sign-in access: Streamable HTTP, stateless, read-only.",
+  "toolAllowlist": ""
+}

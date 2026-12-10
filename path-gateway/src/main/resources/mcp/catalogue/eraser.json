@@ -1,0 +1,12 @@
+{
+  "slug": "eraser",
+  "name": "Eraser",
+  "category": "diagrams",
+  "docs": "https://docs.eraser.io/mcp",
+  "url": "https://app.eraser.io/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Eraser API token (paid plan)",
+  "notes": "Generate and manage diagrams, documents and files. API-key auth is billed to the team (OAuth bills the signed-in user); organization tokens must pass teamId on every tool call.",
+  "toolAllowlist": ""
+}

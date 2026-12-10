@@ -1,0 +1,12 @@
+{
+  "slug": "fireflies",
+  "name": "Fireflies.ai",
+  "category": "meetings",
+  "docs": "https://docs.fireflies.ai/getting-started/mcp-configuration",
+  "url": "https://api.fireflies.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Fireflies API key",
+  "notes": "Transcripts, summaries, channels and soundbites. An API key acts as its owner and only reaches that user's meetings; OAuth is the alternative documented path (API-key connections do not list the Fred tools).",
+  "toolAllowlist": ""
+}

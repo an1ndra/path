@@ -1,0 +1,12 @@
+{
+  "slug": "context-dev",
+  "name": "Context.dev",
+  "category": "web scraping",
+  "docs": "https://docs.context.dev/install-mcp",
+  "url": "https://mcp.context.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Context.dev API key (CONTEXT_DEV_API_KEY)",
+  "notes": "Live web search/scraping/crawling/document-parsing API for agents. Some tools work without signing in and others prompt OAuth, but a bearer token is documented (API uses Authorization: Bearer $CONTEXT_DEV_API_KEY; Hermes config asks for bearer without OAuth). Do not put the key in the URL.",
+  "toolAllowlist": ""
+}

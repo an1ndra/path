@@ -1,0 +1,12 @@
+{
+  "slug": "live-web-data",
+  "name": "Live Web Data",
+  "category": "web scraping",
+  "docs": "https://livewebdata.com/docs/mcp",
+  "url": "https://livewebdata.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Live Web Data API key (1337_live_…)",
+  "notes": "Web fetch/scraping API with two tools (get_page_contents, get_account_status). Docs specify the same API key as the REST API in a bearer header; missing/invalid keys are rejected before tools run.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "apibanana",
+  "name": "ApiBanana",
+  "category": "development",
+  "docs": "https://apibanana.com/docs/mcp",
+  "url": "https://apibanana.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "ApiBanana API key",
+  "notes": "Turns Excel/CSV/databases into REST APIs and exposes live endpoints as tools. Use the header bearer form, not the URL key form.",
+  "toolAllowlist": ""
+}

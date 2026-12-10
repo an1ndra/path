@@ -1,0 +1,12 @@
+{
+  "slug": "aivane",
+  "name": "AIVane",
+  "category": "web scraping",
+  "docs": "https://aivane.net/docs/ai-tools/",
+  "url": "https://app.aivane.net/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AIVane access token",
+  "notes": "Browser-automation/scraping cloud platform. Create an access token in Settings > AI tools and send Authorization: Bearer <token> per docs; OAuth is also offered.",
+  "toolAllowlist": ""
+}

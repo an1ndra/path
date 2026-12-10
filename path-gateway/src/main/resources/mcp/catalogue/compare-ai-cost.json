@@ -1,0 +1,12 @@
+{
+  "slug": "compare-ai-cost",
+  "name": "Compare AI Cost",
+  "category": "data",
+  "docs": "https://www.compareaicost.com/.well-known/mcp.json",
+  "url": "https://www.compareaicost.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "AI model/GPU pricing data API documented in the vendor .well-known/mcp.json with no sign-in: 12 read-only pricing tools.",
+  "toolAllowlist": ""
+}

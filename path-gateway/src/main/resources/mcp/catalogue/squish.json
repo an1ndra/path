@@ -1,0 +1,12 @@
+{
+  "slug": "squish",
+  "name": "Squish",
+  "category": "infrastructure",
+  "docs": "https://squish.co/developers",
+  "url": "https://api.squish.co/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Squish MCP key (sq_mcp_…)",
+  "notes": "Hosting, DNS, domains, email diagnostics, site files/backups and CDN. Keys are read or read-write scoped, expire after 90 days and are revocable — prefer read keys for agents.",
+  "toolAllowlist": ""
+}

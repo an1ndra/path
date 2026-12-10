@@ -1,0 +1,12 @@
+{
+  "slug": "bewary",
+  "name": "Bewary",
+  "category": "security",
+  "docs": "https://bewary.app/mcp",
+  "url": "https://api.bewary.app/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Bewary API key (BEWARY_API_KEY)",
+  "notes": "Scam/phishing security data API: URL/domain/phone/email/wallet/IBAN/sanctions lookups (16 tools) with prepaid monthly credits (1000 free credits/month, typically 1 credit per lookup).",
+  "toolAllowlist": ""
+}

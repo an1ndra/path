@@ -1,0 +1,12 @@
+{
+  "slug": "cuelark-tools",
+  "name": "Cuelark Tools",
+  "category": "tools",
+  "docs": "https://tools.cuelark.com/mcp",
+  "url": "https://tools.cuelark.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Developer utility tools (JSON, tokens, cron, hashes, package/link checks) with documented free no sign-in access. Anonymous use works without a header; an optional Bearer cue_ key is documented for higher limits but not required.",
+  "toolAllowlist": ""
+}

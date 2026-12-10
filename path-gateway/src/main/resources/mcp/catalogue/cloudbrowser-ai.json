@@ -1,0 +1,12 @@
+{
+  "slug": "cloudbrowser-ai",
+  "name": "CloudBrowser.ai",
+  "category": "web scraping",
+  "docs": "https://cloudbrowser.ai/mcp",
+  "url": "https://mcp.cloudbrowser.ai",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CloudBrowser.ai API token",
+  "notes": "Cloud browser automation for developers/agents. Docs: sign in with OAuth or send the API token as an Authorization: Bearer header.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "2captcha",
+  "name": "2Captcha",
+  "category": "automation",
+  "docs": "https://2captcha.com/ai/web-mcp",
+  "url": "https://mcp.2captcha.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "2Captcha API key (API_TOKEN)",
+  "notes": "Official hosted MCP for search, scraping and captcha solving; unauthenticated calls answer 401 invalid_token.",
+  "toolAllowlist": ""
+}

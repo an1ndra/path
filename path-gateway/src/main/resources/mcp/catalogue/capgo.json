@@ -1,0 +1,12 @@
+{
+  "slug": "capgo",
+  "name": "Capgo",
+  "category": "development",
+  "docs": "https://capgo.app/docs/ai/mcp/",
+  "url": "https://api.capgo.app/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Capgo API key",
+  "notes": "Hosted Capacitor live-update/build MCP. OAuth 2.1 is primary, but docs explicitly document a static Bearer API key for clients without OAuth (CI/n8n/scripts); OAuth-minted keys expire within 90 days, so use a console API key.",
+  "toolAllowlist": ""
+}

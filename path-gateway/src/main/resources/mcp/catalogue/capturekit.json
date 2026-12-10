@@ -1,0 +1,13 @@
+{
+  "slug": "capturekit",
+  "name": "CaptureKit",
+  "category": "web scraping",
+  "docs": "https://github.com/capturekitdev/capturekit-mcp",
+  "url": "https://mcp.capturekit.dev/",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "x-api-key",
+  "tokenLabel": "CaptureKit API key",
+  "notes": "Screenshot/content/crawl MCP on the vendor domain (capturekit.dev), documented with a single x-api-key header (Bearer also accepted in the HTTP handler docs).",
+  "toolAllowlist": ""
+}

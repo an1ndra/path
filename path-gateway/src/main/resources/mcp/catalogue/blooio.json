@@ -1,0 +1,12 @@
+{
+  "slug": "blooio",
+  "name": "Blooio",
+  "category": "communication",
+  "docs": "https://blooio.com/integrations/mcp",
+  "url": "https://mcp.blooio.com/v4",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Blooio API key (BLOOIO_API_KEY)",
+  "notes": "Apple Messages/SMS/RCS messaging developer API. OAuth 2.0 is offered for some clients, but a bearer API key is explicitly documented for other clients.",
+  "toolAllowlist": ""
+}

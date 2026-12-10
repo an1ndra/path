@@ -1,0 +1,12 @@
+{
+  "slug": "audioscrape",
+  "name": "Audioscrape",
+  "category": "data",
+  "docs": "https://www.audioscrape.com/docs/for-agents",
+  "url": "https://mcp.audioscrape.com",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Audioscrape API key (AUDIOSCRAPE_KEY)",
+  "notes": "Audio search/transcription data API over MCP and REST. Vendor docs show headless API-key bearer auth for the same MCP server (OAuth is only the connector alternative); the key is pinned to a workspace.",
+  "toolAllowlist": ""
+}

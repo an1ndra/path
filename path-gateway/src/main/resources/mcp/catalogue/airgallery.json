@@ -1,0 +1,12 @@
+{
+  "slug": "airgallery",
+  "name": "AirGallery",
+  "category": "ai",
+  "docs": "https://airgallery.com/api#mcp",
+  "url": "https://airgallery.com/functions/v1/mcp-server",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AirGallery developer API key (ag_…, ai scope)",
+  "notes": "AI image-generation platform API with long-lived developer API key bearer auth documented for MCP. Calls consume credits; the endpoint is also reachable at /mcp.",
+  "toolAllowlist": ""
+}

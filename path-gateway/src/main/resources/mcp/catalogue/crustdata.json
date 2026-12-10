@@ -1,0 +1,12 @@
+{
+  "slug": "crustdata",
+  "name": "Crustdata",
+  "category": "data",
+  "docs": "https://docs.crustdata.com/for-agents/mcp.md",
+  "url": "https://mcp.crustdata.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Crustdata API key",
+  "notes": "B2B data API. MCP programmatic-access docs: pass the Crustdata API key as a bearer token (no second header shown for MCP; the REST x-api-version header is not required in MCP config), despite an OAuth connector sign-in also being offered.",
+  "toolAllowlist": ""
+}

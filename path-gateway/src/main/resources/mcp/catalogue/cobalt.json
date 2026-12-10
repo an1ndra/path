@@ -1,0 +1,12 @@
+{
+  "slug": "cobalt",
+  "name": "Cobalt",
+  "category": "ai",
+  "docs": "https://cobaltcode.ai/docs/external-mcp/",
+  "url": "https://mcp.cobaltcode.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Cobalt API credential (cc_api_…)",
+  "notes": "Cloud coding-agent tasks/environments with a documented scoped static Bearer API credential alternative to OAuth. Docs forbid query/X-API-Key forms — configure Authorization: Bearer cc_api_... only; permissions/expiry are set at creation.",
+  "toolAllowlist": ""
+}

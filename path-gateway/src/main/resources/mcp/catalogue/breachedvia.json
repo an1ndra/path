@@ -1,0 +1,12 @@
+{
+  "slug": "breachedvia",
+  "name": "breachedvia",
+  "category": "security",
+  "docs": "https://breachedvia.com/mcp",
+  "url": "https://breachedvia.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Security breach-notice data API: vendors named in US state AG breach notices, with people told and days-to-notice. Free with no key or sign-up; a paid vendor file is separate and not required for MCP answers.",
+  "toolAllowlist": ""
+}

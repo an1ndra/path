@@ -1,0 +1,12 @@
+{
+  "slug": "datadog",
+  "name": "Datadog",
+  "category": "observability",
+  "docs": "https://docs.datadoghq.com/mcp_server/setup",
+  "url": "https://mcp.datadoghq.com/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Datadog personal or service access token",
+  "notes": "PAT/SAT bearer is the documented fallback when OAuth cannot be completed; a service access token is recommended for shared/automated use. Per-site regional endpoints exist (e.g. https://mcp.datadoghq.eu/v1/mcp).",
+  "toolAllowlist": ""
+}

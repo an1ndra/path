@@ -1,0 +1,13 @@
+{
+  "slug": "dot",
+  "name": "Dot — AI Data Analyst",
+  "category": "data",
+  "docs": "https://docs.getdot.ai/developers/mcp",
+  "url": "https://app.getdot.ai/ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-API-KEY",
+  "tokenLabel": "Dot MCP API token",
+  "notes": "US-region fixed public endpoint with a documented static API-token header alternative to OAuth (dedicated MCP token, 365-day expiry). OAuth surface excluded.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "droiddesk",
+  "name": "DroidDesk MCP",
+  "category": "testing",
+  "docs": "https://droiddesk.io/docs/api",
+  "url": "https://api.mobirent.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "DroidDesk API key",
+  "notes": "Hosted real Android devices MCP with a documented static Bearer API key. Endpoint is the vendor API domain per official droiddesk.io docs (alias api.droiddesk.io/mcp also answers 401); the OAuth ChatGPT surface is excluded.",
+  "toolAllowlist": ""
+}

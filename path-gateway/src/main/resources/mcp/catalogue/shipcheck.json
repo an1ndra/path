@@ -1,0 +1,12 @@
+{
+  "slug": "shipcheck",
+  "name": "ClearedToShip ShipCheck",
+  "category": "development",
+  "docs": "https://clearedtoship.dev/mcp",
+  "url": "https://clearedtoship.dev/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "ClearedToShip API key (cts_…)",
+  "notes": "Mobile app-review scanning dev tool. Docs list a static Bearer API-key fallback (Authorization: Bearer cts_KEY or x-api-key header) despite primary OAuth.",
+  "toolAllowlist": ""
+}

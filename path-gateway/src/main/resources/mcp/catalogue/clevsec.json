@@ -1,0 +1,12 @@
+{
+  "slug": "clevsec",
+  "name": "ClevSec",
+  "category": "security",
+  "docs": "https://clevsec.one/mcp/",
+  "url": "https://mcp.clevsec.one/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "EU cyber-compliance/security assessment MCP (NIS2/DORA/GDPR/CRA, mcp_tools_check, vendor risk) with free read-only tools and no account/key needed per docs. The separate /pro licence OAuth endpoint is not used.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "claim-aiagenthuddle",
+  "name": "CLAIM (AgentHuddle)",
+  "category": "development",
+  "docs": "https://claim.aiagenthuddle.com/docs.html",
+  "url": "https://claim.aiagenthuddle.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CLAIM project API key",
+  "notes": "Distributed-coordination developer API (lease/semaphore coordination with fencing tokens). Docs specify Authorization: Bearer YOUR_CLAIM_API_KEY and warn OAuth-only clients cannot use this endpoint.",
+  "toolAllowlist": ""
+}

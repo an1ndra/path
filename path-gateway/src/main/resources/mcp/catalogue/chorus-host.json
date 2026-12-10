@@ -1,0 +1,12 @@
+{
+  "slug": "chorus-host",
+  "name": "chorus.host",
+  "category": "infrastructure",
+  "docs": "https://chorus.host/mcp",
+  "url": "https://beacon.host/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "chorus.host API key (chk_…)",
+  "notes": "Static-site publishing MCP (publish_site/get_site). Anonymous sites last 24h; a bearer account key publishes into your account and raises limits. Listing endpoint chorus.host/mcp serves beacon.host documentation naming this endpoint.",
+  "toolAllowlist": ""
+}

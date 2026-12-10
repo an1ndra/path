@@ -1,0 +1,12 @@
+{
+  "slug": "cloudquell",
+  "name": "CloudQuell",
+  "category": "infrastructure",
+  "docs": "https://docs.cloudquell.com/mcp/connect-auth/api-keys/",
+  "url": "https://mcp.cloudquell.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "CloudQuell API key (cak_…)",
+  "notes": "Cloud FinOps cost data MCP with a documented long-lived (1 year) headless cak_ Bearer API key alternative to OAuth; read-only org-scoped key, no sign-in/refresh/client registration required per docs.",
+  "toolAllowlist": ""
+}

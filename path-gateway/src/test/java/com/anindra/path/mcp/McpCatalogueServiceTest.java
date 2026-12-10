@@ -113,7 +113,13 @@ class McpCatalogueServiceTest {
                         "bugotter", "buddygeo", "cadparam", "bugsly", "capgo",
                         "calotype", "capturekit", "cardscope", "cekura", "certlocker",
                         "cheap-gpus", "checkleaked", "checkmymcp", "checkrss",
-                        "carbon-forge");
+                        "carbon-forge", "chorus-host", "extension-downloader",
+                        "claim-aiagenthuddle", "cleanfetch", "cleanmail", "shipcheck",
+                        "clearbounce", "clevsec", "claude-api-pricing", "clarilayer",
+                        "clonvo", "cloudswap", "cloudhike", "cloudbrowser-ai",
+                        "cloudbrowser-tv", "cobalt", "compare-ai-cost", "compute-screener",
+                        "computefirst", "condux", "cloudquell", "cloudfix", "compatlab",
+                        "codexguild");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);

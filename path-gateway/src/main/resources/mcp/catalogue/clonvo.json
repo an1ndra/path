@@ -1,0 +1,12 @@
+{
+  "slug": "clonvo",
+  "name": "Clonvo",
+  "category": "web scraping",
+  "docs": "https://clonvo.com/docs/mcp",
+  "url": "https://api.clonvo.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Clonvo API key (CLONVO_API_KEY)",
+  "notes": "Web search/scraping and sandbox/code tools with a documented static Bearer API key alternative to OAuth (docs show Authorization: Bearer <key> for agents/scripts); billed on Clonvo credits or BYOK.",
+  "toolAllowlist": ""
+}

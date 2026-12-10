@@ -1,0 +1,12 @@
+{
+  "slug": "clarilayer",
+  "name": "ClariLayer",
+  "category": "development",
+  "docs": "https://app.clarilayer.com/agents.md",
+  "url": "https://app.clarilayer.com/api/mcp/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "ClariLayer context key",
+  "notes": "Developer context-layer MCP. Agents guide: OAuth preferred; if unavailable and the client supports secure bearer-token/API-key/Authorization-header config, enter a ClariLayer context key there. Routes are marked guided, not end-to-end certified.",
+  "toolAllowlist": ""
+}

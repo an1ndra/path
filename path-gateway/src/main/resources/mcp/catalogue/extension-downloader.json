@@ -1,0 +1,12 @@
+{
+  "slug": "extension-downloader",
+  "name": "Extension Downloader",
+  "category": "security",
+  "docs": "https://extensiondownloader.com/developers",
+  "url": "https://extensiondownloader.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Extension Downloader API key",
+  "notes": "Chrome-extension data/security API. Anonymous preview tools need no key; the full 16 read-only tools use Authorization: Bearer (X-Extension-API-Key also accepted per REST docs).",
+  "toolAllowlist": ""
+}

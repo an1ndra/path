@@ -1,0 +1,12 @@
+{
+  "slug": "claude-api-pricing",
+  "name": "Claude API Pricing",
+  "category": "data",
+  "docs": "https://agentwright.app/tools/claude-pricing-mcp/",
+  "url": "https://agentwright.app/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Agentwright pricing-data MCP: Claude model prices and cost estimates, Streamable HTTP, read-only, stateless, no authentication or sign-up.",
+  "toolAllowlist": ""
+}

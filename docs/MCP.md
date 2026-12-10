@@ -70,8 +70,12 @@ Monitoring, BeatAPI, BenchLeader, Betterloop, Betterlytics, Bewary,
 bharatlas, Bastion Helix Agent Lens, Buddy, Browser Use, Browser.lol,
 Burrowbox, Brod, BRONTIR Research, breachedvia, Briefpanel, BugOtter,
 BuddyGeo, CadParam, Bugsly, Capgo, Calotype, CaptureKit, CardScope Link
-Preview, Cekura, CertLocker, Cheap GPUs, CheckLeaked, checkmymcp, CheckRSS
-and Carbon Forge — with an Install
+Preview, Cekura, CertLocker, Cheap GPUs, CheckLeaked, checkmymcp, CheckRSS,
+Carbon Forge, chorus.host, Extension Downloader, CLAIM (AgentHuddle),
+CleanFetch, CleanMail, ClearedToShip ShipCheck, ClearBounce, ClevSec, Claude
+API Pricing, ClariLayer, Clonvo, CloudSwap, CloudHike, CloudBrowser.ai,
+Cloudbrowser.tv, Cobalt, Compare AI Cost, Compute Screener, ComputeFirst,
+Condux, CloudQuell, CloudFix, CompatLab and CodexGuild — with an Install
 button. Installing asks only for the
 token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.

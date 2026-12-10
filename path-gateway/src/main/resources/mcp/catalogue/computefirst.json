@@ -1,0 +1,12 @@
+{
+  "slug": "computefirst",
+  "name": "ComputeFirst",
+  "category": "development",
+  "docs": "https://computefirst.net/docs",
+  "url": "https://computefirst.net/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Deterministic CSV/JSON/data transform tools for developers; docs state no header needed. An optional Bearer email key only enables saved tools/higher limits — core tools are free unauthenticated.",
+  "toolAllowlist": ""
+}

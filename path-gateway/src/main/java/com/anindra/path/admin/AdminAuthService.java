@@ -44,6 +44,7 @@ public class AdminAuthService {
     private final AdminUserRepository users;
     private final AdminSessionRepository sessions;
     private final GatewayProperties props;
+    private final DeletedRecordService deletedRecords;
 
     public Map<String, Object> status() {
         Map<String, Object> out = new LinkedHashMap<>();
@@ -220,6 +221,7 @@ public class AdminAuthService {
         if ("owner".equals(user.getRole()) && users.countByRoleAndEnabledTrue("owner") <= 1) {
             throw ApiException.badRequest("The last owner cannot be deleted.", "id");
         }
+        deletedRecords.captureAdminUser(user);
         sessions.findByUserId(id).forEach(sessions::delete);
         users.delete(user);
     }

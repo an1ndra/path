@@ -1,6 +1,7 @@
 package com.anindra.path.gateway;
 
 import com.anindra.path.admin.AuditService;
+import com.anindra.path.admin.DeletedRecordService;
 import com.anindra.path.api.ApiException;
 import com.anindra.path.domain.IpObservation;
 import com.anindra.path.domain.IpRule;
@@ -53,6 +54,7 @@ public class IpAccessService {
     private static final int MAX_NOTE = 255;
 
     private final IpRuleRepository rules;
+    private final DeletedRecordService deletedRecords;
     private final IpObservationRepository observations;
     private final AuditService audit;
     private final AtomicReference<CachedRules> cache = new AtomicReference<>();
@@ -203,6 +205,7 @@ public class IpAccessService {
     public void deleteRule(Long id) {
         IpRule rule = rules.findById(id)
                 .orElseThrow(() -> ApiException.notFound("No IP rule with id " + id, "ip_rule_not_found"));
+        deletedRecords.captureIpRule(rule);
         rules.delete(rule);
         invalidate();
         audit.record("ip-rule.delete", rule.getCidr(), Map.of("cidr", rule.getCidr()));

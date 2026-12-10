@@ -62,7 +62,8 @@ class McpStatsTest {
         McpAdminService admin = new McpAdminService(mock(McpServerRepository.class), calls,
                 new McpCatalogueService(catalogueRepo, mapper),
                 new McpUpstreamClient(mapper, cipher, new McpSessionStore()),
-                mock(McpGatewayService.class), cipher, mapper);
+                mock(McpGatewayService.class), cipher, mapper,
+                mock(DeletedRecordService.class), catalogueRepo);
 
         Map<String, Object> stats = admin.stats("24h", null);
 
@@ -106,7 +107,8 @@ class McpStatsTest {
         McpAdminService admin = new McpAdminService(mock(McpServerRepository.class), calls,
                 new McpCatalogueService(catalogueRepo, mapper),
                 new McpUpstreamClient(mapper, cipher, new McpSessionStore()),
-                mock(McpGatewayService.class), cipher, mapper);
+                mock(McpGatewayService.class), cipher, mapper,
+                mock(DeletedRecordService.class), catalogueRepo);
 
         Map<String, Object> stats = admin.stats("3d", "github");
 

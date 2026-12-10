@@ -21,7 +21,8 @@ class IpAccessServiceTest {
     private final IpRuleRepository rules = Mockito.mock(IpRuleRepository.class);
     private final IpObservationRepository observations = Mockito.mock(IpObservationRepository.class);
     private final IpAccessService service = new IpAccessService(
-            rules, observations, Mockito.mock(AuditService.class));
+            rules, Mockito.mock(com.anindra.path.admin.DeletedRecordService.class),
+            observations, Mockito.mock(AuditService.class));
 
     private static IpRule rule(String cidr, String scope, String action, Instant expires) {
         IpRule rule = new IpRule();

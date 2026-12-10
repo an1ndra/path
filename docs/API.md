@@ -510,6 +510,68 @@ most 500 points. The series is one query over `usage_records` for the whole wind
 bucketed in Java (`AdminReportingService`), not one query per point; `p95_latency_ms`
 covers successful calls only. Omitting `bucket` leaves the response exactly as before.
 
+### Deleted records (recycle bin)
+
+Every admin delete or revoke — provider, route, client key, admin token, project,
+alias, IP rule, MCP server, MCP catalogue entry, admin user — first snapshots the
+full record (providers include their routes; credentials stay ciphertext, client
+keys are never stored in plaintext anywhere) and only then removes it, in the same
+transaction. Mistakes from the console, the API, or an agent over the admin MCP
+can be undone from the Trash page or these endpoints; purging is permanent.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /admin/deleted?entity_type=&include_restored=false&limit=100` | List snapshots, newest first (payloads excluded) |
+| `GET /admin/deleted/{id}` | One snapshot with its payload (credentials scrubbed) |
+| `POST /admin/deleted/{id}/restore` | Recreate the record from its snapshot; `409` when a slug/name now clashes, a route’s provider is gone, or a key/token is not actually revoked |
+| `DELETE /admin/deleted/{id}` | Purge the snapshot permanently (console/API only — agents cannot purge) |
+
+Restored rows stay listed (with `restored_at`) when `include_restored=true` and
+cannot be restored twice. The admin MCP mirrors the safe half of this surface:
+`path__list_recycle_bin` (read) and `path__restore_deleted` (write, `confirm:true`).
+
+### Backup database
+
+Deleted-record payloads can live in a **separate database** instead of the primary
+table, configured here (console: Configuration → Backup database). The primary
+table always keeps the registry row; `storage` on each record says where its
+payload is (`primary` or `backup`). If the backup database is unreachable at
+capture time the snapshot falls back to the primary table and the delete still
+proceeds — a backup outage must never block (or silently lose) a deletion.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /admin/backup-db` | Current configuration (`configured`, `enabled`, host/db/user, `has_password` — never the password) |
+| `PUT /admin/backup-db` | Save `{host, port, database, username, password, jdbc_url?, enabled}`; password is write-only (blank keeps, `"-"` clears) and AES-GCM encrypted at rest |
+| `POST /admin/backup-db/test` | Validate a draft (or the stored) configuration and provision the archive table there; returns `{ok, latency_ms, message}` |
+
+`jdbc_url` optionally overrides the composed `jdbc:postgresql://host:port/database`
+URL (used by tests and non-Postgres backups).
+
+### Off-site backups (S3 / R2)
+
+Scheduled snapshots of the whole database — every table **except** `prompt_logs`
+(user prompts at rest) and `response_cache_entries` (recreatable) — uploaded to
+any S3-compatible bucket (AWS S3, Cloudflare R2, MinIO) on a cron schedule. Each
+run uploads a zip (`manifest.json`, `dump.sql`, `tables.json`); restore is
+`psql "$DATABASE_URL" -f dump.sql` against the extracted dump (destructive — it
+replaces table contents — and recorded in `manifest.json`).
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /admin/backup/settings` | Bucket configuration (`configured`, schedule, retention; keys as `has_access_key`/`has_secret_key` only) |
+| `PUT /admin/backup/settings` | Save `{endpoint, region, bucket, prefix, access_key, secret_key, schedule_cron, retention_days, enabled}`; keys write-only (blank keeps, `"-"` clears), encrypted at rest |
+| `POST /admin/backup/settings/test` | Signed HEAD on the bucket with a draft (or the stored) configuration |
+| `POST /admin/backup/run` | Run a backup now; `409` while one is already running |
+| `GET /admin/backup/runs?limit=20` | Run history (`status`, object key, size, table/row counts, error) |
+| `GET /admin/backup/runs/{id}/download` | Stream the run’s zip back through the gateway |
+
+`schedule_cron` is a Spring cron expression (`second minute hour day month
+weekday`, e.g. `0 0 3 * * *` for 03:00 nightly); blank means manual runs only.
+`retention_days` deletes bucket objects older than that many days after each
+successful run; blank keeps everything. There is no AWS SDK dependency — requests
+are SigV4-signed REST calls built in `S3BackupService`.
+
 ### Crypto posture
 
 `GET /admin/crypto-posture` — read-only inventory of the running JVM: enabled TLS

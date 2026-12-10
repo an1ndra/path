@@ -1,0 +1,12 @@
+{
+  "slug": "terraform",
+  "name": "Terraform (HCP)",
+  "category": "infrastructure",
+  "docs": "https://developer.hashicorp.com/terraform/mcp-server/deploy/remote-mcp",
+  "url": "https://mcp.terraform.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "HCP Terraform user or team API token",
+  "notes": "HashiCorp's remote Terraform MCP server for HCP Terraform (US organizations). The token rides in the Authorization bearer header and its permissions are the ceiling; prefer a team token scoped to the workspaces agents may touch.",
+  "toolAllowlist": ""
+}

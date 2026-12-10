@@ -1,0 +1,12 @@
+{
+  "slug": "apify",
+  "name": "Apify",
+  "category": "web scraping",
+  "docs": "https://docs.apify.com/mcp",
+  "url": "https://mcp.apify.com",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Apify API token",
+  "notes": "Run Actors from the Apify Store (search, scrape, crawl) with your API token as a bearer header instead of OAuth. The token can run Actors and read datasets and runs — treat it as a password and keep it out of client configs.",
+  "toolAllowlist": ""
+}

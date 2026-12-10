@@ -78,7 +78,8 @@ class McpCatalogueServiceTest {
         assertThat(entries).extracting(McpCatalogueEntry::slug)
                 .contains("github", "gitlab", "sentry", "linear", "firecrawl", "exa",
                         "tavily", "context7", "supabase", "posthog", "atlassian",
-                        "cloudflare-api", "parallel", "slack", "airtable");
+                        "cloudflare-api", "parallel", "slack", "airtable", "apify",
+                        "terraform", "n8n");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);

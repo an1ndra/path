@@ -82,6 +82,7 @@ curl -s -X POST localhost:8080/admin/mcp/servers/1/rotate -H "$A" \
 
 curl -s localhost:8080/admin/mcp/tools -H "$A"          # every tool, exposed or not
 curl -s localhost:8080/admin/mcp/calls?server=github -H "$A"
+curl -s "localhost:8080/admin/mcp/stats?window=7d" -H "$A"   # totals, series, breakdowns
 ```
 
 Every response carries `credential_hint` (`****abcd`), never the value. Writes are recorded
@@ -116,7 +117,9 @@ read-only tools without handing them a PAT, and keep `create_issue` for yourself
   `-32601`. Relaying them would require session affinity across replicas.
 - **Call log:** `mcp_calls` holds one row per `tools/call` — key, server, tool, latency, byte
   counts, error code. Kept apart from `usage_records` so MCP traffic never distorts token and
-  spend reporting.
+  spend reporting. `GET /admin/mcp/stats?window=24h|3d|7d|30d&server=` aggregates it into
+  totals, a zero-filled bucketed series (hourly for a day, 3-hourly for days, daily for
+  weeks), per-server rows and the top ten tools — the console's MCP charts read exactly that.
 
 ## Limits
 

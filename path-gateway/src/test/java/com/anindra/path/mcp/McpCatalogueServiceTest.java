@@ -87,7 +87,12 @@ class McpCatalogueServiceTest {
                         "warpsearch", "statable", "socialapis", "rumoro", "graphos",
                         "openrouter", "planetscale", "netlify", "geoapify", "hasdata",
                         "mdn", "monte-carlo", "gtmetrix", "mrscraper", "live-web-data",
-                        "mage", "incident-io", "instatus");
+                        "mage", "incident-io", "instatus", "100www", "2captcha",
+                        "2extract", "500toolbox", "a2z-tools", "acerdp", "accsly",
+                        "1lookup", "3gpp-scout", "99tests", "aditus", "aft-page",
+                        "agentisend", "agent-cost-hub", "africa-compliance-data",
+                        "aether-layer-eu-vat", "advmcp", "agent-bayes",
+                        "aevia-lca-modeler", "agent-glass", "agent-render");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);

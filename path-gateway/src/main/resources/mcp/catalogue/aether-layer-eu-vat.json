@@ -1,0 +1,12 @@
+{
+  "slug": "aether-layer-eu-vat",
+  "name": "Aether Layer EU VAT",
+  "category": "data",
+  "docs": "https://aether-layer.com/en/vat-api",
+  "url": "https://aether-layer.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Aether Layer API key",
+  "notes": "EU VAT validation data API. Free self-serve key (quota 20 validate_vat calls/day); MCP tools/list needs no key per docs.",
+  "toolAllowlist": ""
+}

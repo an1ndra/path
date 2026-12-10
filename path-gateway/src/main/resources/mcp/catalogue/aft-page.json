@@ -1,0 +1,12 @@
+{
+  "slug": "aft-page",
+  "name": "aft.page",
+  "category": "infrastructure",
+  "docs": "https://aft.page/mcp",
+  "url": "https://mcp.aft.page/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Static-site deployment service (deploy HTML/files, rollback, health). Docs state Auth: None (anonymous); unclaimed sites are ephemeral.",
+  "toolAllowlist": ""
+}

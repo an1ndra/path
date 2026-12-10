@@ -1,0 +1,12 @@
+{
+  "slug": "agent-render",
+  "name": "AgentRender",
+  "category": "web scraping",
+  "docs": "https://agentrenderapi.com/",
+  "url": "https://api.agentrenderapi.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AgentRender API key (akr_…)",
+  "notes": "URL screenshot/PDF/extract rendering API. Homepage documents Authorization: Bearer (or X-API-Key) with the same key as the REST API for Cursor/Claude/Codex and custom agents.",
+  "toolAllowlist": ""
+}

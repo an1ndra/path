@@ -1,0 +1,12 @@
+{
+  "slug": "agent-cost-hub",
+  "name": "Agent Cost Hub",
+  "category": "data",
+  "docs": "https://agentcosthub.com/mcp/",
+  "url": "https://agentcosthub.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Read-only LLM API pricing and cost estimates (list_models, get_model_price, estimate_cost, compare_models). Vendor docs state no sign-in and no API key.",
+  "toolAllowlist": ""
+}

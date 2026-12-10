@@ -1,0 +1,12 @@
+{
+  "slug": "3gpp-scout",
+  "name": "3GPP Scout",
+  "category": "documentation",
+  "docs": "https://3gppscout.com/mcp/",
+  "url": "https://api.3gppscout.com/mcp/",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "3GPP Scout API key (sk-…)",
+  "notes": "Hosted 3GPP spec/TDoc search MCP. OAuth 2.1 is the primary setup, but the official MCP page documents a bearer sk- key for headless/cloud agents.",
+  "toolAllowlist": ""
+}

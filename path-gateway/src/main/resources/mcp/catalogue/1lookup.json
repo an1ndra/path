@@ -1,0 +1,12 @@
+{
+  "slug": "1lookup",
+  "name": "1lookup.dev",
+  "category": "data",
+  "docs": "https://1lookup.dev/docs/mcp",
+  "url": "https://mcp.1lookup.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "1lookup API key",
+  "notes": "Phone/email/IP/company lookup API. OAuth 2.1 is also offered, but a bearer API key is explicitly documented for non-OAuth clients.",
+  "toolAllowlist": ""
+}

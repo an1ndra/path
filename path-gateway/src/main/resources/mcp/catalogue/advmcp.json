@@ -1,0 +1,12 @@
+{
+  "slug": "advmcp",
+  "name": "ADV MCP",
+  "category": "data",
+  "docs": "https://advmcp.ai",
+  "url": "https://advmcp.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Public SEC Form ADV filings data API (search firms/individuals, profiles, filing changes, cohort stats). No login or keys; fair-use limits stated by vendor.",
+  "toolAllowlist": ""
+}

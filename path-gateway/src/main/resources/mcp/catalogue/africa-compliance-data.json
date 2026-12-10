@@ -1,0 +1,13 @@
+{
+  "slug": "africa-compliance-data",
+  "name": "Africa Compliance Data",
+  "category": "data",
+  "docs": "https://africacompliancedata.com/docs",
+  "url": "https://api.africacompliancedata.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "x-api-key",
+  "tokenLabel": "Africa Compliance Data API key",
+  "notes": "Compliance/tax/holiday data API. Initialize and tools/list answer without a key; tool calls require it in the x-api-key header.",
+  "toolAllowlist": ""
+}

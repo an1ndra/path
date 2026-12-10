@@ -1,0 +1,12 @@
+{
+  "slug": "a2z-tools",
+  "name": "A2Z Tools",
+  "category": "tools",
+  "docs": "https://a2z.tools/developers",
+  "url": "https://a2z.tools/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "A2Z Tools API key (optional)",
+  "notes": "Utility toolbox MCP. The key is optional (no-key IP limits apply without it) and goes in the Authorization bearer header, not the query-parameter form.",
+  "toolAllowlist": ""
+}

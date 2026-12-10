@@ -1,0 +1,12 @@
+{
+  "slug": "99tests",
+  "name": "99tests",
+  "category": "testing",
+  "docs": "https://99tests.com/mcp-server",
+  "url": "https://99tests.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Order real-device QA testing. Public lookups need no key; create_test_job returns a browser checkout link (payment happens outside the assistant) and get_report uses the job token as a tool argument.",
+  "toolAllowlist": ""
+}

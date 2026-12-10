@@ -1,0 +1,12 @@
+{
+  "slug": "aevia-lca-modeler",
+  "name": "Aevia LCA Modeler",
+  "category": "data",
+  "docs": "https://aeviamodeler.ai/mcp",
+  "url": "https://app.aeviamodeler.ai/api/v1/connector/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Aevia access key",
+  "notes": "LCA databases and product assessments. Web clients use OAuth sign-in, but file-based MCP clients (Claude Code/Cursor/VS Code) use Authorization: Bearer with a user-created access key per vendor docs.",
+  "toolAllowlist": ""
+}

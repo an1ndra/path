@@ -1,0 +1,12 @@
+{
+  "slug": "acerdp",
+  "name": "AceRDP",
+  "category": "infrastructure",
+  "docs": "https://acerdp.io/auth.md",
+  "url": "https://acerdp.io/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "AceRDP API key (full or read-only)",
+  "notes": "VPS/RDP management. Send the dashboard API key (Settings > API) as bearer on API and MCP requests per official auth docs; prefer read-only keys for agents. Do not use the OAuth/agent claim flows.",
+  "toolAllowlist": ""
+}

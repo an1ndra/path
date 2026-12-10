@@ -1,0 +1,12 @@
+{
+  "slug": "100www",
+  "name": "100www",
+  "category": "network",
+  "docs": "https://100www.dev/mcp",
+  "url": "https://100www.dev/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "API key (ONEHUNDREDWWW_API_KEY, tools:read)",
+  "notes": "DNS/SSL/WHOIS/IP diagnostics. Initialize and tools/list are open; tools/call requires the bearer key.",
+  "toolAllowlist": ""
+}

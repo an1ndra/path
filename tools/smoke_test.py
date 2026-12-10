@@ -483,6 +483,13 @@ def main():
           status == 200 and all(e.get("slug") != "smoke-cat" for e in catalogue2),
           str(status))
 
+    status, _, mcp_stats = jreq("GET", "/admin/mcp/stats?window=24h", admin=True)
+    check("mcp stats aggregates the calls just made",
+          status == 200 and mcp_stats.get("requests", 0) >= 1
+          and len(mcp_stats.get("series", [])) == 24
+          and any(r.get("server") == "mock-mcp" for r in mcp_stats.get("by_server", [])),
+          str(status) + str(mcp_stats)[:220])
+
     status, _, _ = jreq("DELETE", f"/admin/mcp/servers/{mcp_created['id']}", admin=True)
     check("an mcp server can be removed", status == 200, str(status))
     status, _, gone = jreq("POST", "/mcp", {

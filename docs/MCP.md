@@ -80,7 +80,13 @@ CRA-Switch, CookieCanary, Cooper Email, ConvertFileFast, Convertlyft,
 ContioReach Docs, Contismo, CronDoctor, CookieRisk Quickscan, CrispStats,
 CrawlCheck, Cuddler Platform API, CVE Intelligence by Casco, CSV File Tools,
 DC5 WHOIS, CVE Ledger, CVE Risk Check, CyberScore, DataMask, Cuelark Tools,
-Cuelark Data, ctxstore and Crustdata — with an Install
+Cuelark Data, ctxstore, Crustdata, DemiSignal, DNS Super, DocQuery, Docs...,
+Do0p, Distributed Risk, Detent, DialogBrain, Didit, Dev Facts Check,
+Docspout, DeepScout, DomainCanary, Dot — AI Data Analyst, DrawSQL,
+DroidDesk MCP, Dynamic Document API, Easy Email Verification, Earnstile,
+Dotmira, DOKIVO Document Tools, Elma, EggAPI, ET Ducky, Etherscan, EQVPS,
+Ephemeral, Enoki, EmpirioLabs, Enrichr Web Capture, Emailit, EInvoiceEngine
+and Eikino — with an Install
 button. Installing asks only for the
 token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.

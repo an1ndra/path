@@ -1,0 +1,13 @@
+{
+  "slug": "enrichr",
+  "name": "Enrichr Web Capture",
+  "category": "web scraping",
+  "docs": "https://enrichr.dev/connect.html",
+  "url": "https://enrichr.dev/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-API-Key",
+  "tokenLabel": "Enrichr API key (enrichr_…)",
+  "notes": "Web capture/design-system extraction API, credit-metered. Use the fixed /mcp endpoint with the raw X-API-Key header (documented for Claude Code/raw HTTP), not the URL-key /mcp/k/<key> variant.",
+  "toolAllowlist": ""
+}

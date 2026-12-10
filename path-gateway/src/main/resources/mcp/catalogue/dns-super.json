@@ -1,0 +1,12 @@
+{
+  "slug": "dns-super",
+  "name": "DNS Super",
+  "category": "security",
+  "docs": "https://dnssuper.com/mcp",
+  "url": "https://mcp.dnssuper.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "DNS Super API key (DNSSUPER_API_KEY)",
+  "notes": "DNS/WHOIS/SSL/email security tooling with a documented static Bearer API key per request (free account monthly credits via MCP). Initialize answers unauthenticated, but tools require the key per docs.",
+  "toolAllowlist": ""
+}

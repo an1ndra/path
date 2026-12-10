@@ -1,0 +1,12 @@
+{
+  "slug": "do0p",
+  "name": "Do0p",
+  "category": "ai",
+  "docs": "https://do0p.com/docs",
+  "url": "https://do0p.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Do0p API key (doop_live_…)",
+  "notes": "AI image/video generation platform API. Docs document Authorization: Bearer doop_live API key; prepaid credit balance model per docs.",
+  "toolAllowlist": ""
+}

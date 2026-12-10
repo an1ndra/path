@@ -1,0 +1,12 @@
+{
+  "slug": "domaincanary",
+  "name": "DomainCanary",
+  "category": "security",
+  "docs": "https://domaincanary.com/guides/check-your-domain-from-chatgpt-or-claude",
+  "url": "https://domaincanary.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "DNS/email-authentication checks (SPF/DKIM/DMARC) on the vendor domain. Vendor guide states the connector takes no sign-in/no authentication.",
+  "toolAllowlist": ""
+}

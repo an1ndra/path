@@ -1,0 +1,12 @@
+{
+  "slug": "earnstile",
+  "name": "Earnstile",
+  "category": "development",
+  "docs": "https://earnstile.com/docs.html",
+  "url": "https://earnstile.com/api/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Earnstile account key (gwa_…)",
+  "notes": "Vendor management MCP for the developer metering gateway. Initialize succeeds unauthenticated for the signup tool; management tools use the Bearer account key documented after signup.",
+  "toolAllowlist": ""
+}

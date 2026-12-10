@@ -1,0 +1,12 @@
+{
+  "slug": "detent",
+  "name": "Detent",
+  "category": "development",
+  "docs": "https://detentui.com/docs",
+  "url": "https://detentui.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "Developer component registry. Docs document free no-key MCP use (find/get/install needs no key); an optional Authorization: Bearer dtnt_ key unlocks Pro components.",
+  "toolAllowlist": ""
+}

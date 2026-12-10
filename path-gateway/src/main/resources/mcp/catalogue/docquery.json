@@ -1,0 +1,12 @@
+{
+  "slug": "docquery",
+  "name": "DocQuery",
+  "category": "data",
+  "docs": "https://docquery.io/mcp-server",
+  "url": "https://docquery.io/api/v1/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "DocQuery API key",
+  "notes": "Spreadsheet/PDF relational data API. Docs document a Bearer API key (private workspace key) for Cursor/Claude Code; the browser OAuth surface for Claude.ai/ChatGPT is excluded. A public demo key also exists, private keys supported.",
+  "toolAllowlist": ""
+}

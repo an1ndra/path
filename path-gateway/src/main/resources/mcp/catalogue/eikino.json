@@ -1,0 +1,12 @@
+{
+  "slug": "eikino",
+  "name": "Eikino",
+  "category": "data",
+  "docs": "https://eikino.com/docs/mcp",
+  "url": "https://eikino.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Eikino API key (ek_…, EIKINO_API_KEY)",
+  "notes": "Media geolocation and AI-generation detection data API. Prepaid check packs (1 check per successful call); documented Authorization: Bearer API key.",
+  "toolAllowlist": ""
+}

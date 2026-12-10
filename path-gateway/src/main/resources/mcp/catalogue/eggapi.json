@@ -1,0 +1,12 @@
+{
+  "slug": "eggapi",
+  "name": "EggAPI",
+  "category": "ai",
+  "docs": "https://eggapi.ai/docs/mcp",
+  "url": "https://api.eggapi.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "EggAPI API key (egg_…)",
+  "notes": "AI image/video generation API with prepaid balance billed to the key. Use the fixed base URL with Authorization: Bearer, ignoring the documented /mcp/k/<key> path variant.",
+  "toolAllowlist": ""
+}

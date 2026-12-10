@@ -1,0 +1,12 @@
+{
+  "slug": "dynamic-document-api",
+  "name": "Dynamic Document API",
+  "category": "development",
+  "docs": "https://dynamicdocumentapi.com/docs/mcp",
+  "url": "https://mcp.dynamicdocumentapi.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "Dynamic Document API key",
+  "notes": "Document-generation developer API with a documented Bearer API-key alternative to OAuth sign-in. dda_test_ keys render test documents; dda_live_ keys render final billed documents.",
+  "toolAllowlist": ""
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "deepscout",
+  "name": "DeepScout",
+  "category": "web scraping",
+  "docs": "https://docs.deepscout.ai/api/mcp",
+  "url": "https://mcp.deepscout.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "DeepScout API key",
+  "notes": "Web-scraping/product data API on mcp.deepscout.ai. Docs/README document Authorization: Bearer API key as the alternative to OAuth (Google/GitHub sign-in surface excluded); per-project API key with prepaid credit.",
+  "toolAllowlist": ""
+}

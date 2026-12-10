@@ -1,0 +1,13 @@
+{
+  "slug": "easy-email-verification",
+  "name": "Easy Email Verification",
+  "category": "data",
+  "docs": "https://www.easyemailverification.com/en-US/mcp",
+  "url": "https://mcp.easyemailverification.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "HEADER",
+  "header": "X-API-Key",
+  "tokenLabel": "Easy Email Verification API key",
+  "notes": "Genuine email-verification data API with a documented static X-API-Key header alternative to OAuth (prepaid-credit API key). OAuth surface excluded.",
+  "toolAllowlist": ""
+}

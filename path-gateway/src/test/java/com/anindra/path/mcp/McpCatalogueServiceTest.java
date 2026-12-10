@@ -125,7 +125,14 @@ class McpCatalogueServiceTest {
                         "cookierisk-quickscan", "crispstats", "crawlcheck", "cuddler",
                         "casco-cve", "csv-file-tools", "dc5-whois", "cve-ledger",
                         "cve-risk-check", "cyberscore", "datamask", "cuelark-tools",
-                        "cuelark-data", "ctxstore", "crustdata");
+                        "cuelark-data", "ctxstore", "crustdata", "demisignal",
+                        "dns-super", "docquery", "docspeed", "do0p", "distributed-risk",
+                        "detent", "dialogbrain", "didit", "dev-facts-check", "docspout",
+                        "deepscout", "domaincanary", "dot", "drawsql", "droiddesk",
+                        "dynamic-document-api", "easy-email-verification", "earnstile",
+                        "dotmira", "dokivo", "elma", "eggapi", "et-ducky",
+                        "etherscan", "eqvps", "ephemeral", "enoki", "empiriolabs",
+                        "enrichr", "emailit", "einvoiceengine", "eikino");
         assertThat(entries).allSatisfy(entry -> {
             assertThat(entry.url()).startsWith("https://");
             assertThat(entry.transport()).isEqualTo(McpTransport.STREAMABLE_HTTP);

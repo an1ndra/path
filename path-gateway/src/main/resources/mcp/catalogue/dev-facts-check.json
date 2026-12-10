@@ -1,0 +1,12 @@
+{
+  "slug": "dev-facts-check",
+  "name": "Dev Facts Check",
+  "category": "data",
+  "docs": "https://tools.openkrill.app/integrations/dev-facts/claude",
+  "url": "https://devfacts.openkrill.app/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "OpenKrill developer-facts MCP (EOL/license/browser/RFC facts) with a documented rate-limited no-auth public endpoint over Streamable HTTP.",
+  "toolAllowlist": ""
+}

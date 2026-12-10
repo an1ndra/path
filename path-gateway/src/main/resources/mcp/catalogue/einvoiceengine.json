@@ -1,0 +1,12 @@
+{
+  "slug": "einvoiceengine",
+  "name": "EInvoiceEngine",
+  "category": "data",
+  "docs": "https://einvoiceengine.com/docs/mcp",
+  "url": "https://einvoiceengine.com/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "EInvoiceEngine API key (EINV_KEY)",
+  "notes": "EU e-invoice validation/parse/convert developer API with a documented Authorization: Bearer API key (mcp scope). OAuth 2.1 PKCE is the alternative; live keys need Developer/Growth plans, test keys work on every plan.",
+  "toolAllowlist": ""
+}

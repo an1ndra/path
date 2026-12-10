@@ -5,7 +5,7 @@ Notes for the next release. Nothing is published from this file; copy it to
 
 ## Added
 
-- Two hundred nine MCP catalogue templates: Atlassian (Rovo), the unified Cloudflare
+- Two hundred forty-two MCP catalogue templates: Atlassian (Rovo), the unified Cloudflare
   API (Code Mode) server, Parallel Search, Slack, Airtable, Apify, Terraform
   (HCP), n8n, Hugging Face, GitBook, Pinecone Assistant, Dovetail, Fireflies,
   Eraser, Mixpanel, Statsig, PagerDuty, Datadog, New Relic, FullStory and
@@ -41,8 +41,13 @@ Notes for the next release. Nothing is published from this file; copy it to
   ConvertFileFast, Convertlyft, ContioReach Docs, Contismo, CronDoctor,
   CookieRisk Quickscan, CrispStats, CrawlCheck, Cuddler Platform API, CVE
   Intelligence by Casco, CSV File Tools, DC5 WHOIS, CVE Ledger, CVE Risk
-  Check, CyberScore, DataMask, Cuelark Tools, Cuelark Data, ctxstore and
-  Crustdata.
+  Check, CyberScore, DataMask, Cuelark Tools, Cuelark Data, ctxstore,
+  Crustdata, DemiSignal, DNS Super, DocQuery, Docs..., Do0p, Distributed
+  Risk, Detent, DialogBrain, Didit, Dev Facts Check, Docspout, DeepScout,
+  DomainCanary, Dot — AI Data Analyst, DrawSQL, DroidDesk MCP, Dynamic
+  Document API, Easy Email Verification, Earnstile, Dotmira, DOKIVO Document
+  Tools, Elma, EggAPI, ET Ducky, Etherscan, EQVPS, Ephemeral, Enoki,
+  EmpirioLabs, Enrichr Web Capture, Emailit, EInvoiceEngine and Eikino.
   Each accepts a static credential Path can hold (service-account key,
   API token or PAT, or a single raw header); OAuth-only servers from the same
   directory (Asana, Canva, Figma, HubSpot, Mercury, Railway) are deliberately

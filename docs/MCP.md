@@ -135,6 +135,28 @@ read-only tools without handing them a PAT, and keep `create_issue` for yourself
 - **No per-call billing.** MCP calls are metered in `mcp_calls`, not charged against key
   credits. A key's RPM and IP allowlist apply; concurrency does not.
 
+## Path as an MCP server
+
+Path also *is* an MCP server, at `POST /admin/mcp`, exposing its own administration as
+tools so an operator's agent can inspect and configure the gateway over MCP instead of
+curl. It sits behind the admin token/session (not a client key), so a leaked `sk-gw-…`
+can never administer anything.
+
+```bash
+claude mcp add --transport http path-admin https://gateway.example.com/admin/mcp \
+  --header "X-Admin-Token: ..."
+# or with a console session: --header "X-Admin-Session: ..."
+```
+
+Read tools (`path__stats`, `path__usage`, `path__list_providers`, `path__list_routes`,
+`path__list_keys`, `path__provider_models`, `path__probe_provider`,
+`path__list_mcp_servers`, `path__list_mcp_catalogue`, `path__list_mcp_tools`,
+`path__probe_mcp_server`) work for any admin token. Write tools additionally need the
+`write` scope, are hidden from read-only tokens, and are audited like the REST calls:
+creating/updating/deleting providers, routes and keys, topping up, installing/rotating/
+deleting MCP servers, and syncing models. Deletes require `confirm: true`.
+`path__create_key` returns the plaintext secret once, in that call's result only.
+
 ## Troubleshooting
 
 | Symptom | Cause |

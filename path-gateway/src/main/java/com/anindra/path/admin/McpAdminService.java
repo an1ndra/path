@@ -327,6 +327,152 @@ public class McpAdminService {
         return out;
     }
 
+    /**
+     * Windowed analytics for the console charts: totals, a zero-filled bucketed series, and
+     * per-server / per-tool breakdowns. Bucketed in Java over one bounded read, exactly like
+     * the usage series in {@code AdminReportingService}, so H2 and Postgres agree.
+     */
+    public Map<String, Object> stats(String window, String server) {
+        java.time.Duration parsed = com.anindra.path.api.Durations.cap(
+                com.anindra.path.api.Durations.parse(window, java.time.Duration.ofHours(24)),
+                java.time.Duration.ofDays(90));
+        if (parsed.isZero() || parsed.isNegative()) {
+            throw ApiException.badRequest("window must be positive.", "window");
+        }
+        long width = bucketWidthSeconds(parsed);
+        long nowSeconds = Instant.now().getEpochSecond();
+        long end = (nowSeconds / width + 1) * width;
+        int points = (int) Math.min(500, Math.max(1, (parsed.getSeconds() + width - 1) / width));
+        long start = end - (long) points * width;
+
+        List<com.anindra.path.domain.McpCall> rows = server == null || server.isBlank()
+                ? calls.findByCreatedAtGreaterThanEqualOrderByCreatedAtAsc(
+                        Instant.ofEpochSecond(start))
+                : calls.findByServerSlugAndCreatedAtGreaterThanEqualOrderByCreatedAtAsc(
+                        server, Instant.ofEpochSecond(start));
+
+        long[] requests = new long[points];
+        long[] failures = new long[points];
+        List<List<Long>> latencies = new ArrayList<>(points);
+        for (int i = 0; i < points; i++) {
+            latencies.add(new ArrayList<>());
+        }
+        long ok = 0;
+        long requestBytes = 0;
+        long responseBytes = 0;
+        Map<String, long[]> byServer = new java.util.TreeMap<>();
+        Map<String, long[]> byTool = new java.util.LinkedHashMap<>();
+
+        for (var row : rows) {
+            int index = (int) ((row.getCreatedAt().getEpochSecond() - start) / width);
+            if (index < 0 || index >= points) {
+                continue;
+            }
+            requests[index]++;
+            if (row.isOk()) {
+                ok++;
+                if (row.getLatencyMs() != null) {
+                    latencies.get(index).add(row.getLatencyMs().longValue());
+                }
+            } else {
+                failures[index]++;
+            }
+            if (row.getRequestBytes() != null) {
+                requestBytes += row.getRequestBytes();
+            }
+            if (row.getResponseBytes() != null) {
+                responseBytes += row.getResponseBytes();
+            }
+            long[] serverCounts = byServer.computeIfAbsent(row.getServerSlug(), k -> new long[2]);
+            serverCounts[0]++;
+            if (!row.isOk()) {
+                serverCounts[1]++;
+            }
+            String toolKey = (row.getServerSlug() == null ? "?" : row.getServerSlug()) + "__"
+                    + (row.getTool() == null ? "?" : row.getTool());
+            long[] toolCounts = byTool.computeIfAbsent(toolKey, k -> new long[2]);
+            toolCounts[0]++;
+            if (!row.isOk()) {
+                toolCounts[1]++;
+            }
+        }
+
+        long total = rows.size();
+        List<Map<String, Object>> series = new ArrayList<>(points);
+        List<Long> allLatencies = new ArrayList<>();
+        for (int i = 0; i < points; i++) {
+            List<Long> bucket = latencies.get(i);
+            bucket.sort(null);
+            allLatencies.addAll(bucket);
+            Map<String, Object> point = new LinkedHashMap<>();
+            point.put("from", Instant.ofEpochSecond(start + (long) i * width).toString());
+            point.put("requests", requests[i]);
+            point.put("failures", failures[i]);
+            point.put("p95_latency_ms", percentile(bucket, 0.95));
+            series.add(point);
+        }
+        allLatencies.sort(null);
+
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("window", window == null || window.isBlank() ? "24h" : window);
+        out.put("bucket_seconds", width);
+        out.put("requests", total);
+        out.put("ok", ok);
+        out.put("errors", total - ok);
+        out.put("error_rate", total == 0 ? 0 : (double) (total - ok) / total);
+        out.put("p50_latency_ms", percentile(allLatencies, 0.5));
+        out.put("p95_latency_ms", percentile(allLatencies, 0.95));
+        out.put("request_bytes", requestBytes);
+        out.put("response_bytes", responseBytes);
+        out.put("series", series);
+
+        List<Map<String, Object>> serverRows = new ArrayList<>();
+        byServer.forEach((slug, counts) -> {
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("server", slug);
+            row.put("requests", counts[0]);
+            row.put("errors", counts[1]);
+            serverRows.add(row);
+        });
+        serverRows.sort((a, b) -> Long.compare((Long) b.get("requests"), (Long) a.get("requests")));
+        out.put("by_server", serverRows);
+
+        List<Map<String, Object>> toolRows = new ArrayList<>();
+        byTool.forEach((tool, counts) -> {
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("tool", tool);
+            row.put("requests", counts[0]);
+            row.put("errors", counts[1]);
+            toolRows.add(row);
+        });
+        toolRows.sort((a, b) -> Long.compare((Long) b.get("requests"), (Long) a.get("requests")));
+        out.put("by_tool", toolRows.subList(0, Math.min(10, toolRows.size())));
+        return out;
+    }
+
+    /** Roughly two dozen bars for any window: 24h by the hour, weeks by the eighth day. */
+    private static long bucketWidthSeconds(java.time.Duration window) {
+        long seconds = window.getSeconds();
+        if (seconds <= 26 * 3600L) {
+            return 3600L;
+        }
+        if (seconds <= 4 * 86400L) {
+            return 3 * 3600L;
+        }
+        if (seconds <= 14 * 86400L) {
+            return 6 * 3600L;
+        }
+        return 86400L;
+    }
+
+    private static long percentile(List<Long> sorted, double p) {
+        if (sorted.isEmpty()) {
+            return 0;
+        }
+        int index = (int) Math.min(sorted.size() - 1, Math.ceil(p * sorted.size()) - 1);
+        return sorted.get(Math.max(0, index));
+    }
+
     // ---------------------------------------------------------------- helpers
 
     private McpServer require(Long id) {

@@ -12,5 +12,10 @@ public interface McpCallRepository extends JpaRepository<McpCall, Long> {
 
     List<McpCall> findByServerSlugOrderByCreatedAtDesc(String serverSlug, Pageable page);
 
+    List<McpCall> findByCreatedAtGreaterThanEqualOrderByCreatedAtAsc(java.time.Instant from);
+
+    List<McpCall> findByServerSlugAndCreatedAtGreaterThanEqualOrderByCreatedAtAsc(
+            String serverSlug, java.time.Instant from);
+
     long countByOkFalse();
 }

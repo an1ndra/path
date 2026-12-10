@@ -544,6 +544,13 @@ public class AdminController {
         return mcp.callRows(server, limit, page);
     }
 
+    /** Windowed MCP analytics: totals, a bucketed series, and per-server/per-tool rows. */
+    @GetMapping("/mcp/stats")
+    public Map<String, Object> mcpStats(@RequestParam(defaultValue = "24h") String window,
+                                        @RequestParam(required = false) String server) {
+        return mcp.stats(window, server);
+    }
+
     /** A credential on its way in. Never echoed; the audit trail masks the field by name. */
     public record McpTokenInput(String token) {
     }

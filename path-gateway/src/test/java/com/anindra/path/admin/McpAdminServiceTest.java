@@ -55,7 +55,8 @@ class McpAdminServiceTest {
         when(catalogueRepo.findBySlug("github")).thenReturn(Optional.of(githubRow));
         admin = new McpAdminService(servers, mock(McpCallRepository.class),
                 new McpCatalogueService(catalogueRepo, mapper), upstream,
-                mock(McpGatewayService.class), cipher, mapper);
+                mock(McpGatewayService.class), cipher, mapper,
+                mock(DeletedRecordService.class), catalogueRepo);
     }
 
     private static McpAdminService.ServerInput install(String catalogueSlug, String token) {

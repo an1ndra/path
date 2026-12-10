@@ -2,6 +2,7 @@ package com.anindra.path.mcp;
 
 import com.anindra.path.admin.AdminReportingService;
 import com.anindra.path.admin.AdminService;
+import com.anindra.path.admin.DeletedRecordService;
 import com.anindra.path.admin.AuditService;
 import com.anindra.path.admin.McpAdminService;
 import com.anindra.path.admin.ModelSyncService;
@@ -48,6 +49,7 @@ public class PathMcpService {
     private final ProviderModelsService providerModels;
     private final McpAdminService mcpAdmin;
     private final ModelSyncService modelSync;
+    private final DeletedRecordService deletedRecords;
     private final AuditService audit;
     private final ObjectMapper mapper;
 
@@ -147,6 +149,8 @@ public class PathMcpService {
             case "path__list_mcp_catalogue" -> mcpAdmin.catalogue();
             case "path__list_mcp_tools" -> mcpAdmin.tools();
             case "path__probe_mcp_server" -> mcpAdmin.probe(requiredId(args, "id"));
+            case "path__list_recycle_bin" -> deletedRecords.list(
+                    textOrNull(args, "entity_type"), false, intOr(args, "limit", 100));
             case "path__create_provider" -> admin.createProvider(convert(args, AdminService.ProviderInput.class));
             case "path__update_provider" -> admin.updateProvider(requiredId(args, "id"),
                     convert(without(args, "id"), AdminService.ProviderInput.class));
@@ -180,6 +184,10 @@ public class PathMcpService {
                 yield Map.of("deleted", true, "id", requiredId(args, "id"));
             }
             case "path__sync_models" -> modelSync.sync();
+            case "path__restore_deleted" -> {
+                requireConfirm(args);
+                yield deletedRecords.restore(requiredId(args, "id"));
+            }
             default -> throw new IllegalArgumentException("Unknown tool " + tool.name());
         };
     }
@@ -342,6 +350,8 @@ public class PathMcpService {
                 false, schema(Map.of(), List.of())));
         tools.add(new Tool("path__probe_mcp_server", "Probe one connected MCP server: initialise it and list the tools its token can reach.",
                 false, schema(Map.of("id", "integer"), List.of("id"))));
+        tools.add(new Tool("path__list_recycle_bin", "List the recycle bin: records deleted or revoked through the admin API, awaiting restore. Optional entity_type filter (provider, route, key, token, project, alias, ip_rule, mcp_server, mcp_catalogue, admin_user).",
+                false, schema(Map.of("entity_type", "string", "limit", "integer"), List.of())));
         tools.add(new Tool("path__create_provider", "Create a provider. Fields mirror POST /admin/providers (slug, display_name, type, base_url, api_key, ...).",
                 true, schema(Map.of("slug", "string", "display_name", "string", "type", "string", "base_url", "string", "api_key", "string"), List.of("slug", "base_url"))));
         tools.add(new Tool("path__update_provider", "Update a provider by id. Blank fields keep stored values; api_key rotates the credential.",
@@ -368,6 +378,8 @@ public class PathMcpService {
                 true, schema(Map.of("id", "integer", "confirm", "boolean"), List.of("id", "confirm"))));
         tools.add(new Tool("path__sync_models", "Import every provider's model list as routes (unknown models land disabled at 0.00 until priced).",
                 true, schema(Map.of(), List.of())));
+        tools.add(new Tool("path__restore_deleted", "Restore a deleted or revoked record from the recycle bin by its deleted-record id. Providers come back with their routes. Requires confirm:true.",
+                true, schema(Map.of("id", "integer", "confirm", "boolean"), List.of("id", "confirm"))));
         return List.copyOf(tools);
     }
 

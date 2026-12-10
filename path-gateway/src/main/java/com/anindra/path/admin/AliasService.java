@@ -32,6 +32,7 @@ public class AliasService {
 
     private final ModelAliasRepository aliases;
     private final ModelRouteRepository routes;
+    private final DeletedRecordService deletedRecords;
 
     public List<Map<String, Object>> list() {
         List<Map<String, Object>> out = new ArrayList<>();
@@ -64,6 +65,7 @@ public class AliasService {
         ModelAlias existing = aliases.findByAlias(normalizeName(alias))
                 .orElseThrow(() -> ApiException.notFound(
                         "No alias named '" + alias + "'.", "alias_not_found"));
+        deletedRecords.captureAlias(existing);
         aliases.delete(existing);
     }
 

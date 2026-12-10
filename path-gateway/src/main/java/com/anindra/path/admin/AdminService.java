@@ -9,7 +9,10 @@ import com.anindra.path.gateway.ApiKeyService;
 import com.anindra.path.gateway.ProviderCredentials;
 import com.anindra.path.gateway.ProviderCircuitBreaker;
 import com.anindra.path.gateway.UsageService;
+import com.anindra.path.repo.BackupDbSettingsRepository;
+import com.anindra.path.repo.BackupStorageSettingsRepository;
 import com.anindra.path.repo.ClientKeyRepository;
+import com.anindra.path.repo.MailSettingsRepository;
 import com.anindra.path.repo.ModelRouteRepository;
 import com.anindra.path.repo.ProviderRepository;
 import com.anindra.path.secret.SecretCipher;
@@ -92,6 +95,10 @@ public class AdminService {
     private final ApiKeyService apiKeys;
     private final UsageService usage;
     private final ProviderCircuitBreaker breaker;
+    private final DeletedRecordService deletedRecords;
+    private final MailSettingsRepository mailSettings;
+    private final BackupDbSettingsRepository backupDbSettings;
+    private final BackupStorageSettingsRepository backupStorageSettings;
 
     // -------------------------------------------------------------- providers
 
@@ -170,9 +177,9 @@ public class AdminService {
 
     @Transactional
     public void deleteProvider(Long id) {
-        if (!providers.existsById(id)) {
-            throw ApiException.notFound("No provider with id " + id, "provider_not_found");
-        }
+        Provider provider = providers.findById(id)
+                .orElseThrow(() -> ApiException.notFound("No provider with id " + id, "provider_not_found"));
+        deletedRecords.captureProvider(provider, routes.findByProviderId(id));
         routes.deleteByProviderId(id);
         providers.deleteById(id);
     }
@@ -277,10 +284,42 @@ public class AdminService {
             providers.findById(entry.getKey()).ifPresent(p -> p.setApiKeyCipher(entry.getValue()));
         }
         providers.flush();
+
+        // Settings ciphers ride the same master key: mail password, backup-DB
+        // password and both S3 keys must rotate with it or they would decrypt
+        // to garbage after the swap. All new ciphertexts are computed before
+        // any of them is applied, exactly like the provider pass above.
+        int settingsRotated = 0;
+        for (var mail : mailSettings.findAll()) {
+            if (mail.getPasswordCipher() != null && !mail.getPasswordCipher().isBlank()) {
+                mail.setPasswordCipher(SecretCipher.encryptWith(newKey, cipher.decrypt(mail.getPasswordCipher())));
+                mailSettings.save(mail);
+                settingsRotated++;
+            }
+        }
+        for (var bd : backupDbSettings.findAll()) {
+            if (bd.getPasswordCipher() != null && !bd.getPasswordCipher().isBlank()) {
+                bd.setPasswordCipher(SecretCipher.encryptWith(newKey, cipher.decrypt(bd.getPasswordCipher())));
+                backupDbSettings.save(bd);
+                settingsRotated++;
+            }
+        }
+        for (var bs : backupStorageSettings.findAll()) {
+            if (bs.getAccessKeyCipher() != null && !bs.getAccessKeyCipher().isBlank()) {
+                bs.setAccessKeyCipher(SecretCipher.encryptWith(newKey, cipher.decrypt(bs.getAccessKeyCipher())));
+                settingsRotated++;
+            }
+            if (bs.getSecretKeyCipher() != null && !bs.getSecretKeyCipher().isBlank()) {
+                bs.setSecretKeyCipher(SecretCipher.encryptWith(newKey, cipher.decrypt(bs.getSecretKeyCipher())));
+                settingsRotated++;
+            }
+            backupStorageSettings.save(bs);
+        }
         cipher.rotate(newKey);
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("rotated", reencrypted.size());
+        out.put("settings_rotated", settingsRotated);
         out.put("providers", all.size());
         out.put("note", "Update GATEWAY_MASTER_KEY before the next restart.");
         return out;
@@ -422,9 +461,11 @@ public class AdminService {
 
     @Transactional
     public void deleteRoute(Long id) {
-        if (!routes.existsById(id)) {
-            throw ApiException.notFound("No route with id " + id, "route_not_found");
-        }
+        ModelRoute route = routes.findById(id)
+                .orElseThrow(() -> ApiException.notFound("No route with id " + id, "route_not_found"));
+        String providerSlug = providers.findById(route.getProviderId())
+                .map(Provider::getSlug).orElse(null);
+        deletedRecords.captureRoute(route, providerSlug);
         routes.deleteById(id);
     }
 
@@ -551,6 +592,9 @@ public class AdminService {
     public Map<String, Object> revokeKey(Long id) {
         ClientKey key = clientKeys.findById(id)
                 .orElseThrow(() -> ApiException.notFound("No key with id " + id, "key_not_found"));
+        if (key.getRevokedAt() == null) {
+            deletedRecords.captureKey(key);
+        }
         key.setEnabled(false);
         key.setRevokedAt(Instant.now());
         clientKeys.save(key);

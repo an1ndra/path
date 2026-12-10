@@ -81,7 +81,7 @@ public class AuditService {
      * admin token, or "shared-admin" when neither is available. Attribution is the point of
      * the audit log, so this is resolved per request rather than per service instance.
      */
-    private static String currentActor() {
+    static String currentActor() {
         try {
             var attributes = org.springframework.web.context.request.RequestContextHolder
                     .getRequestAttributes();

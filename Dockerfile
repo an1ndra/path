@@ -42,7 +42,32 @@ WORKDIR /app
 # and it is one small, patched package rather than the whole JDK toolchain.
 RUN apk add --no-cache curl
 
+# Optional Infisical injection: the CLI is baked in (pinned version + per-arch
+# SHA-256, verified at build time like the Maven fetch above) so the entrypoint
+# can run the gateway through `infisical run` when machine-identity credentials
+# are present in the environment. Without them the gateway boots plain java.
+ARG INFISICAL_VERSION=0.45.20
+ARG INFISICAL_SHA256_AMD64=ab73be1bbb9b7c5e38711f2d1bbea017dc8d3cf1205c8c3ac74a61d542b3b65a
+ARG INFISICAL_SHA256_ARM64=9264109bc23ae054819a7b8cbf6a9ed7261d1c63687c53f763979b5aca401a85
+RUN set -eu; \
+    case "$(uname -m)" in \
+      x86_64|amd64) arch=amd64; sum="$INFISICAL_SHA256_AMD64" ;; \
+      aarch64|arm64) arch=arm64; sum="$INFISICAL_SHA256_ARM64" ;; \
+      *) echo "unsupported arch $(uname -m) for Infisical CLI" >&2; exit 1 ;; \
+    esac; \
+    curl -fsSL --retry 3 -o /tmp/infisical.tar.gz \
+      "https://github.com/Infisical/cli/releases/download/v${INFISICAL_VERSION}/cli_${INFISICAL_VERSION}_linux_${arch}.tar.gz"; \
+    echo "${sum}  /tmp/infisical.tar.gz" | sha256sum -c -; \
+    mkdir -p /opt/infisical; \
+    tar -xzf /tmp/infisical.tar.gz -C /opt/infisical; \
+    bin="$(find /opt/infisical -name infisical -type f | head -n 1)"; \
+    test -n "$bin"; \
+    install -m 0755 "$bin" /usr/local/bin/infisical; \
+    rm -rf /tmp/infisical.tar.gz /opt/infisical; \
+    infisical --version
+
 COPY --from=build /app/path-gateway/target/path-*.jar app.jar
+COPY docker-entrypoint.sh /app/docker-entrypoint.sh
 
 # Run as an unprivileged user (Trivy DS-0002) and keep ./data writable for the H2 file
 # and the generated master key.
@@ -59,4 +84,4 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
   CMD curl -fsS http://127.0.0.1:8080/actuator/health || exit 1
 
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["/bin/sh", "/app/docker-entrypoint.sh"]

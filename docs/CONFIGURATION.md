@@ -227,6 +227,66 @@ or `docker compose up --build`.
 | `postgres` | Postgres dialect and driver |
 | `prod` | ECS JSON logs with `requestId`/`traceId`/`spanId`, conservative tracing |
 
+## Secrets distribution (Infisical)
+
+Path needs remarkably few plaintext secrets at boot, and they split cleanly into
+two groups:
+
+**Worth managing in Infisical (deploy-time injection).** Everything that arrives
+via environment on the gateway process: `GATEWAY_MASTER_KEY` (or the master-key
+file path it points at), `GATEWAY_ADMIN_TOKEN` (bootstrap only), `DB_PASSWORD`,
+`GATEWAY_GITHUB_CLIENT_SECRET`, and any `GATEWAY_UPSTREAM_<SLUG>_KEY` fallbacks.
+Inject them where the process is launched — `infisical run --token=… -- java -jar
+…`, an Infisical Agent template rendering a systemd `EnvironmentFile`, or your
+orchestrator's secret store (Dokploy environment, K8s CSI driver) — so no `.env`
+file with live values ever sits on the host, and rotation is an Infisical change
+plus a restart. This is also the right home for the S3/R2 *bootstrap* credentials
+if you prefer them out of the database; see below.
+
+**Already encrypted in the database — Infisical adds little.** Provider API keys,
+the SMTP password, the backup-database password, and the S3 access/secret keys
+are AES-GCM ciphertext under the master key, set from the console and never
+returned by any API. Putting copies in Infisical too would create a second
+source of truth to keep in sync without improving on the encryption at rest.
+Rotating the master key (`POST /admin/rotate-master-key`) re-encrypts all of
+them (providers, mail, backup DB, S3 keys) in one transaction.
+
+The one secret Infisical itself needs (a machine-identity token) should live
+outside Path entirely, in the platform's own secret store — Path should never
+hold a credential that can mint other credentials. An SDK-based runtime fetch
+of secrets was considered and rejected for the same reason: it would make the
+gateway depend on Infisical's availability to boot, for secrets it already
+stores encrypted.
+
+### Running the gateway through Infisical (Dokploy / Docker)
+
+The gateway image bakes in a checksum-pinned Infisical CLI (see `Dockerfile`)
+and starts through `docker-entrypoint.sh`. With **no** Infisical variables set
+it boots plain `java -jar` exactly as before. When a machine identity is
+configured, the entrypoint exchanges its credentials for a short-lived access
+token (`infisical login --method=universal-auth --silent --plain`) and runs the
+gateway via `infisical run`, so the secrets you stored in the `path-gateway`
+project (prod environment) arrive as ordinary environment variables —
+`GATEWAY_MASTER_KEY`, `GATEWAY_ADMIN_TOKEN`, `DB_PASSWORD`, GitHub OAuth — and
+override the static compose values of the same name. Set real values in
+Infisical from the machine that currently holds them, e.g.
+`infisical secrets set GATEWAY_MASTER_KEY="$(printenv GATEWAY_MASTER_KEY)" … --env=prod --project-slug=path-gateway`
+(command substitution keeps values out of shell history and chat transcripts).
+
+Variables (Dokploy → gateway service → Environment, or your compose `.env`):
+
+| Variable | Meaning |
+|---|---|
+| `INFISICAL_MACHINE_IDENTITY_CLIENT_ID` / `_CLIENT_SECRET` | Universal Auth credentials of the `path-gateway-prod` machine identity (Viewer role, secrets-read only) — generate the client secret in Infisical and store it **only** here, never in git or chat |
+| `INFISICAL_TOKEN` | Alternative: a pre-minted access/service token instead of client credentials |
+| `INFISICAL_PROJECT_ID` | Project UUID from the Infisical project URL (required when a token/credentials are set) |
+| `INFISICAL_ENV` | Environment slug to inject (default `prod`) |
+| `INFISICAL_DOMAIN` | Instance base URL (default `https://eu.infisical.com`) |
+
+The token is minted fresh at every container start, so rotating the client
+secret or the injected values takes effect on the next redeploy; no gateway
+code change is involved.
+
 ## Ports and endpoints
 
 | Path | Notes |

@@ -17,7 +17,10 @@ provider API key, probe, delete), routes (add a model — the upstream id is pic
 the provider's own model list, or typed when the provider publishes none — enable/disable,
 delete), client keys
 (create with budgets and allowlists, top up, revoke), **configuration** (the gateway
-switches, the default system prompt, alert email and the daily digest) and **settings**
+switches, the default system prompt, alert email and the daily digest, the backup
+database that receives deleted-record snapshots, and scheduled off-site backups
+to an S3/R2 bucket), **trash** (every deleted or revoked record, restorable from
+its snapshot) and **settings**
 (the session: identity, scopes, token, sign out). The sidebar language selector switches
 the console between English, Hindi, Bengali, Chinese, Korean and Japanese and remembers
 the choice per browser; the Configuration prompt editor stores the matching variants

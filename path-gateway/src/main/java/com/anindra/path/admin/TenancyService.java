@@ -42,6 +42,7 @@ public class TenancyService {
     private final AdminTokenRepository tokens;
     private final ClientKeyRepository keys;
     private final com.anindra.path.gateway.UsageService usage;
+    private final DeletedRecordService deletedRecords;
 
     // ------------------------------------------------------------- projects
 
@@ -157,6 +158,7 @@ public class TenancyService {
             throw new ApiException(409, "invalid_request_error", "project_not_empty",
                     "Move or delete the project's keys before deleting it.");
         }
+        deletedRecords.captureProject(project);
         projects.delete(project);
     }
 
@@ -214,6 +216,9 @@ public class TenancyService {
     public Map<String, Object> revokeToken(Long id) {
         AdminToken token = tokens.findById(id)
                 .orElseThrow(() -> ApiException.notFound("No token with id " + id, "token_not_found"));
+        if (token.isEnabled()) {
+            deletedRecords.captureToken(token);
+        }
         token.setEnabled(false);
         tokens.save(token);
         return listTokens().stream().filter(t -> id.equals(t.get("id"))).findFirst().orElseThrow();

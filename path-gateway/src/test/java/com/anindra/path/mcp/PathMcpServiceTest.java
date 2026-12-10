@@ -46,7 +46,7 @@ class PathMcpServiceTest {
                 .thenReturn(Map.of("requests", 3));
         service = new PathMcpService(admin, reporting, mock(ProviderProbeService.class),
                 mock(ProviderModelsService.class), mcpAdmin, mock(ModelSyncService.class),
-                audit, mapper);
+                mock(com.anindra.path.admin.DeletedRecordService.class), audit, mapper);
     }
 
     private JsonNode call(String raw, boolean canWrite) {

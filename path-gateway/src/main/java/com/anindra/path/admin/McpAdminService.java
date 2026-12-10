@@ -9,6 +9,7 @@ import com.anindra.path.mcp.McpCatalogueService;
 import com.anindra.path.mcp.McpGatewayService;
 import com.anindra.path.mcp.McpUpstreamClient;
 import com.anindra.path.repo.McpCallRepository;
+import com.anindra.path.repo.McpCatalogueRepository;
 import com.anindra.path.repo.McpServerRepository;
 import com.anindra.path.secret.SecretCipher;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -57,6 +58,8 @@ public class McpAdminService {
     private final McpGatewayService gateway;
     private final SecretCipher cipher;
     private final ObjectMapper mapper;
+    private final DeletedRecordService deletedRecords;
+    private final McpCatalogueRepository catalogueRows;
 
     // ------------------------------------------------------------- catalogue
 
@@ -96,6 +99,7 @@ public class McpAdminService {
     }
 
     public void deleteCatalogue(String slug) {
+        catalogueRows.findBySlug(slug).ifPresent(deletedRecords::captureMcpCatalogue);
         catalogue.delete(slug);
     }
 
@@ -226,7 +230,8 @@ public class McpAdminService {
 
     @Transactional
     public void delete(Long id) {
-        require(id);
+        McpServer server = require(id);
+        deletedRecords.captureMcpServer(server);
         servers.deleteById(id);
         gateway.invalidate(id);
     }

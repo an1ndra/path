@@ -1,0 +1,12 @@
+{
+  "slug": "datamask",
+  "name": "DataMask",
+  "category": "data",
+  "docs": "https://getdatamask.site/mcp-server/",
+  "url": "https://getdatamask.site/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "PostgreSQL masking developer tool with documented Streamable HTTP no-authentication access. Schema-only planning tools; it never connects to your database.",
+  "toolAllowlist": ""
+}

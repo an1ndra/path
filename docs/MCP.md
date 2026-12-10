@@ -77,8 +77,10 @@ API Pricing, ClariLayer, Clonvo, CloudSwap, CloudHike, CloudBrowser.ai,
 Cloudbrowser.tv, Cobalt, Compare AI Cost, Compute Screener, ComputeFirst,
 Condux, CloudQuell, CloudFix, CompatLab, CodexGuild, Context.dev, Cronitor,
 CRA-Switch, CookieCanary, Cooper Email, ConvertFileFast, Convertlyft,
-ContioReach Docs, Contismo, CronDoctor, CookieRisk Quickscan, CrispStats and
-CrawlCheck — with an Install
+ContioReach Docs, Contismo, CronDoctor, CookieRisk Quickscan, CrispStats,
+CrawlCheck, Cuddler Platform API, CVE Intelligence by Casco, CSV File Tools,
+DC5 WHOIS, CVE Ledger, CVE Risk Check, CyberScore, DataMask, Cuelark Tools,
+Cuelark Data, ctxstore and Crustdata — with an Install
 button. Installing asks only for the
 token: the endpoint, transport and auth mode come from
 `src/main/resources/mcp/catalogue/*.json`. "Add custom" takes a URL for anything not listed.

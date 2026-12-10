@@ -1,0 +1,12 @@
+{
+  "slug": "ctxstore",
+  "name": "ctxstore",
+  "category": "ai",
+  "docs": "https://ctxstore.ai/docs",
+  "url": "https://mcp.ctxstore.ai/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "BEARER",
+  "tokenLabel": "ctxstore API key (CTXSTORE_API_KEY)",
+  "notes": "AI-agent memory platform on the vendor domain with a documented static Bearer API key for most clients (--header Authorization: Bearer <key> examples for Claude Code/Gemini/Grok/Copilot/Cursor); OAuth is an alternative client flow. Initialize answers unauthenticated.",
+  "toolAllowlist": ""
+}

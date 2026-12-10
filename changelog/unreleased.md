@@ -5,7 +5,7 @@ Notes for the next release. Nothing is published from this file; copy it to
 
 ## Added
 
-- One hundred ninety-seven MCP catalogue templates: Atlassian (Rovo), the unified Cloudflare
+- Two hundred nine MCP catalogue templates: Atlassian (Rovo), the unified Cloudflare
   API (Code Mode) server, Parallel Search, Slack, Airtable, Apify, Terraform
   (HCP), n8n, Hugging Face, GitBook, Pinecone Assistant, Dovetail, Fireflies,
   Eraser, Mixpanel, Statsig, PagerDuty, Datadog, New Relic, FullStory and
@@ -39,7 +39,10 @@ Notes for the next release. Nothing is published from this file; copy it to
   Screener, ComputeFirst, Condux, CloudQuell, CloudFix, CompatLab, CodexGuild,
   Context.dev, Cronitor, CRA-Switch, CookieCanary, Cooper Email,
   ConvertFileFast, Convertlyft, ContioReach Docs, Contismo, CronDoctor,
-  CookieRisk Quickscan, CrispStats and CrawlCheck.
+  CookieRisk Quickscan, CrispStats, CrawlCheck, Cuddler Platform API, CVE
+  Intelligence by Casco, CSV File Tools, DC5 WHOIS, CVE Ledger, CVE Risk
+  Check, CyberScore, DataMask, Cuelark Tools, Cuelark Data, ctxstore and
+  Crustdata.
   Each accepts a static credential Path can hold (service-account key,
   API token or PAT, or a single raw header); OAuth-only servers from the same
   directory (Asana, Canva, Figma, HubSpot, Mercury, Railway) are deliberately

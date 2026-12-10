@@ -1,0 +1,12 @@
+{
+  "slug": "dc5-whois",
+  "name": "DC5 WHOIS",
+  "category": "data",
+  "docs": "https://whois.dc5.tech/mcp",
+  "url": "https://whois.dc5.tech/mcp",
+  "transport": "STREAMABLE_HTTP",
+  "auth": "NONE",
+  "tokenLabel": "",
+  "notes": "DNS/RDAP/network data API with documented no sign-up/no API key access: Streamable HTTP, stateless, 8 read-only tools.",
+  "toolAllowlist": ""
+}
